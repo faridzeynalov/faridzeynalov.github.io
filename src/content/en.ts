@@ -290,6 +290,7 @@ export const en: SiteContent = {
     "e-commerce": "E-commerce",
     corporate: "Corporate & industrial",
     education: "Education",
+    charity: "Charity",
   },
   projects: {
     panorama: {

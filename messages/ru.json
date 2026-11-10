@@ -74,7 +74,9 @@
     "Email": "Почта",
     "LinkedIn": "LinkedIn",
     "Phone": "Телефон",
-    "portal": "Клиентский портал"
+    "portal": "Клиентский портал",
+    "GitHub": "GitHub",
+    "Instagram": "Instagram"
   },
   "Common": {
     "copyEmail": "Скопировать адрес почты",

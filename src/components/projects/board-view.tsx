@@ -26,6 +26,8 @@ const PIECES: Record<Industry, { icon: LucideIcon; letter: string }> = {
   "e-commerce": { icon: ChessQueen, letter: "Q" },
   corporate: { icon: ChessKnight, letter: "N" },
   education: { icon: ChessPawn, letter: "" },
+  // A pawn too: the board has six kinds of piece.
+  charity: { icon: ChessPawn, letter: "" },
 };
 
 const FILES = "abcdefgh";

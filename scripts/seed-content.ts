@@ -214,6 +214,7 @@ async function seedProfile() {
         eCommerce: i18n((l) => content[l].industries["e-commerce"]),
         corporate: i18n((l) => content[l].industries.corporate),
         education: i18n((l) => content[l].industries.education),
+        charity: i18n((l) => content[l].industries.charity),
       },
     } as never,
   });

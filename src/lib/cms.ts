@@ -36,7 +36,7 @@ import type { Industry, Project, ProjectImages, SiteLanguage } from "@/types/pro
  * Part of the cache key below. The cache outlives deploys (Vercel keeps it), so bump this when
  * what loadCms returns changes shape or form (new fields, other file URLs), or old entries stay.
  */
-const CMS_CACHE_VERSION = "4";
+const CMS_CACHE_VERSION = "5";
 
 /**
  * Everything edited in the admin panel, every text in all three languages ({ az, en, ru }; the
@@ -200,6 +200,7 @@ export function toContentOverrides(
         ["e-commerce", names.eCommerce],
         ["corporate", names.corporate],
         ["education", names.education],
+        ["charity", names.charity],
       ] as [Industry, I18nValue][]
     ).flatMap(([id, name]) => (t(name) ? [[id, t(name)]] : [])),
   );

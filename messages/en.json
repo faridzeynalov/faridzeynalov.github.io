@@ -74,7 +74,9 @@
     "Email": "Email",
     "LinkedIn": "LinkedIn",
     "Phone": "Phone",
-    "portal": "Client portal"
+    "portal": "Client portal",
+    "GitHub": "GitHub",
+    "Instagram": "Instagram"
   },
   "Common": {
     "copyEmail": "Copy email address",

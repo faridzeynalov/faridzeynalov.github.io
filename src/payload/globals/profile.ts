@@ -186,6 +186,7 @@ export const Profile: GlobalConfig = {
                 i18nField("eCommerce", l("E-ticarət", "E-commerce", "Электронная коммерция")),
                 i18nField("corporate", l("Korporativ", "Corporate", "Корпоративный")),
                 i18nField("education", l("Təhsil", "Education", "Образование")),
+                i18nField("charity", l("Xeyriyyə", "Charity", "Благотворительность")),
               ],
             },
           ],

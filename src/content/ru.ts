@@ -290,6 +290,7 @@ export const ru: SiteContent = {
     "e-commerce": "Электронная коммерция",
     corporate: "Корпоративный и промышленный сектор",
     education: "Образование",
+    charity: "Благотворительность",
   },
   projects: {
     panorama: {

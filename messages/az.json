@@ -74,7 +74,9 @@
     "Email": "E-poçt",
     "LinkedIn": "LinkedIn",
     "Phone": "Telefon",
-    "portal": "Müştəri portalı"
+    "portal": "Müştəri portalı",
+    "GitHub": "GitHub",
+    "Instagram": "Instagram"
   },
   "Common": {
     "copyEmail": "E-poçt ünvanını kopyala",

@@ -104,6 +104,10 @@ export const Projects: CollectionConfig = {
                     },
                     { label: l("Korporativ", "Corporate", "Корпоративный"), value: "corporate" },
                     { label: l("Təhsil", "Education", "Образование"), value: "education" },
+                    {
+                      label: l("Xeyriyyə", "Charity", "Благотворительность"),
+                      value: "charity",
+                    },
                   ],
                 },
                 {

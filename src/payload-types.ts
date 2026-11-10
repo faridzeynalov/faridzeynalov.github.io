@@ -188,7 +188,7 @@ export interface Project {
   slug: string;
   domain: string;
   url: string;
-  industry: 'hospitality' | 'real-estate' | 'healthcare' | 'e-commerce' | 'corporate' | 'education';
+  industry: 'hospitality' | 'real-estate' | 'healthcare' | 'e-commerce' | 'corporate' | 'education' | 'charity';
   group?: string | null;
   languages?: ('az' | 'en' | 'ru')[] | null;
   /**
@@ -1216,6 +1216,11 @@ export interface Profile {
       en?: string | null;
       ru?: string | null;
     };
+    charity?: {
+      az?: string | null;
+      en?: string | null;
+      ru?: string | null;
+    };
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1815,6 +1820,13 @@ export interface ProfileSelect<T extends boolean = true> {
               ru?: T;
             };
         education?:
+          | T
+          | {
+              az?: T;
+              en?: T;
+              ru?: T;
+            };
+        charity?:
           | T
           | {
               az?: T;

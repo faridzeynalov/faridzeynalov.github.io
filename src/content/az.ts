@@ -285,6 +285,7 @@ export const az: SiteContent = {
     "e-commerce": "E-ticarət",
     corporate: "Korporativ və sənaye",
     education: "Təhsil",
+    charity: "Xeyriyyə",
   },
   projects: {
     panorama: {

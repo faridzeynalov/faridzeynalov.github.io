@@ -8,4 +8,5 @@ export const industryIds: Industry[] = [
   "e-commerce",
   "corporate",
   "education",
+  "charity",
 ];

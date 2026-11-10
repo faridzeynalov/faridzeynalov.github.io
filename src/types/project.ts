@@ -1,7 +1,13 @@
 import type { StaticImageData } from "next/image";
 
 export type Industry =
-  "hospitality" | "real-estate" | "healthcare" | "e-commerce" | "corporate" | "education";
+  | "hospitality"
+  | "real-estate"
+  | "healthcare"
+  | "e-commerce"
+  | "corporate"
+  | "education"
+  | "charity";
 
 /** A language a project's live site is available in. */
 export type SiteLanguage = "az" | "en" | "ru";
