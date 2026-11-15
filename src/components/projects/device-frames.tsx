@@ -15,14 +15,15 @@ export function BrowserFrame({ domain, children, className, compact = false }: B
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-xl border border-border-strong bg-frame shadow-float",
+        "overflow-hidden rounded-xl border border-border-strong bg-frame shadow-float classic:rounded-sm classic:border-0",
         compact && "rounded-lg",
         className,
       )}
     >
       <div
         className={cn(
-          "flex items-center gap-3 border-b border-border bg-frame-bar px-3",
+          // Classic shows the screenshot alone, without the window chrome.
+          "flex items-center gap-3 border-b border-border bg-frame-bar px-3 classic:hidden",
           compact ? "h-7" : "h-9",
         )}
       >

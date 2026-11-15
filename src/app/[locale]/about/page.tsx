@@ -90,7 +90,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         <div className="container-page">
           <ScrollLitText
             text={profile.about.join(" ")}
-            className="max-w-5xl text-[clamp(1.5rem,3.2vw,2.6rem)] leading-[1.3] font-medium tracking-[-0.02em] paper:text-[clamp(1.85rem,3.9vw,3.2rem)]"
+            className="max-w-5xl text-[clamp(1.5rem,3.2vw,2.6rem)] leading-[1.3] font-medium tracking-[-0.02em] classic:leading-[1.2] classic:font-light classic:tracking-[-0.035em] paper:text-[clamp(1.85rem,3.9vw,3.2rem)]"
           />
         </div>
       </section>
@@ -104,7 +104,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         >
           {stats.map((stat) => (
             <StaggerItem as="li" key={stat.label} className="px-2 py-10 md:px-8 md:py-14">
-              <p className="text-[clamp(2.75rem,6vw,4.5rem)] leading-none font-semibold tracking-[-0.04em]">
+              <p className="text-[clamp(2.75rem,6vw,4.5rem)] leading-none font-semibold tracking-[-0.04em] classic:text-[clamp(3rem,7vw,6rem)] classic:font-light classic:tracking-[-0.06em]">
                 <CountUp value={stat.value} suffix={stat.suffix} />
               </p>
               <p className="mt-3 text-sm text-fg-muted">{stat.label}</p>
@@ -135,10 +135,12 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
               <StaggerItem
                 key={principle.title}
                 file={toFileName((englishPrinciples[index] ?? principle).title, "md")}
-                className="group relative overflow-hidden rounded-2xl border border-border bg-bg-elevated p-7 transition-colors hover:border-border-strong dev:pt-15"
+                className="group relative overflow-hidden rounded-2xl border border-border bg-bg-elevated p-7 transition-colors hover:border-border-strong classic:rounded-none classic:border-x-0 classic:border-b-0 classic:bg-transparent classic:px-0 dev:pt-15"
               >
                 <span className="font-mono text-xs text-accent">0{index + 1}</span>
-                <h3 className="mt-6 text-xl font-semibold tracking-tight">{principle.title}</h3>
+                <h3 className="mt-6 text-xl font-semibold tracking-tight classic:text-[clamp(1.6rem,2.6vw,2.2rem)] classic:leading-[1.05] classic:font-light classic:tracking-[-0.04em]">
+                  {principle.title}
+                </h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-pretty text-fg-muted">
                   {principle.text}
                 </p>
@@ -171,7 +173,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
               <p className="font-mono text-xs text-fg-subtle md:absolute md:top-1 md:-left-[13.5rem] md:w-40 md:text-right">
                 {job.start} — {job.end}
               </p>
-              <h3 className="mt-2 text-2xl font-semibold tracking-tight md:mt-0">
+              <h3 className="mt-2 text-2xl font-semibold tracking-tight md:mt-0 classic:font-normal classic:tracking-[-0.03em]">
                 {job.role} ·{" "}
                 {job.companyUrl ? (
                   <a
@@ -208,7 +210,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
                 <p className="font-mono text-xs text-fg-subtle md:absolute md:top-1 md:-left-[13.5rem] md:w-40 md:text-right">
                   {entry.start} — {entry.end}
                 </p>
-                <h3 className="mt-2 flex items-center gap-2 text-xl font-semibold tracking-tight md:mt-0">
+                <h3 className="mt-2 flex items-center gap-2 text-xl font-semibold tracking-tight md:mt-0 classic:font-normal">
                   <GraduationCap className="size-5 text-fg-subtle" aria-hidden />
                   {entry.degree}
                 </h3>

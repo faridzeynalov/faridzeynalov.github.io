@@ -47,7 +47,7 @@ export function About() {
           </Reveal>
 
           <Reveal delay={0.15} className="lg:col-span-5">
-            <dl className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-bg-elevated">
+            <dl className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-bg-elevated classic:rounded-none classic:border-x-0 classic:border-b-0 classic:bg-transparent [&_.fact]:classic:px-0">
               <Fact label={t("basedIn")}>
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="size-4 text-accent" aria-hidden />
@@ -77,7 +77,7 @@ export function About() {
 
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="grid gap-1 px-6 py-4 sm:grid-cols-[7.5rem_1fr] sm:gap-4">
+    <div className="fact grid gap-1 px-6 py-4 sm:grid-cols-[7.5rem_1fr] sm:gap-4">
       <dt className="pt-0.5 font-mono text-xs text-fg-subtle uppercase">{label}</dt>
       <dd className="text-[15px] text-fg">{children}</dd>
     </div>

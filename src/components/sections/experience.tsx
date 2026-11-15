@@ -30,15 +30,17 @@ export function Experience() {
                 key={job.company}
                 as="article"
                 file={toFileName(job.company, "md")}
-                className="relative rounded-2xl border border-border bg-bg-elevated p-6 md:p-8 dev:pt-14 dev:md:pt-16"
+                className="relative rounded-2xl border border-border bg-bg-elevated p-6 md:p-8 classic:rounded-none classic:border-x-0 classic:border-b-0 classic:bg-transparent classic:px-0 md:classic:px-0 dev:pt-14 dev:md:pt-16"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="flex items-start gap-4">
-                    <span className="mt-0.5 inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-bg-subtle text-fg-muted">
+                    <span className="mt-0.5 inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-bg-subtle text-fg-muted classic:hidden">
                       <Briefcase className="size-[18px]" aria-hidden />
                     </span>
                     <div>
-                      <h3 className="text-xl font-semibold tracking-tight">{job.role}</h3>
+                      <h3 className="text-xl font-semibold tracking-tight classic:text-[clamp(1.8rem,3.2vw,2.8rem)] classic:leading-[1.05] classic:font-light classic:tracking-[-0.045em]">
+                        {job.role}
+                      </h3>
                       <p className="mt-0.5 text-fg-muted">
                         {job.companyUrl ? (
                           <a

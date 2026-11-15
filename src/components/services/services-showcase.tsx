@@ -134,6 +134,8 @@ export function ServicesShowcase({ services }: { services: Service[] }) {
                 data-file={`${service.id}.tsx`}
                 className={cn(
                   "group relative flex scroll-mt-24 flex-col overflow-hidden rounded-3xl border border-border bg-bg-elevated p-7 transition-colors duration-500 hover:border-border-strong md:p-10 dev:pt-15 dev:md:pt-18",
+                  // Classic: a panel marked off by a hairline, no card.
+                  "classic:rounded-none classic:border-y-0 classic:border-r-0 classic:bg-transparent",
                   horizontal && "w-[min(64vw,780px)] shrink-0",
                   horizontal && current === index && "border-border-strong",
                 )}
@@ -144,25 +146,25 @@ export function ServicesShowcase({ services }: { services: Service[] }) {
               >
                 <div
                   className={cn(
-                    "pointer-events-none absolute -top-56 -right-56 size-[32rem] transition-opacity duration-700 [--glow-strength:15%] glow",
+                    "pointer-events-none absolute -top-56 -right-56 size-[32rem] transition-opacity duration-700 [--glow-strength:15%] glow classic:hidden",
                     horizontal && current === index ? "opacity-100" : "opacity-0",
                   )}
                   aria-hidden
                 />
                 <span
-                  className="pointer-events-none absolute right-6 bottom-0 font-mono text-[8rem] leading-[0.8] font-semibold text-fg/[0.05] select-none md:text-[12rem]"
+                  className="pointer-events-none absolute right-6 bottom-0 font-mono text-[8rem] leading-[0.8] font-semibold text-fg/[0.05] select-none md:text-[12rem] classic:font-sans classic:font-light classic:tracking-[-0.06em] classic:text-fg/[0.07]"
                   aria-hidden
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
 
-                <span className="relative inline-flex size-14 items-center justify-center rounded-2xl border border-border bg-bg-subtle text-accent transition-transform duration-500 group-hover:-rotate-6">
+                <span className="relative inline-flex size-14 items-center justify-center rounded-2xl border border-border bg-bg-subtle text-accent transition-transform duration-500 group-hover:-rotate-6 classic:hidden">
                   <Icon className="size-6" aria-hidden />
                 </span>
-                <p className="relative mt-8 font-mono text-xs text-fg-subtle uppercase">
+                <p className="relative mt-8 font-mono text-xs text-fg-subtle uppercase classic:mt-0">
                   {service.tagline}
                 </p>
-                <h2 className="relative mt-2 text-3xl font-semibold tracking-[-0.03em] text-balance md:text-4xl pixel:text-[calc(var(--pixel-scale)*1.25rem)] pixel:md:text-[calc(var(--pixel-scale)*1.5rem)]">
+                <h2 className="relative mt-2 text-3xl font-semibold tracking-[-0.03em] text-balance md:text-4xl classic:mt-4 classic:text-[clamp(2.2rem,4.2vw,3.75rem)] classic:leading-[1] classic:font-light classic:tracking-[-0.05em] md:classic:text-[clamp(2.2rem,4.2vw,3.75rem)] pixel:text-[calc(var(--pixel-scale)*1.25rem)] pixel:md:text-[calc(var(--pixel-scale)*1.5rem)]">
                   {service.title}
                 </h2>
                 <p className="relative mt-5 max-w-xl text-base leading-relaxed text-pretty text-fg-muted md:text-lg">

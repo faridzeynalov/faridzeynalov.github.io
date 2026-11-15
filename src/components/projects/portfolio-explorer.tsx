@@ -18,6 +18,7 @@ import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { useSkin } from "@/components/layout/use-appearance";
 import { ProjectCard } from "@/components/projects/project-card";
 import { ProjectList } from "@/components/projects/project-list";
+import { WorkIndex } from "@/components/projects/work-index";
 import { Button } from "@/components/ui/button";
 import { getIndustryFilters, isIndustry } from "@/lib/industries";
 import type { Skin } from "@/lib/theme";
@@ -94,7 +95,8 @@ export function PortfolioExplorer({
   const t = useTranslations("Portfolio");
   const locale = useLocale();
   const [filter, setFilter] = useState<Filter>("all");
-  const [chosenView, setView] = useState<View>("grid");
+  // Null until a view is picked (or asked for in the URL): then the style's default applies.
+  const [chosenView, setView] = useState<View | null>(null);
   /** Set once the controls respond (the page hydrates in parts; tests wait for it). */
   const [ready, setReady] = useState(false);
   const skin = useSkin();
@@ -102,11 +104,11 @@ export function PortfolioExplorer({
   // The styles' own views are made for larger screens: phones keep the grid and the list.
   // Before the style is known (server render) there's no third view yet either.
   const styleView = skin && wide ? STYLE_VIEWS[skin] : null;
+  // Classic opens on the index of names (the list); the other styles on the grid.
+  const defaultView: View = skin === "classic" ? "list" : "grid";
+  const picked = chosenView ?? defaultView;
   // A style's own view belongs to that style; in the others the grid stands in for it.
-  const view =
-    chosenView === "grid" || chosenView === "list" || chosenView === styleView
-      ? chosenView
-      : "grid";
+  const view = picked === "grid" || picked === "list" || picked === styleView ? picked : "grid";
   const filters = useMemo(
     () => getIndustryFilters(projects, industryLabels, locale),
     [projects, industryLabels, locale],
@@ -117,7 +119,7 @@ export function PortfolioExplorer({
       const value = new URLSearchParams(window.location.search).get(PARAM);
       setFilter(isIndustry(value) ? value : "all");
       const requested = new URLSearchParams(window.location.search).get(VIEW_PARAM);
-      setView(isView(requested) ? requested : "grid");
+      setView(isView(requested) ? requested : null);
       setReady(true);
     };
     syncFromUrl();
@@ -128,7 +130,7 @@ export function PortfolioExplorer({
   function selectView(next: View) {
     setView(next);
     const url = new URL(window.location.href);
-    if (next === "grid") url.searchParams.delete(VIEW_PARAM);
+    if (next === defaultView) url.searchParams.delete(VIEW_PARAM);
     else url.searchParams.set(VIEW_PARAM, next);
     window.history.replaceState(window.history.state, "", url);
   }
@@ -240,7 +242,20 @@ export function PortfolioExplorer({
         </Suspense>
       ) : view === "list" ? (
         <div className="mt-10">
-          <ProjectList projects={visible} industryLabels={industryLabels} />
+          {skin === "classic" ? (
+            <WorkIndex
+              viewLabel={t("viewProject")}
+              items={visible.map((project) => ({
+                slug: project.slug,
+                name: project.name,
+                domain: project.domain,
+                industry: industryLabels[project.industry],
+                thumb: project.images?.thumb,
+              }))}
+            />
+          ) : (
+            <ProjectList projects={visible} industryLabels={industryLabels} />
+          )}
         </div>
       ) : (
         <m.ul layout className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

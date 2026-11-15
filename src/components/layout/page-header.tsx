@@ -46,7 +46,7 @@ export function PageHeader({
         className,
       )}
     >
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
+      <div className="pointer-events-none absolute inset-0 -z-10 classic:hidden" aria-hidden>
         <div className="absolute inset-0 bg-grid mask-radial" />
         <div className="absolute -top-80 left-[12%] h-[48rem] w-[58rem] [--glow-strength:10%] glow" />
       </div>

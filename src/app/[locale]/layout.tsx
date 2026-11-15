@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono, Geologica, Instrument_Serif } from "next/font/google";
 import { notFound } from "next/navigation";
 import { CursorEffects } from "@/components/layout/cursor-effects";
 import { GameLauncher } from "@/components/games/game-launcher";
+import { SiteIntro, INTRO_SCRIPT } from "@/components/motion/site-intro";
+import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { SupportCoffee } from "@/components/layout/support-coffee";
 import { RouteProgress } from "@/components/layout/route-progress";
 import { ThemeSync } from "@/components/layout/theme-sync";
@@ -38,6 +40,13 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin", "latin-ext", "cyrillic"],
+});
+// The Classic style's typeface: one variable grotesk with slant and sharpness axes, which the
+// accent words use instead of a second (serif) family.
+const geologica = Geologica({
+  variable: "--font-geologica",
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  axes: ["SHRP", "slnt", "CRSV"],
 });
 const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument-serif",
@@ -165,10 +174,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       lang={locale}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${instrumentSerifSchwa.variable} ${skinFontVariables}`}
+      className={`${geologica.variable} ${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${instrumentSerifSchwa.variable} ${skinFontVariables}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         {locale === routing.defaultLocale && (
           <script dangerouslySetInnerHTML={{ __html: savedLocaleRedirect }} />
         )}
@@ -183,6 +193,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             {t("skip")}
           </a>
           <MotionProvider>
+            <SiteIntro name={profile.name} />
             <ThemeSync />
             <RouteProgress />
             <SiteHeader tree={tree} />
@@ -190,6 +201,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             <SiteFooter />
             <CursorEffects />
             <GameLauncher />
+            <SmoothScroll />
             <SupportCoffee />
           </MotionProvider>
         </NextIntlClientProvider>

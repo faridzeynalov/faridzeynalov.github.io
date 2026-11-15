@@ -6,6 +6,16 @@ async function portfolioReady(page: Page) {
   await expect(page.getByRole("group", { name: "Layout" })).toHaveAttribute("data-ready", "true");
 }
 
+/**
+ * How many projects the portfolio lists, from its "Showing N projects" line: the built-in data and
+ * the admin's (a local database) can hold different numbers.
+ */
+async function projectCount(page: Page) {
+  const status = page.getByRole("status").filter({ hasText: /Showing [0-9]+ projects/ });
+  await expect(status).toBeVisible();
+  return Number((await status.textContent())!.match(/[0-9]+/)![0]);
+}
+
 /** Collects same-origin requests that failed, so broken assets/prefetches are caught. */
 function trackFailedRequests(page: Page) {
   const failed: string[] = [];
@@ -45,23 +55,22 @@ test.describe("home", () => {
     expect(failed).toEqual([]);
   });
 
-  test("hero showcase lets visitors pick a project", async ({ page }) => {
+  test("the work index lists the featured projects and opens one", async ({ page }) => {
     await page.goto("./");
-    const picker = page.getByRole("group", { name: "Choose a featured project" });
-    await picker.getByRole("button", { name: "Show 24K.az" }).click();
-    await expect(picker.getByRole("button", { name: "Show 24K.az" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    await expect(page.getByAltText("Homepage of 24k.az").first()).toBeVisible();
+    const index = page.locator("section[aria-labelledby='work-title'] ol");
+    await expect(index.locator("li a").first()).toBeVisible();
+    const href = await index.locator("li a").first().getAttribute("href");
+    expect(href).toMatch(/\/portfolio\/[a-z0-9-]+$/);
+    await index.locator("li a").first().click();
+    await expect(page).toHaveURL(new RegExp(`${href}$`));
   });
 });
 
 test.describe("portfolio", () => {
   test("filters projects by industry", async ({ page }) => {
-    await page.goto("portfolio");
+    await page.goto("portfolio?view=grid");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.locator("main article")).toHaveCount(29);
+    await expect(page.locator("main article")).toHaveCount(await projectCount(page));
 
     await page.getByRole("button", { name: /^E-commerce/ }).click();
     await expect(page).toHaveURL(/industry=e-commerce/);
@@ -69,11 +78,13 @@ test.describe("portfolio", () => {
   });
 
   test("every project detail page is generated and navigable", async ({ page }) => {
-    await page.goto("portfolio");
+    await page.goto("portfolio?view=grid");
+    const count = await projectCount(page);
+    await expect(page.locator("main article")).toHaveCount(count);
     const hrefs = await page
       .locator("main article h2 a")
       .evaluateAll((links) => links.map((link) => link.getAttribute("href")!));
-    expect(hrefs).toHaveLength(29);
+    expect(hrefs).toHaveLength(count);
 
     for (const href of hrefs) {
       const response = await page.request.get(href);
@@ -158,7 +169,7 @@ test("new pages start at the top; Back restores the previous position", async ({
   await page.evaluate(() => window.scrollTo({ top: 1200, behavior: "instant" }));
   const atClick = await page.evaluate(() => Math.round(window.scrollY));
   await page
-    .locator("main article h2 a")
+    .locator("main ol > li a[href*='/portfolio/']")
     .nth(4)
     .evaluate((el: HTMLElement) => el.click());
   await expect(page).toHaveURL(/\/portfolio\/[a-z0-9-]+$/);
@@ -171,14 +182,17 @@ test("new pages start at the top; Back restores the previous position", async ({
     .toBeGreaterThan(atClick - 5);
 });
 
-test("portfolio list view shows every project", async ({ page }) => {
+test("portfolio opens on the index of names and switches to the grid", async ({ page }) => {
   await page.goto("portfolio");
   await portfolioReady(page);
-  await page.getByRole("button", { name: "List view" }).click();
-  await expect(page).toHaveURL(/view=list/);
-  await expect(page.locator("main ul h2")).toHaveCount(29);
+  const count = await projectCount(page);
+  // Classic's default view: one row (a link) per project.
+  await expect(page.locator("main ol > li a[href*='/portfolio/']")).toHaveCount(count);
   await page.getByRole("button", { name: "Grid view" }).click();
-  await expect(page.locator("main article")).toHaveCount(29);
+  await expect(page).toHaveURL(/view=grid/);
+  await expect(page.locator("main article")).toHaveCount(count);
+  await page.getByRole("button", { name: "List view" }).click();
+  await expect(page).not.toHaveURL(/view=/);
 });
 
 test("CV page shows the CV content and links to the PDF", async ({ page }) => {
@@ -474,6 +488,7 @@ test.describe("journal", () => {
     await expect(page).toHaveURL(/view=journal/);
     await page.getByRole("button", { name: /Open the journal/ }).click();
 
+    const total = await projectCount(page);
     const journal = page.getByRole("dialog", { name: "Portfolio" });
     const counter = journal.locator("[aria-live]");
     await expect(counter).toHaveText("Portfolio");
@@ -481,14 +496,14 @@ test.describe("journal", () => {
     if (isMobile) {
       const box = (await journal.locator(".journal-pages").boundingBox())!;
       await page.mouse.click(box.x + box.width * 0.9, box.y + box.height * 0.9);
-      await expect(counter).toHaveText("1 / 29");
+      await expect(counter).toHaveText(`1 / ${total}`);
     } else {
       await journal.getByRole("button", { name: "Next page" }).click();
-      await expect(counter).toHaveText("1 / 29");
+      await expect(counter).toHaveText(`1 / ${total}`);
       await journal.getByRole("button", { name: "Next page" }).click();
-      await expect(counter).toHaveText("2–3 / 29");
+      await expect(counter).toHaveText(`2–3 / ${total}`);
       await page.keyboard.press("ArrowLeft");
-      await expect(counter).toHaveText("1 / 29");
+      await expect(counter).toHaveText(`1 / ${total}`);
     }
     await page.keyboard.press("Escape");
     await expect(journal).toBeHidden();
@@ -563,10 +578,11 @@ test("the football style's portfolio is a sticker album", async ({ page, isMobil
   await page.getByRole("button", { name: "Sticker album" }).click();
   await expect(page).toHaveURL(/view=album/);
   // A sticker for every project, numbered through the album, each linking to its project.
+  const total = await projectCount(page);
   const stickers = page.locator(".sticker");
-  await expect(stickers).toHaveCount(29);
+  await expect(stickers).toHaveCount(total);
   await expect(stickers.first().locator(".sticker-number")).toHaveText("01");
-  await expect(stickers.last().locator(".sticker-number")).toHaveText("29");
+  await expect(stickers.last().locator(".sticker-number")).toHaveText(String(total));
   await stickers.first().click();
   await expect(page).toHaveURL(/\/portfolio\/[a-z0-9-]+$/);
 });

@@ -36,7 +36,7 @@ export function MessageComposer({ email }: { email: string }) {
       }}
       aria-describedby={noteId}
       data-file="message.md"
-      className="relative rounded-3xl border border-border bg-bg-elevated p-6 md:p-10 dev:pt-14 dev:md:pt-18"
+      className="relative rounded-3xl border border-border bg-bg-elevated p-6 md:p-10 classic:rounded-none classic:border-x-0 classic:border-b-0 classic:bg-transparent classic:px-0 md:classic:px-0 dev:pt-14 dev:md:pt-18"
     >
       <fieldset>
         <legend className="font-mono text-xs text-fg-subtle uppercase">{t("topic")}</legend>

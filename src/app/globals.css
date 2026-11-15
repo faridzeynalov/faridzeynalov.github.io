@@ -13,6 +13,9 @@
 
 /* Site style (Appearance menu): `dev:`, `pixel:` (8-bit), `paper:`, `chess:` and `football:` apply in that
    style. */
+/* The main style. Its editorial look (open rows, no cards) sits behind classic:, so the other styles
+   keep the cards they decorate. */
+@custom-variant classic (&:where([data-skin="classic"], [data-skin="classic"] *));
 @custom-variant dev (&:where([data-skin="dev"], [data-skin="dev"] *));
 @custom-variant pixel (&:where([data-skin="pixel"], [data-skin="pixel"] *));
 @custom-variant paper (&:where([data-skin="paper"], [data-skin="paper"] *));
@@ -25,20 +28,20 @@
 
 /* Light palette. Dark (below) also applies to :root when no class is set, e.g. without JS. */
 .light {
-  --bg: #f7f6f3;
-  --bg-elevated: #ffffff;
-  --bg-subtle: #efede8;
-  --bg-inset: #e8e6e0;
-  --fg: #111113;
-  --fg-muted: #4f4f57;
-  --fg-subtle: #6c6c75;
-  --border: rgb(17 17 19 / 0.09);
-  --border-strong: rgb(17 17 19 / 0.16);
-  --accent: #c2410c;
-  --accent-soft: rgb(194 65 12 / 0.1);
+  --bg: #eeebe4;
+  --bg-elevated: #f6f4ef;
+  --bg-subtle: #e6e2d9;
+  --bg-inset: #dcd7cc;
+  --fg: #121211;
+  --fg-muted: #4b4843;
+  --fg-subtle: #6c6862;
+  --border: rgb(18 18 17 / 0.1);
+  --border-strong: rgb(18 18 17 / 0.2);
+  --accent: #c43c0b;
+  --accent-soft: rgb(196 60 11 / 0.1);
   --accent-fg: #ffffff;
-  --ring: #c2410c;
-  --grid-line: rgb(17 17 19 / 0.055);
+  --ring: #c43c0b;
+  --grid-line: rgb(18 18 17 / 0.06);
   --shadow-color: 30 20 10;
   --frame-bg: #ffffff;
   --frame-bar: #f1efea;
@@ -53,20 +56,20 @@
 
 :root:not(.light),
 .dark {
-  --bg: #0a0a0c;
-  --bg-elevated: #121215;
-  --bg-subtle: #17171b;
-  --bg-inset: #1e1e23;
-  --fg: #ededef;
-  --fg-muted: #a6a6b0;
-  --fg-subtle: #8b8b95;
-  --border: rgb(255 255 255 / 0.08);
-  --border-strong: rgb(255 255 255 / 0.15);
-  --accent: #ff8a5b;
-  --accent-soft: rgb(255 138 91 / 0.12);
-  --accent-fg: #160a05;
-  --ring: #ff8a5b;
-  --grid-line: rgb(255 255 255 / 0.045);
+  --bg: #0c0c0b;
+  --bg-elevated: #141413;
+  --bg-subtle: #1a1a18;
+  --bg-inset: #23221f;
+  --fg: #ece8e1;
+  --fg-muted: #a9a49b;
+  --fg-subtle: #827d75;
+  --border: rgb(236 232 225 / 0.1);
+  --border-strong: rgb(236 232 225 / 0.18);
+  --accent: #ff5a1f;
+  --accent-soft: rgb(255 90 31 / 0.12);
+  --accent-fg: #0c0c0b;
+  --ring: #ff5a1f;
+  --grid-line: rgb(236 232 225 / 0.04);
   --shadow-color: 0 0 0;
   --frame-bg: #141418;
   --frame-bar: #1b1b20;
@@ -79,11 +82,21 @@
   color-scheme: dark;
 }
 
-/* Classic style fonts. */
+/* Classic style fonts: Geologica throughout; accent words lean and sharpen (see .accent-text). */
 :root {
-  --font-body: var(--font-geist-sans);
-  --font-accent: var(--font-instrument-serif-schwa), var(--font-instrument-serif);
+  --font-body: var(--font-geologica), var(--font-geist-sans);
+  --font-accent: var(--font-geologica), var(--font-geist-sans);
   --font-code: var(--font-geist-mono);
+}
+
+/* Classic: the accent word is the same face, slanted and sharpened, not a serif italic. */
+:root:not([data-skin]) .accent-text,
+:root[data-skin="classic"] .accent-text {
+  font-style: normal;
+  font-weight: 300;
+  font-variation-settings:
+    "slnt" -12,
+    "SHRP" 100;
 }
 
 /*
@@ -222,12 +235,101 @@
 
 @utility animate-enter {
   animation: enter 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: var(--delay, 0ms);
+  animation-delay: calc(var(--delay, 0ms) + var(--intro-wait, 0ms));
+}
+
+/* A hairline underline that runs out to the right on hover and back in from the left. */
+@utility link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  padding-bottom: 2px;
+  transition: background-size 0.6s var(--ease-out-expo);
+  &:hover {
+    background-position: 100% 100%;
+    background-size: 0% 1px;
+  }
 }
 
 @utility animate-rise {
   animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: var(--delay, 0ms);
+  animation-delay: calc(var(--delay, 0ms) + var(--intro-wait, 0ms));
+}
+
+/*
+ * The opening curtain (components/motion/site-intro.tsx): Classic only, first page of a visit,
+ * not with reduced motion. While it's up, the page's entrance animations wait (--intro-wait).
+ */
+.site-intro {
+  display: none;
+}
+
+:root[data-skin="classic"]:not([data-intro-seen]) {
+  --intro-wait: 1250ms;
+}
+
+:root[data-skin="classic"]:not([data-intro-seen]) .site-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: var(--fg);
+  color: var(--bg);
+  animation: intro-lift 0.9s 1.4s cubic-bezier(0.76, 0, 0.24, 1) both;
+  pointer-events: none;
+}
+
+.site-intro__mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.site-intro__name {
+  display: block;
+  font-size: clamp(2.6rem, 9vw, 9rem);
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  animation: rise 0.9s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* A hairline along the bottom that fills as the curtain waits. */
+.site-intro__count {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  animation: intro-fill 1.2s 0.1s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes intro-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes intro-lift {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-skin="classic"]:not([data-intro-seen]) {
+    --intro-wait: 0ms;
+  }
+
+  :root[data-skin="classic"]:not([data-intro-seen]) .site-intro {
+    display: none;
+  }
 }
 
 /*
@@ -669,6 +771,16 @@ html.has-custom-cursor :is(input, textarea, [contenteditable="true"]) {
     transparent 300deg
   );
   animation: ai-border-spin 10s linear infinite;
+}
+
+/* Classic: no spinning border; the panel is an open row like the rest. */
+:root[data-skin="classic"] .ai-border {
+  background: transparent;
+}
+
+:root[data-skin="classic"] .ai-border::before,
+:root[data-skin="classic"] .ai-border::after {
+  content: none;
 }
 
 .ai-border::after {

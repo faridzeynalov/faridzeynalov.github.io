@@ -156,3 +156,10 @@
   background: var(--accent);
   color: var(--accent-fg);
 }
+
+/* Large names set like headings (the work index, the domain band): in the display face. */
+:root[data-skin="pixel"] .display-face {
+  font-family: var(--font-display), monospace;
+  font-weight: 400;
+  letter-spacing: 0;
+}

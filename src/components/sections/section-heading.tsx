@@ -36,7 +36,7 @@ export function SectionHeading({
       as="header"
       className={cn("flex flex-col gap-6 md:flex-row md:items-end md:justify-between", className)}
     >
-      <div className="max-w-2xl">
+      <div className="max-w-4xl">
         <SectionEyebrow index={index} className="mb-4">
           {eyebrow}
         </SectionEyebrow>
@@ -57,7 +57,7 @@ export function SectionHeading({
 
 /** Size and weight of section titles (smaller in Developer and 8-bit: their fonts run wider). */
 export const sectionTitleClass =
-  "text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance dev:text-[clamp(1.75rem,3.9vw,2.75rem)] pixel:text-[calc(var(--pixel-scale)*clamp(1.2rem,2.7vw,1.9rem))] pixel:leading-[1.45]";
+  "text-[clamp(2.4rem,6.2vw,5.5rem)] leading-[0.95] font-light tracking-[-0.05em] text-balance dev:text-[clamp(1.75rem,3.9vw,2.75rem)] pixel:text-[calc(var(--pixel-scale)*clamp(1.2rem,2.7vw,1.9rem))] pixel:leading-[1.45]";
 
 /** Chess style: each section is marked by a piece, rising in rank down the page to the crown. */
 const PIECES = [ChessPawn, ChessKnight, ChessBishop, ChessRook, ChessQueen, ChessKing, Crown];

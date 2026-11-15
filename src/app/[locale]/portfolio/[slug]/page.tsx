@@ -99,7 +99,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/portf
     <article>
       {/* Header */}
       <header className="relative overflow-hidden pt-28 pb-12 md:pt-36">
-        <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
+        <div className="pointer-events-none absolute inset-0 -z-10 classic:hidden" aria-hidden>
           <div className="absolute inset-0 bg-grid mask-radial" />
           <div
             className="absolute -top-72 left-1/2 h-[48rem] w-[74rem] -translate-x-1/2 [--glow-strength:25%] glow"
@@ -132,7 +132,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/portf
                 {industry}
                 {project.group && <span>· {project.group}</span>}
               </p>
-              <h1 className="mt-5 text-[clamp(2.5rem,6.5vw,5rem)] leading-[1] font-semibold tracking-[-0.045em] text-balance pixel:text-[calc(var(--pixel-scale)*clamp(1.5rem,4vw,3rem))] pixel:leading-[1.3]">
+              <h1 className="mt-5 text-[clamp(2.5rem,6.5vw,5rem)] leading-[1] font-semibold tracking-[-0.045em] text-balance classic:text-[clamp(3rem,9vw,8.5rem)] classic:leading-[0.9] classic:font-light classic:tracking-[-0.06em] pixel:text-[calc(var(--pixel-scale)*clamp(1.5rem,4vw,3rem))] pixel:leading-[1.3]">
                 {project.name}
               </h1>
               <p className="mt-6 max-w-2xl text-lg text-pretty text-fg-muted md:text-xl">
@@ -160,7 +160,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/portf
       <section aria-label={t("preview")} className="pb-16">
         <div className="container-page">
           <Enter delay={240} className="[--enter-y:28px]">
-            <div className="relative overflow-hidden rounded-[2rem] border border-border bg-bg-subtle px-[5%] pt-[5%] pb-[8%] sm:pb-[5%]">
+            <div className="relative overflow-hidden rounded-[2rem] border border-border bg-bg-subtle px-[5%] pt-[5%] pb-[8%] sm:pb-[5%] classic:rounded-md classic:border-0">
               <div
                 className="pointer-events-none absolute inset-0 opacity-35"
                 style={{
@@ -169,7 +169,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/portf
                 aria-hidden
               />
               <div
-                className="pointer-events-none absolute inset-0 bg-grid opacity-70"
+                className="pointer-events-none absolute inset-0 bg-grid opacity-70 classic:hidden"
                 aria-hidden
               />
               {project.images ? (
@@ -211,7 +211,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/portf
       <section aria-label={t("details")} className="py-16">
         <div className="container-page grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
-            <dl className="divide-y divide-border rounded-2xl border border-border bg-bg-elevated">
+            <dl className="divide-y divide-border rounded-2xl border border-border bg-bg-elevated classic:rounded-none classic:border-x-0 classic:border-b-0 classic:bg-transparent [&>div]:classic:px-0">
               {meta.map((item) => (
                 <div key={item.label} className="px-5 py-4">
                   <dt className="font-mono text-[11px] text-fg-subtle uppercase">{item.label}</dt>
@@ -245,7 +245,9 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/portf
 
             {project.contribution && (
               <Reveal>
-                <h2 className="text-2xl font-semibold tracking-tight">{t("myRole")}</h2>
+                <h2 className="text-2xl font-semibold tracking-tight classic:text-[clamp(1.9rem,3.4vw,3rem)] classic:leading-[1] classic:font-light classic:tracking-[-0.045em]">
+                  {t("myRole")}
+                </h2>
                 <p className="mt-4 text-lg text-pretty text-fg-muted">{project.contribution}</p>
               </Reveal>
             )}
@@ -253,17 +255,23 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/portf
             {project.liveFeatures.length > 0 && (
               <div>
                 <Reveal>
-                  <h2 className="text-2xl font-semibold tracking-tight">{t("onLiveSite")}</h2>
+                  <h2 className="text-2xl font-semibold tracking-tight classic:text-[clamp(1.9rem,3.4vw,3rem)] classic:leading-[1] classic:font-light classic:tracking-[-0.045em]">
+                    {t("onLiveSite")}
+                  </h2>
                   <p className="mt-2 text-fg-muted">
                     {t("onLiveSiteText", { domain: project.domain })}
                   </p>
                 </Reveal>
-                <Stagger as="ul" className="mt-6 grid gap-3 sm:grid-cols-2" stagger={0.06}>
+                <Stagger
+                  as="ul"
+                  className="mt-6 grid gap-3 sm:grid-cols-2 classic:gap-x-8 classic:gap-y-0"
+                  stagger={0.06}
+                >
                   {project.liveFeatures.map((feature) => (
                     <StaggerItem
                       as="li"
                       key={feature}
-                      className="flex gap-3 rounded-xl border border-border bg-bg-elevated p-4 text-[15px] text-pretty"
+                      className="flex gap-3 rounded-xl border border-border bg-bg-elevated p-4 text-[15px] text-pretty classic:rounded-none classic:border-x-0 classic:border-t-0 classic:bg-transparent classic:px-0"
                     >
                       <Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
                       {feature}

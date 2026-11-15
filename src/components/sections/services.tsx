@@ -93,7 +93,7 @@ export function Services({ services }: { services: Service[] }) {
   return (
     <section id="services" aria-labelledby="services-title" className="relative py-24 md:py-32">
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[40rem] bg-grid mask-radial opacity-60"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[40rem] bg-grid mask-radial opacity-60 classic:hidden"
         aria-hidden
       />
       <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-16">
@@ -249,12 +249,14 @@ function ServiceCard({
         className={cn(
           "group relative overflow-hidden rounded-2xl border bg-bg-elevated p-6 transition-[border-color,box-shadow] duration-500 md:p-8 dev:pt-14 dev:md:pt-16",
           active ? "border-border-strong shadow-float" : "border-border",
+          // Classic: an open row under a hairline, no card.
+          "classic:rounded-none classic:border-x-0 classic:border-b-0 classic:border-border classic:bg-transparent classic:px-0 classic:shadow-none md:classic:px-0",
         )}
       >
         {/* Accent wash when active */}
         <div
           className={cn(
-            "pointer-events-none absolute -top-44 -right-44 size-[26rem] transition-opacity duration-700 [--glow-strength:15%] glow",
+            "pointer-events-none absolute -top-44 -right-44 size-[26rem] transition-opacity duration-700 [--glow-strength:15%] glow classic:hidden",
             active ? "opacity-100" : "opacity-0",
           )}
           aria-hidden
@@ -264,7 +266,7 @@ function ServiceCard({
         <span
           data-parallax
           className={cn(
-            "pointer-events-none absolute top-3 right-5 font-mono text-[7rem] leading-none font-semibold text-transparent transition-[-webkit-text-stroke-color] duration-500 will-change-transform select-none [-webkit-text-stroke:1.5px_color-mix(in_oklab,var(--fg)_18%,transparent)] md:text-[9rem] dev:top-11",
+            "pointer-events-none absolute top-3 right-5 font-mono text-[7rem] leading-none font-semibold text-transparent transition-[-webkit-text-stroke-color] duration-500 will-change-transform select-none [-webkit-text-stroke:1.5px_color-mix(in_oklab,var(--fg)_18%,transparent)] md:text-[9rem] classic:hidden dev:top-11",
             active &&
               "[-webkit-text-stroke-color:color-mix(in_oklab,var(--accent)_70%,transparent)]",
           )}
@@ -275,7 +277,7 @@ function ServiceCard({
 
         <div className="relative flex items-start gap-4">
           <m.span
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-border bg-bg-subtle text-accent"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-border bg-bg-subtle text-accent classic:hidden"
             variants={{
               hidden: { rotate: -25, scale: 0.6, opacity: 0 },
               show: {
@@ -289,19 +291,24 @@ function ServiceCard({
             <Icon className="size-5" aria-hidden />
           </m.span>
           <div>
-            <p className="font-mono text-[11px] text-fg-subtle uppercase">{service.tagline}</p>
-            <h3 className="mt-1 text-xl font-semibold tracking-tight md:text-2xl">
+            <p className="font-mono text-[11px] text-fg-subtle uppercase">
+              <span className="mr-2 hidden text-accent classic:inline">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              {service.tagline}
+            </p>
+            <h3 className="mt-1 text-xl font-semibold tracking-tight md:text-2xl classic:mt-3 classic:text-[clamp(1.9rem,3.4vw,3rem)] classic:leading-[1] classic:font-light classic:tracking-[-0.045em]">
               {service.title}
             </h3>
           </div>
         </div>
 
-        <p className="relative mt-5 text-[15px] leading-relaxed text-pretty text-fg-muted md:text-base">
+        <p className="relative mt-5 max-w-xl text-[15px] leading-relaxed text-pretty text-fg-muted md:text-base">
           {service.description}
         </p>
 
         <m.ul
-          className="relative mt-6 grid gap-2.5 sm:grid-cols-2"
+          className="relative mt-6 grid gap-2.5 sm:grid-cols-2 classic:gap-x-8 classic:gap-y-0"
           variants={{
             hidden: {},
             show: { transition: { staggerChildren: 0.07, delayChildren: 0.25 } },
@@ -311,7 +318,7 @@ function ServiceCard({
           {service.deliverables.map((item) => (
             <m.li
               key={item}
-              className="flex gap-2.5 rounded-lg border border-border bg-bg-subtle/50 px-3 py-2.5 text-sm text-pretty"
+              className="flex gap-2.5 rounded-lg border border-border bg-bg-subtle/50 px-3 py-2.5 text-sm text-pretty classic:rounded-none classic:border-x-0 classic:border-t-0 classic:bg-transparent classic:px-0 classic:py-3"
               variants={{
                 hidden: { opacity: 0, x: -12 },
                 show: { opacity: 1, x: 0, transition: { duration: 0.5, ease } },

@@ -673,3 +673,9 @@
     transform: none;
   }
 }
+
+/* Large names set like headings (the work index, the domain band): in the display face. */
+:root[data-skin="football"] .display-face {
+  font-family: var(--font-display), "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+}

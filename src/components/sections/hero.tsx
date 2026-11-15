@@ -1,79 +1,50 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Magnetic } from "@/components/motion/magnetic";
 import { HeroIntro } from "@/components/sections/hero-intro";
-import { HeroShowcase, type ShowcaseItem } from "@/components/sections/hero-showcase";
-import { buttonVariants } from "@/components/ui/button";
 import { useProfile } from "@/data/profile";
 import { Link } from "@/i18n/navigation";
-import { useAppLocale } from "@/i18n/use-app-locale";
-import { industryLabels, useContentOverrides } from "@/lib/content-overrides";
-import { featuredOf } from "@/lib/projects";
 import type { Project } from "@/types/project";
 
-export function Hero({ projects }: { projects: Project[] }) {
-  const locale = useAppLocale();
+// The projects aren't shown here any more (the work index follows right below); kept in the
+// signature so the page's call stays the same.
+export function Hero(_props: { projects: Project[] }) {
   const t = useTranslations("Hero");
   const profile = useProfile();
-  const industries = industryLabels(locale, useContentOverrides());
-
-  const showcase: ShowcaseItem[] = featuredOf(projects).flatMap((project) =>
-    project.images
-      ? [
-          {
-            slug: project.slug,
-            name: project.name,
-            domain: project.domain,
-            industry: industries[project.industry],
-            stack: project.stack,
-            cover: project.images.cover,
-            mobile: project.images.mobile,
-          },
-        ]
-      : [],
-  );
-
-  const stats = [
-    { value: profile.yearsOfExperience, label: t("statYears") },
-    { value: profile.sitesShipped, label: t("statSites") },
-    { value: String(profile.industries.length), label: t("statIndustries") },
-  ];
 
   return (
-    <section
-      aria-labelledby="hero-title"
-      className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28"
-    >
-      {/* Backdrop: grid + soft accent glow */}
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-        <div className="absolute inset-0 bg-grid mask-radial" />
-        <div className="absolute -top-72 left-1/2 h-[54rem] w-[78rem] -translate-x-1/2 [--glow-strength:10%] glow" />
-      </div>
-
-      <div className="container-page grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
+    <section aria-labelledby="hero-title" className="relative pt-24 pb-16 md:pt-28 md:pb-20">
+      <div className="container-page">
         <HeroIntro
           name={profile.name}
+          city={profile.location.split(",")[0]}
           badge={t("badge")}
           jobTitle={t("jobTitle")}
           tagline={t("tagline")}
           intro={t("intro", { years: profile.yearsOfExperience, sites: profile.sitesShipped })}
           actions={
             <>
-              <Link href="/portfolio" className={buttonVariants({ size: "lg" })}>
-                {t("viewWork")}
-                <ArrowRight aria-hidden />
-              </Link>
+              <Magnetic>
+                <Link
+                  href="/portfolio"
+                  className="group inline-flex items-center gap-3 rounded-pill bg-fg py-3.5 pr-4 pl-6 text-[15px] font-medium text-bg transition-colors hover:bg-accent hover:text-accent-fg"
+                >
+                  {t("viewWork")}
+                  <span className="grid size-7 place-items-center rounded-full bg-bg/15 transition-transform duration-500 ease-out-expo group-hover:rotate-[-45deg]">
+                    <ArrowDownRight className="size-4" aria-hidden />
+                  </span>
+                </Link>
+              </Magnetic>
               <Link
                 href="/contact"
-                className={buttonVariants({ variant: "secondary", size: "lg" })}
+                className="inline-flex items-center gap-1.5 link-line text-[15px]"
               >
                 {t("contactMe")}
+                <ArrowUpRight className="size-4" aria-hidden />
               </Link>
             </>
           }
-          stats={stats}
         />
-
-        <HeroShowcase items={showcase} />
       </div>
     </section>
   );

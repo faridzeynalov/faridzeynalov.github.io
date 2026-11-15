@@ -389,3 +389,8 @@
     transition: none;
   }
 }
+
+/* Large names set like headings (the work index, the domain band): in the display face. */
+:root[data-skin="chess"] .display-face {
+  font-family: var(--font-display), Georgia, serif;
+}

@@ -69,7 +69,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
               key={index}
               className={
                 index % 2 === 0
-                  ? "text-[clamp(3.5rem,10vw,9rem)] leading-none font-semibold tracking-[-0.05em] whitespace-nowrap"
+                  ? "text-[clamp(3.5rem,10vw,9rem)] leading-none font-semibold tracking-[-0.05em] whitespace-nowrap classic:font-light classic:tracking-[-0.06em]"
                   : "font-serif text-[clamp(3.5rem,10vw,9rem)] leading-none whitespace-nowrap text-transparent italic [-webkit-text-stroke:1.5px_var(--accent)]"
               }
             >
@@ -88,7 +88,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
           <div className="lg:col-span-5">
             <Stagger as="ul" className="space-y-3" stagger={0.08}>
               <StaggerItem as="li">
-                <div className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-bg-elevated p-5 transition-colors hover:border-border-strong">
+                <div className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-bg-elevated p-5 transition-colors hover:border-border-strong classic:rounded-none classic:border-x-0 classic:border-t-0 classic:bg-transparent classic:px-0">
                   <a href={`mailto:${profile.email}`} className="flex min-w-0 items-center gap-4">
                     <IconTile>
                       <Mail aria-hidden />
@@ -123,7 +123,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                 </StaggerItem>
               )}
               <StaggerItem as="li">
-                <div className="flex items-center gap-4 rounded-2xl border border-border bg-bg-elevated p-5">
+                <div className="flex items-center gap-4 rounded-2xl border border-border bg-bg-elevated p-5 classic:rounded-none classic:border-x-0 classic:border-t-0 classic:bg-transparent classic:px-0">
                   <IconTile>
                     <MapPin aria-hidden />
                   </IconTile>
@@ -182,7 +182,7 @@ function ContactRow({
       href={href}
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
       {...(download ? { download: true } : {})}
-      className="group flex items-center gap-4 rounded-2xl border border-border bg-bg-elevated p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-border-strong"
+      className="group flex items-center gap-4 rounded-2xl border border-border bg-bg-elevated p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-border-strong classic:rounded-none classic:border-x-0 classic:border-t-0 classic:bg-transparent classic:px-0 classic:hover:translate-x-1 classic:hover:translate-y-0"
     >
       <IconTile>{icon}</IconTile>
       <span className="min-w-0">

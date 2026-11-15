@@ -10,7 +10,6 @@ import { MobileNav } from "@/components/layout/mobile-nav";
 import { PortalMenu } from "@/components/layout/portal-menu";
 import { AppearanceMenu } from "@/components/layout/appearance-menu";
 import { useActiveNav } from "@/components/layout/use-active-nav";
-import { buttonVariants } from "@/components/ui/button";
 import { navItems } from "@/lib/site";
 import { usePageEnabled } from "@/lib/site-overrides";
 import { cn } from "@/lib/utils";
@@ -46,17 +45,18 @@ export function SiteHeader({ tree }: { tree: TreeNode[] }) {
         <Logo />
 
         <nav aria-label={t("main")} className="hidden md:block">
-          <ul className="flex items-center gap-1 rounded-pill border border-border bg-bg-elevated/50 p-1 backdrop-blur">
+          <ul className="flex items-center gap-7">
             {navItems
               .filter((item) => pageEnabled(item.href))
               .map((item) => {
                 const isActive = active === item.href;
                 return (
                   <li key={item.href} className="relative">
+                    {/* The current page: a hairline under it that slides between links. */}
                     {isActive && (
                       <m.span
                         layoutId="nav-pill"
-                        className="absolute inset-0 rounded-pill bg-bg-inset"
+                        className="absolute inset-x-0 -bottom-0.5 h-px bg-fg"
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                         aria-hidden
                       />
@@ -65,7 +65,7 @@ export function SiteHeader({ tree }: { tree: TreeNode[] }) {
                       href={item.href}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "relative block rounded-pill px-4 py-1.5 text-[13.5px] transition-colors",
+                        "relative block py-1 text-[13.5px] transition-colors",
                         isActive ? "text-fg" : "text-fg-muted hover:text-fg",
                       )}
                     >
@@ -80,10 +80,7 @@ export function SiteHeader({ tree }: { tree: TreeNode[] }) {
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
           <AppearanceMenu />
-          <Link
-            href="/contact"
-            className={cn(buttonVariants({ size: "sm" }), "hidden lg:inline-flex")}
-          >
+          <Link href="/contact" className="mx-2 hidden link-line text-[13.5px] lg:inline-block">
             {t("letsTalk")}
           </Link>
           {/* Rightmost; phones have it in the menu, where there is room. */}

@@ -26,6 +26,7 @@ function PagerLink({ project, direction }: { project: Project; direction: "previ
       rel={isNext ? "next" : "prev"}
       className={cn(
         "group relative flex flex-col gap-2 overflow-hidden rounded-2xl border border-border bg-bg-elevated p-6 transition-colors duration-300 hover:border-border-strong",
+        "classic:rounded-none classic:border-x-0 classic:border-b-0 classic:bg-transparent classic:px-0 classic:py-8",
         isNext && "sm:items-end sm:text-right",
       )}
     >
@@ -45,7 +46,9 @@ function PagerLink({ project, direction }: { project: Project; direction: "previ
           <Icon className="size-3.5 transition-transform group-hover:translate-x-1" aria-hidden />
         )}
       </span>
-      <span className="relative text-xl font-semibold tracking-tight">{project.name}</span>
+      <span className="relative text-xl font-semibold tracking-tight transition-colors classic:text-[clamp(1.8rem,4vw,3.5rem)] classic:leading-[1] classic:font-light classic:tracking-[-0.05em] classic:group-hover:text-accent">
+        {project.name}
+      </span>
       <span className="relative font-mono text-xs text-fg-subtle">{project.domain}</span>
     </Link>
   );
