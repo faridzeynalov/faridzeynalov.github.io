@@ -3215,3 +3215,8 @@ body {
 .fz-themes dialog .fz-themes__actions {
   justify-content: flex-end;
 }
+
+/* The bar for Payload's own Save button, which this page doesn't have. */
+.global-edit--appearance .doc-controls {
+  display: none;
+}

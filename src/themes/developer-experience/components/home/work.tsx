@@ -63,7 +63,8 @@ export function Work({
         ease: "none",
         scrollTrigger: {
           trigger: root,
-          start: "top top",
+          // The first project stays a moment once the section has locked in place.
+          start: "top -35%",
           end: "bottom bottom",
           scrub: true,
           invalidateOnRefresh: true,
