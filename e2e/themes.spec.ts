@@ -30,6 +30,11 @@ test.describe("website appearance", () => {
   });
 
   test("the loading screen shows once a visit and leaves", async ({ page }) => {
+    // Without WebGL: test machines draw 3D on the processor, seconds a frame, which is not what
+    // this is about.
+    await page.addInitScript(() => {
+      HTMLCanvasElement.prototype.getContext = () => null;
+    });
     await page.goto("./");
     await expect(page.locator("html")).not.toHaveAttribute("data-boot", "run", { timeout: 12_000 });
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
