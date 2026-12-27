@@ -1,9 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
-/** Waits until the portfolio's view controls respond: the page hydrates in parts, and a
- * click on them before then would be lost, as for a visitor. */
+/** Waits until the portfolio's filters respond: a click before hydration would be lost. */
 async function portfolioReady(page: Page) {
-  await expect(page.getByRole("group", { name: "Layout" })).toHaveAttribute("data-ready", "true");
+  await expect(page.locator(".index-filters")).toHaveAttribute("data-ready", "true");
 }
 
 /**
@@ -28,76 +27,119 @@ function trackFailedRequests(page: Page) {
   return failed;
 }
 
+const chapters = ["Selected work", "About", "Skills", "Contact"];
+
 test.describe("home", () => {
-  test("renders the hero and key sections", async ({ page }) => {
+  test("has a heading for the name and for each chapter", async ({ page }) => {
     const failed = trackFailedRequests(page);
     await page.goto("./");
-
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Farid Zeynalov");
-    await expect(page.getByRole("link", { name: "View my work" })).toBeVisible();
-    for (const name of [
-      /Real sites/,
-      /build for you/,
-      /toolkit/,
-      /how I work/,
-      /been building/,
-      /about me/,
-      /Let.s talk/,
-    ]) {
+    for (const name of ["Selected work", "About", "Skills", /Let.s talk/]) {
       await expect(page.getByRole("heading", { level: 2, name })).toBeAttached();
     }
     await expect(page.getByRole("link", { name: "zeynalovf7@gmail.com" }).first()).toHaveAttribute(
       "href",
       "mailto:zeynalovf7@gmail.com",
     );
-
     await page.waitForLoadState("networkidle");
     expect(failed).toEqual([]);
   });
 
-  test("the work index lists the featured projects and opens one", async ({ page }) => {
+  test("shows no pictures and never scrolls sideways", async ({ page }) => {
+    const pictures: string[] = [];
+    page.on("request", (request) => {
+      if (request.resourceType() === "image" && !/icon/.test(request.url()))
+        pictures.push(request.url());
+    });
     await page.goto("./");
-    const index = page.locator("section[aria-labelledby='work-title'] ol");
-    await expect(index.locator("li a").first()).toBeVisible();
-    const href = await index.locator("li a").first().getAttribute("href");
-    expect(href).toMatch(/\/portfolio\/[a-z0-9-]+$/);
-    await index.locator("li a").first().click();
-    await expect(page).toHaveURL(new RegExp(`${href}$`));
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (let top = 0; top < height; top += 1500) {
+      await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
+      await page.waitForTimeout(60);
+    }
+    await expect(page.locator("main img, main picture, main video")).toHaveCount(0);
+    expect(pictures).toEqual([]);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+    ).toBeLessThanOrEqual(0);
+  });
+
+  test("lists the ten selected projects in order and opens the active one", async ({ page }) => {
+    await page.goto("./");
+    const links = page.locator("#work ol a");
+    await expect(links).toHaveText([
+      /Panorama by ELIE SAAB/,
+      /Garabagh Resort & SPA/,
+      /24K/,
+      /TABIA Group/,
+      /YAŞAMAL Residence/,
+      /Sky Breeze/,
+      /Mərkəzi Klinika/,
+      /PASHA Property/,
+      /Qarabağ University Clinic/,
+      /Albaraka/,
+    ]);
+    await page
+      .locator("#work")
+      .evaluate((section: HTMLElement) =>
+        window.scrollTo({ top: section.offsetTop, behavior: "instant" }),
+      );
+    await links.first().click();
+    await expect(page).toHaveURL(/\/portfolio\/panorama$/);
+  });
+
+  test("scrolling moves the active project along", async ({ page }) => {
+    await page.goto("./");
+    await page.locator("#work").evaluate((section: HTMLElement) =>
+      window.scrollTo({
+        top: section.offsetTop + section.offsetHeight - window.innerHeight,
+        behavior: "instant",
+      }),
+    );
+    await expect(page.locator("#work li[data-active]")).toContainText("Albaraka");
+  });
+
+  test("works without WebGL", async ({ page }) => {
+    await page.addInitScript(() => {
+      HTMLCanvasElement.prototype.getContext = () => null;
+    });
+    await page.goto("./");
+    await expect(page.locator(".flat-ribbon")).toBeVisible();
+    await expect(page.locator(".sculpture canvas")).toHaveCount(0);
   });
 });
 
 test.describe("portfolio", () => {
   test("filters projects by industry", async ({ page }) => {
-    await page.goto("portfolio?view=grid");
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.locator("main article")).toHaveCount(await projectCount(page));
-
+    await page.goto("portfolio");
+    await portfolioReady(page);
+    await expect(page.locator(".index-list > li")).toHaveCount(await projectCount(page));
     await page.getByRole("button", { name: /^E-commerce/ }).click();
     await expect(page).toHaveURL(/industry=e-commerce/);
-    await expect(page.locator("main article")).toHaveCount(3);
+    await expect(page.locator(".index-list > li")).toHaveCount(3);
   });
 
   test("every project detail page is generated and navigable", async ({ page }) => {
-    await page.goto("portfolio?view=grid");
+    await page.goto("portfolio");
     const count = await projectCount(page);
-    await expect(page.locator("main article")).toHaveCount(count);
     const hrefs = await page
-      .locator("main article h2 a")
+      .locator(".index-list a")
       .evaluateAll((links) => links.map((link) => link.getAttribute("href")!));
     expect(hrefs).toHaveLength(count);
-
     for (const href of hrefs) {
       const response = await page.request.get(href);
       expect(response.status(), href).toBe(200);
     }
 
     // Client-side navigation into a detail page and on to the next project.
-    await page.locator("main article h2 a").first().click();
+    await page.locator(".index-list a").first().click();
     await expect(page).toHaveURL(/\/portfolio\/panorama$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Panorama by ELIE SAAB");
+    const heading = page.getByRole("heading", { level: 1 });
+    await expect(heading).toContainText("Panorama by ELIE SAAB");
+    await expect(page.locator("main img").first()).toBeAttached();
     await page.getByRole("link", { name: /Next project/ }).click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Garabagh Resort & SPA");
-    await page.getByRole("link", { name: "All projects" }).click();
+    await expect(heading).toContainText("Garabagh Resort & SPA");
+    await page.getByRole("link", { name: "All projects" }).first().click();
     await expect(page).toHaveURL(/\/portfolio$/);
   });
 });
@@ -110,27 +152,20 @@ test.describe("dedicated pages", () => {
   ];
 
   for (const { label, path, heading } of pages) {
-    test(`${label} page renders and is the active menu item`, async ({ page, isMobile }) => {
+    test(`${label} page renders`, async ({ page }) => {
       await page.goto(path);
       await expect(page.getByRole("heading", { level: 1 })).toContainText(heading);
-      if (!isMobile) {
-        await expect(
-          page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: label }),
-        ).toHaveAttribute("aria-current", "page");
-      }
     });
   }
 
-  test("menu links open the dedicated pages", async ({ page, isMobile }) => {
+  test("the menu leads to the home page's chapters from any page", async ({ page, isMobile }) => {
     test.skip(isMobile, "Desktop menu");
-    await page.goto("./");
+    await page.goto("services");
     const nav = page.getByRole("navigation", { name: "Main" });
-    await nav.getByRole("link", { name: "Services" }).click();
-    await expect(page).toHaveURL(/\/services$/);
-    await nav.getByRole("link", { name: "About" }).click();
-    await expect(page).toHaveURL(/\/about$/);
-    await nav.getByRole("link", { name: "Contact" }).click();
-    await expect(page).toHaveURL(/\/contact$/);
+    for (const name of chapters) await expect(nav.getByRole("link", { name })).toBeVisible();
+    await nav.getByRole("link", { name: "Skills" }).click();
+    await expect(page).toHaveURL(/\/#skills$/);
+    await expect(page.locator("#skills")).toBeInViewport();
   });
 
   test("services page lists every service and the process", async ({ page }) => {
@@ -169,7 +204,7 @@ test("new pages start at the top; Back restores the previous position", async ({
   await page.evaluate(() => window.scrollTo({ top: 1200, behavior: "instant" }));
   const atClick = await page.evaluate(() => Math.round(window.scrollY));
   await page
-    .locator("main ol > li a[href*='/portfolio/']")
+    .locator(".index-list a")
     .nth(4)
     .evaluate((el: HTMLElement) => el.click());
   await expect(page).toHaveURL(/\/portfolio\/[a-z0-9-]+$/);
@@ -180,19 +215,6 @@ test("new pages start at the top; Back restores the previous position", async ({
   await expect
     .poll(() => page.evaluate(() => Math.round(window.scrollY)))
     .toBeGreaterThan(atClick - 5);
-});
-
-test("portfolio opens on the index of names and switches to the grid", async ({ page }) => {
-  await page.goto("portfolio");
-  await portfolioReady(page);
-  const count = await projectCount(page);
-  // Classic's default view: one row (a link) per project.
-  await expect(page.locator("main ol > li a[href*='/portfolio/']")).toHaveCount(count);
-  await page.getByRole("button", { name: "Grid view" }).click();
-  await expect(page).toHaveURL(/view=grid/);
-  await expect(page.locator("main article")).toHaveCount(count);
-  await page.getByRole("button", { name: "List view" }).click();
-  await expect(page).not.toHaveURL(/view=/);
 });
 
 test("CV page shows the CV content and links to the PDF", async ({ page }) => {
@@ -229,167 +251,23 @@ test("unknown routes show the custom 404 page", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Nothing");
 });
 
-test.describe("theme", () => {
-  test("starts dark and persists the chosen theme without a flash", async ({ browser }) => {
-    const context = await browser.newContext({
-      colorScheme: "dark",
-      baseURL: test.info().project.use.baseURL,
-    });
-    const page = await context.newPage();
-    await page.goto("./");
-    await expect(page.locator("html")).toHaveClass(/\bdark\b/);
-
-    await page.getByRole("button", { name: /^Appearance/ }).click();
-    await page.getByRole("button", { name: "Light" }).click();
-    await expect(page.locator("html")).toHaveClass(/\blight\b/);
-
-    // The class must be present in the very first paint after reload — before hydration.
-    await page.reload({ waitUntil: "commit" });
-    await page.waitForSelector("html.light", { timeout: 2000 });
-    await context.close();
-  });
-
-  test("keeps the theme and the matching icon when switching language", async ({
-    page,
-    isMobile,
-  }) => {
-    test.skip(isMobile, "Desktop header switcher");
-    await page.goto("az");
-    const html = page.locator("html");
-    // The appearance button's label is localized ("Görünüş: …", "Оформление: …").
-    const appearance = page
-      .locator("header button")
-      .filter({ has: page.locator("svg.lucide-moon") });
-    const moon = appearance.locator("svg.lucide-moon");
-    const switchTo = async (name: RegExp) => {
-      await page.getByRole("button", { name: /: / }).first().click();
-      await page.getByRole("link", { name }).click();
-    };
-
-    // Switching language re-creates <html> on the client; the theme class must come back.
-    await expect(html).toHaveClass(/\b(dark|light)\b/);
-    const start = (await html.getAttribute("class"))!.match(/\b(dark|light)\b/)![1];
-    await switchTo(/Русский/);
-    await expect(page).toHaveURL(/\/ru$/);
-    await expect(html).toHaveClass(new RegExp(`\\b${start}\\b`));
-
-    await appearance.click();
-    // On /ru the mode options read "Светлый" / "Тёмный".
-    await page.getByRole("button", { name: start === "dark" ? "Светлый" : "Тёмный" }).click();
-    const chosen = start === "dark" ? "light" : "dark";
-    await expect(html).toHaveClass(new RegExp(`\\b${chosen}\\b`));
-    await switchTo(/English/);
-    await expect(page).toHaveURL(/:\d+\/$/);
-    await expect(html).toHaveClass(new RegExp(`\\b${chosen}\\b`));
-    // The button shows the current mode: Moon in dark mode, Sun in light mode.
-    await expect(moon).toHaveCSS("opacity", chosen === "dark" ? "1" : "0");
-  });
-
-  for (const [skin, heading] of [
-    ["pixel", "Press Start 2P"],
-    ["paper", "Lora"],
-    ["chess", "Playfair"],
-    ["football", "Oswald"],
-  ] as const) {
-    test(`the ${skin} style applies before paint with its own fonts, in light and dark`, async ({
-      page,
-    }) => {
-      for (const theme of ["dark", "light"]) {
-        await page.addInitScript(
-          ([s, t]) => {
-            localStorage.setItem("skin", s);
-            localStorage.setItem("theme", t);
-          },
-          [skin, theme],
-        );
-        await page.goto("./", { waitUntil: "commit" });
-        // Attached, not visible: the head script sets these before paint; waiting for
-        // visibility only measures how busy the machine is.
-        await page.waitForSelector(`html[data-skin="${skin}"].${theme}`, {
-          state: "attached",
-          timeout: 2000,
-        });
-        await expect(page.locator("h1")).toHaveCSS("font-family", new RegExp(heading));
-      }
-    });
-  }
-
-  test("starts in the Classic style; Developer is remembered, before paint and across languages", async ({
-    page,
-    isMobile,
-  }) => {
-    test.skip(isMobile, "Desktop header menus");
-    const html = page.locator("html");
-    await page.goto("./");
-    await expect(html).toHaveAttribute("data-skin", "classic");
-
-    await page.getByRole("button", { name: /^Appearance/ }).click();
-    await page.getByRole("button", { name: /^Developer/ }).click();
-    await expect(html).toHaveAttribute("data-skin", "dev");
-    await expect(page.getByRole("button", { name: /^Appearance: Developer/ })).toBeVisible();
-
-    // Set by the head script on the very first paint after reload.
-    await page.reload({ waitUntil: "commit" });
-    await page.waitForSelector('html[data-skin="dev"]', { timeout: 2000 });
-
-    // Switching language re-creates <html>; the style comes back with it.
-    await page.keyboard.press("Escape");
-    await page.getByRole("button", { name: /: English/ }).click();
-    await page.getByRole("link", { name: /Azərbaycanca/ }).click();
-    await expect(page).toHaveURL(/\/az$/);
-    await expect(html).toHaveAttribute("data-skin", "dev");
-  });
-
-  test("respects a light system preference when nothing is stored", async ({ browser }) => {
-    const context = await browser.newContext({ colorScheme: "light" });
-    const page = await context.newPage();
-    await page.goto(`${test.info().project.use.baseURL}`);
-    await expect(page.locator("html")).toHaveClass(/\blight\b/);
-    await context.close();
-  });
-});
-
 test("mobile menu opens, traps focus and closes with Escape", async ({ page, isMobile }) => {
   test.skip(!isMobile, "Mobile navigation only");
   await page.goto("./");
   await page.getByRole("button", { name: "Open menu" }).click();
   const menu = page.getByRole("dialog", { name: "Menu" });
   await expect(menu).toBeVisible();
-  // Classic (default) style: a plain list of pages.
-  await expect(menu.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
-  await expect(menu.getByRole("link", { name: "home.tsx" })).toHaveCount(0);
+  for (const name of chapters)
+    await expect(menu.getByRole("link", { name, exact: true }).first()).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(menu).toBeHidden();
   await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();
-});
 
-test("mobile explorer folders expand and their files navigate", async ({ page, isMobile }) => {
-  test.skip(!isMobile, "Mobile navigation only");
-  // The VS Code explorer is the Developer style's mobile menu.
-  await page.addInitScript(() => localStorage.setItem("skin", "dev"));
-  await page.goto("./");
+  // A chapter closes the menu and goes there.
   await page.getByRole("button", { name: "Open menu" }).click();
-  const menu = page.getByRole("dialog", { name: "Menu" });
-
-  const services = menu.getByRole("button", { name: /^services/ });
-  await expect(services).toHaveAttribute("aria-expanded", "false");
-  await services.click();
-  await expect(services).toHaveAttribute("aria-expanded", "true");
-  await menu.getByRole("link", { name: "ai.tsx" }).click();
-  await expect(page).toHaveURL(/\/services#ai$/);
+  await menu.getByRole("link", { name: "Skills" }).click();
   await expect(menu).toBeHidden();
-
-  // On a page inside a folder, that folder opens by itself with the page selected.
-  await page.goto("portfolio/panorama");
-  await page.getByRole("button", { name: "Open menu" }).click();
-  await expect(menu.getByRole("button", { name: /^portfolio/ })).toHaveAttribute(
-    "aria-expanded",
-    "true",
-  );
-  await expect(menu.getByRole("link", { name: "panorama.tsx" })).toHaveAttribute(
-    "aria-current",
-    "page",
-  );
+  await expect(page.locator("#skills")).toBeInViewport();
 });
 
 test("content is visible with reduced motion", async ({ browser }) => {
@@ -397,7 +275,9 @@ test("content is visible with reduced motion", async ({ browser }) => {
   const page = await context.newPage();
   await page.goto(`${test.info().project.use.baseURL}`);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /about me/ })).toBeAttached();
+  // Nothing is pinned or hidden: every project name can be read in the flow of the page.
+  for (const link of await page.locator("#work ol a").all()) await expect(link).toBeVisible();
+  await expect(page.locator(".about-statement")).toBeVisible();
   await context.close();
 });
 
@@ -419,7 +299,7 @@ test.describe("languages", () => {
   test("older link styles redirect to the clean URL", async ({ page }) => {
     await page.goto("portfolio/panorama/");
     await expect(page).toHaveURL(/\/portfolio\/panorama$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Panorama by ELIE SAAB");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Panorama by ELIE SAAB");
     await page.goto("en/about");
     await expect(page).toHaveURL(/\/about$/);
     await page.goto("az/");
@@ -451,283 +331,33 @@ test.describe("languages", () => {
   test("the switcher keeps the current page", async ({ page, isMobile }) => {
     test.skip(isMobile, "Desktop header switcher");
     await page.goto("services");
-    await page.getByRole("button", { name: /language/i }).click();
-    await page.getByRole("link", { name: /Azərbaycanca/ }).click();
+    const languages = page.locator("header .languages");
+    await languages.getByRole("link", { name: /Azərbaycanca/ }).click();
     await expect(page).toHaveURL(/\/az\/services$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "az");
     expect(await page.evaluate(() => localStorage.getItem("locale"))).toBe("az");
 
-    await page.getByRole("button", { name: /:/ }).first().click();
-    await page.getByRole("link", { name: /English/ }).click();
+    await languages.getByRole("link", { name: /English/ }).click();
     await expect(page).toHaveURL(/localhost:\d+\/services$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
   });
 
-  test("the mobile explorer switches language", async ({ page, isMobile }) => {
+  test("the mobile menu switches language", async ({ page, isMobile }) => {
     test.skip(!isMobile, "Mobile navigation only");
-    await page.addInitScript(() => localStorage.setItem("skin", "dev"));
     await page.goto("about");
     await page.getByRole("button", { name: "Open menu" }).click();
-    const menu = page.getByRole("dialog", { name: "Menu" });
-    await menu.getByRole("button", { name: /^locales/ }).click();
-    await menu.getByRole("link", { name: /ru\.json/ }).click();
+    await page
+      .getByRole("dialog", { name: "Menu" })
+      .getByRole("link", { name: /Русский/ })
+      .click();
     await expect(page).toHaveURL(/\/ru\/about$/);
   });
 });
 
-test.describe("journal", () => {
-  test("the Paper style's portfolio opens as a journal whose pages turn", async ({
-    page,
-    isMobile,
-  }) => {
-    test.skip(isMobile, "The styles' own views are for larger screens");
-    await page.addInitScript(() => localStorage.setItem("skin", "paper"));
-    await page.goto("./portfolio");
-    await portfolioReady(page);
-    await page.getByRole("button", { name: "Journal view" }).click();
-    await expect(page).toHaveURL(/view=journal/);
-    await page.getByRole("button", { name: /Open the journal/ }).click();
-
-    const total = await projectCount(page);
-    const journal = page.getByRole("dialog", { name: "Portfolio" });
-    const counter = journal.locator("[aria-live]");
-    await expect(counter).toHaveText("Portfolio");
-    // Forward from the cover: by button on a desk, by tapping the right edge on a phone.
-    if (isMobile) {
-      const box = (await journal.locator(".journal-pages").boundingBox())!;
-      await page.mouse.click(box.x + box.width * 0.9, box.y + box.height * 0.9);
-      await expect(counter).toHaveText(`1 / ${total}`);
-    } else {
-      await journal.getByRole("button", { name: "Next page" }).click();
-      await expect(counter).toHaveText(`1 / ${total}`);
-      await journal.getByRole("button", { name: "Next page" }).click();
-      await expect(counter).toHaveText(`2–3 / ${total}`);
-      await page.keyboard.press("ArrowLeft");
-      await expect(counter).toHaveText(`1 / ${total}`);
-    }
-    await page.keyboard.press("Escape");
-    await expect(journal).toBeHidden();
-  });
-
-  test("other styles don't offer the journal", async ({ page }) => {
-    await page.goto("./portfolio?view=journal");
-    await expect(page.getByRole("button", { name: "Journal view" })).toHaveCount(0);
-    await expect(page.getByRole("button", { name: "Grid view" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-  });
-});
-
-test.describe("portfolio style views", () => {
-  test("phones keep just the grid and the list", async ({ page, isMobile }) => {
-    test.skip(!isMobile, "Phones only");
-    for (const skin of ["classic", "dev", "pixel", "paper", "chess", "football"]) {
-      await page.addInitScript((s) => localStorage.setItem("skin", s), skin);
-      // Even a shared link to a style's view opens the grid.
-      await page.goto("./portfolio?view=journal");
-      const layout = page.getByRole("group", { name: "Layout" });
-      await expect(layout.getByRole("button", { name: "Grid view" })).toHaveAttribute(
-        "aria-pressed",
-        "true",
-      );
-      await expect(layout.getByRole("button")).toHaveCount(2);
-    }
-  });
-
-  for (const [skin, name, keys] of [
-    ["classic", "Showcase view", ["ArrowRight"]],
-    ["dev", "Terminal view", ["ArrowDown"]],
-    ["pixel", "Level select", ["ArrowRight"]],
-    ["chess", "Board view", ["ArrowRight"]],
-  ] as const) {
-    test(`the ${skin} style has its own third view, driven by the keyboard`, async ({
-      page,
-      isMobile,
-    }) => {
-      test.skip(isMobile, "The styles' own views are for larger screens");
-      await page.addInitScript((s) => localStorage.setItem("skin", s), skin);
-      await page.goto("./portfolio");
-      await portfolioReady(page);
-      const toggle = page.getByRole("button", { name });
-      await toggle.click();
-      await expect(toggle).toHaveAttribute("aria-pressed", "true");
-      await expect(page).toHaveURL(/view=/);
-
-      const widget = page.locator("[aria-roledescription=carousel], [role=listbox]").first();
-      await widget.focus();
-      if (skin === "classic") {
-        await expect(widget.getByText("01")).toBeVisible();
-        for (const key of keys) await page.keyboard.press(key);
-        await expect(widget.getByText("02")).toBeVisible();
-      } else {
-        const selected = widget.locator("[aria-selected=true]");
-        const before = await selected.getAttribute("id");
-        for (const key of keys) await page.keyboard.press(key);
-        await expect(selected).not.toHaveAttribute("id", before!);
-      }
-    });
-  }
-});
-
-test("the football style's portfolio is a sticker album", async ({ page, isMobile }) => {
-  test.skip(isMobile, "The styles' own views are for larger screens");
-  await page.addInitScript(() => localStorage.setItem("skin", "football"));
-  await page.goto("./portfolio");
-  await portfolioReady(page);
-  await page.getByRole("button", { name: "Sticker album" }).click();
-  await expect(page).toHaveURL(/view=album/);
-  // A sticker for every project, numbered through the album, each linking to its project.
-  const total = await projectCount(page);
-  const stickers = page.locator(".sticker");
-  await expect(stickers).toHaveCount(total);
-  await expect(stickers.first().locator(".sticker-number")).toHaveText("01");
-  await expect(stickers.last().locator(".sticker-number")).toHaveText(String(total));
-  await stickers.first().click();
-  await expect(page).toHaveURL(/\/portfolio\/[a-z0-9-]+$/);
-});
-
-test("the football style plays a team move to a goal on the tactics board", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("skin", "football"));
-  await page.goto("./");
-  const board = page.locator(".tactics");
-  await board.scrollIntoViewIfNeeded();
-  await expect(board.locator(".tactics-goal")).toBeVisible({ timeout: 15_000 });
-  await expect(board.locator(".tactics-score")).toContainText("1 – 0");
-});
-
-test("the coffee button shows the kofe.al code and link", async ({ page }) => {
-  await page.goto("./");
-  await page.getByRole("button", { name: "Buy me a coffee" }).click();
-  const card = page.getByRole("dialog", { name: "Buy me a coffee" });
-  await expect(card.getByRole("img", { name: /QR code/ })).toBeVisible();
-  const link = card.getByRole("link", { name: "kofe.al/@faridzeynalov" });
-  await expect(link).toHaveAttribute("href", "https://kofe.al/@faridzeynalov");
-  await expect(link).toHaveAttribute("target", "_blank");
-  await page.keyboard.press("Escape");
-  await expect(card).toBeHidden();
-});
-
-test.describe("games", () => {
-  const button = (page: Page) => page.getByRole("button", { name: "Play a game" });
-
-  for (const [skin, title] of [
-    ["classic", "Memory"],
-    ["dev", "Snake"],
-    ["pixel", "Bug Runner"],
-    ["paper", "Noughts and crosses"],
-    ["chess", "Mate in three"],
-    ["football", "Penalty shoot-out"],
-  ] as const) {
-    test(`the ${skin} style opens its own game`, async ({ page }) => {
-      await page.addInitScript((s) => localStorage.setItem("skin", s), skin);
-      await page.goto("./");
-      await button(page).click();
-      const dialog = page.getByRole("dialog", { name: title });
-      await expect(dialog).toBeVisible();
-      await page.keyboard.press("Escape");
-      await expect(dialog).toBeHidden();
-      await expect(button(page)).toBeFocused();
-    });
-  }
-
-  test("the button sits in the bottom-right corner, level with the coffee button", async ({
-    page,
-  }) => {
-    await page.goto("./");
-    const game = (await button(page).boundingBox())!;
-    const coffee = (await page.getByRole("button", { name: "Buy me a coffee" }).boundingBox())!;
-    const width = page.viewportSize()!.width;
-    expect(Math.abs(game.y + game.height - (coffee.y + coffee.height))).toBeLessThan(1);
-    expect(width - (game.x + game.width)).toBeLessThan(30);
-    expect(coffee.x).toBeLessThan(30);
-  });
-
-  test("the chess puzzle shows legal moves, rejects a weak one and plays to mate", async ({
-    page,
-  }) => {
-    await page.addInitScript(() => localStorage.setItem("skin", "chess"));
-    await page.goto("./");
-    await button(page).click();
-    const dialog = page.getByRole("dialog", { name: "Mate in three" });
-    const square = (name: string) =>
-      dialog.getByRole("button", { name: new RegExp(`^${name}(,|$)`) });
-
-    // Anastasia's mate. Picking the knight marks where it can go.
-    await square("d5").click();
-    await expect(square("e7")).toHaveAccessibleName("e7, possible move");
-    await expect(square("e6")).toHaveAccessibleName("e6");
-
-    // Grabbing the pawn at once isn't the key move.
-    await square("h4").click();
-    await square("h7").click();
-    await expect(dialog.getByText("Not the strongest move — try again")).toBeVisible();
-
-    // Then the solution, waiting for Black's answer before each move.
-    for (const [n, from, to] of [
-      [1, "d5", "e7"],
-      [2, "h4", "h7"],
-      [3, "e5", "h5"],
-    ] as const) {
-      if (n > 1) await expect(dialog.getByText(`your move ${n} of 3`)).toBeVisible();
-      await square(from).click();
-      await square(to).click();
-      // 2.Qxh7+ is a queen sacrifice: a brilliant move, with its badge.
-      if (n === 2) {
-        await expect(dialog.getByText("Brilliant move!!")).toBeVisible();
-        await expect(dialog.locator(".brilliant-badge")).toBeVisible();
-      }
-    }
-    await expect(dialog.getByText("Checkmate! Anastasia’s mate")).toBeVisible();
-    // Only one puzzle solved: nothing else happens.
-    await page.waitForTimeout(1200);
-    await expect(dialog.locator(".chess-gift")).toHaveCount(0);
-  });
-
-  test("solving the last chess puzzle reveals the surprise", async ({ page }) => {
-    await page.addInitScript(() => {
-      localStorage.setItem("skin", "chess");
-      const others = ["backRank", "philidor", "damiano", "corridor", "openFile"];
-      others.push("quietQueen", "hFile", "quietKnight", "reti");
-      localStorage.setItem("chess-puzzles-solved", JSON.stringify(others));
-    });
-    await page.goto("./");
-    await button(page).click();
-    const dialog = page.getByRole("dialog", { name: "Mate in three" });
-    const square = (name: string) =>
-      dialog.getByRole("button", { name: new RegExp(`^${name}(,|$)`) });
-    for (const [n, from, to] of [
-      [1, "d5", "e7"],
-      [2, "h4", "h7"],
-      [3, "e5", "h5"],
-    ] as const) {
-      if (n > 1) await expect(dialog.getByText(`your move ${n} of 3`)).toBeVisible();
-      await square(from).click();
-      await square(to).click();
-    }
-    const gift = dialog.locator(".chess-gift");
-    await expect(gift).toBeVisible();
-    // It can be closed, and brought back from the crown.
-    await gift.getByRole("button", { name: "Close" }).click();
-    await expect(gift).toHaveCount(0);
-    await dialog.getByRole("button", { name: "All puzzles solved" }).click();
-    await expect(dialog.locator(".chess-gift")).toBeVisible();
-
-    // Restarting puts the board back in front of it, ready to play again.
-    await dialog.getByRole("button", { name: "Restart" }).click();
-    await expect(dialog.locator(".chess-gift")).toHaveCount(0);
-    await expect(dialog.getByText("your move 1 of 3")).toBeVisible();
-    await square("d5").click();
-    await expect(square("e7")).toHaveAccessibleName("e7, possible move");
-  });
-
-  test("noughts and crosses answers a move", async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem("skin", "paper"));
-    await page.goto("./");
-    await button(page).click();
-    const dialog = page.getByRole("dialog", { name: "Noughts and crosses" });
-    await dialog.getByRole("button", { name: "Square 5: –" }).click();
-    await expect(dialog.getByRole("button", { name: "Square 5: x" })).toBeVisible();
-    await expect(dialog.getByRole("button", { name: /: o$/ })).toHaveCount(1);
-  });
+test("the coffee link leads to kofe.al", async ({ page }) => {
+  await page.goto("services");
+  await expect(page.getByRole("link", { name: "Buy me a coffee" })).toHaveAttribute(
+    "href",
+    "https://kofe.al/@faridzeynalov",
+  );
 });

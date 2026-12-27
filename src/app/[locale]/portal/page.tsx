@@ -51,7 +51,7 @@ export default async function PortalHome({ params }: PageProps<"/[locale]/portal
             <li key={project.id} className="min-w-0">
               <Link
                 href={`/portal/projects/${project.id}`}
-                className="group flex h-full flex-col gap-5 rounded-3xl border border-border bg-bg-elevated p-6 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-float md:p-7"
+                className="group hover:shadow-float flex h-full flex-col gap-5 rounded-3xl border border-border bg-bg-elevated p-6 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-border-strong md:p-7"
               >
                 <div className="flex items-start justify-between gap-3">
                   <h2 className="min-w-0 text-xl font-semibold tracking-tight wrap-anywhere text-fg">

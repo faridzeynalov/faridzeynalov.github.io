@@ -168,7 +168,7 @@ export function AppearanceMenu({ className }: { className?: string }) {
         {open && (
           <m.div
             id={menuId}
-            className="absolute right-0 z-[70] mt-2 w-72 max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-xl border border-border-strong bg-bg-elevated p-1.5 shadow-float"
+            className="shadow-float absolute right-0 z-[70] mt-2 w-72 max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-xl border border-border-strong bg-bg-elevated p-1.5"
             initial={{ opacity: 0, y: -6, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.97 }}

@@ -122,7 +122,7 @@ export function ProjectList({
               exit={{ opacity: 0, scale: 0.6 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className="relative aspect-[16/10] w-[360px] overflow-hidden rounded-xl border border-border-strong bg-frame shadow-float">
+              <div className="shadow-float relative aspect-[16/10] w-[360px] overflow-hidden rounded-xl border border-border-strong bg-frame">
                 <AnimatePresence initial={false}>
                   <m.div
                     key={hovered.slug}

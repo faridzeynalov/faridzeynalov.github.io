@@ -609,6 +609,20 @@ export const en: SiteContent = {
         "Azerbaijani and English versions",
       ],
     },
+    "al-baraka": {
+      summary:
+        "Donation platform for a volunteer organisation running direct charity projects in Asia and Africa.",
+      overview:
+        "Al Baraka Azerbaijan Volunteers run humanitarian projects such as water wells, food aid, qurban and mosque building directly, without intermediaries, in Gaza, Yemen and countries across Africa and Asia. The site presents the projects and how much each has raised, lets visitors donate in a few steps, and brings the organisation's reports, news and volunteer programme together in one place.",
+      liveFeatures: [
+        "Quick donation panel: choose a project, frequency, donation type and amount",
+        "Project cards showing the amount raised against the goal",
+        "Active and completed projects, reports and news sections",
+        "A map of the countries where the organisation works",
+        "User accounts and a bank details page",
+        "Azerbaijani, English, Russian and Turkish versions",
+      ],
+    },
     palid: {
       summary: "Corporate website.",
       overview: "A corporate website listed among my One Studio projects.",

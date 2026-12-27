@@ -47,7 +47,7 @@ function Message({ tone, children }: { tone: "error" | "ok"; children: ReactNode
 /** The card the portal's forms sit in. */
 export function FormCard({ children }: { children: ReactNode }) {
   return (
-    <div className="mx-auto w-full max-w-md rounded-3xl border border-border bg-bg-elevated p-6 shadow-soft md:p-8">
+    <div className="shadow-soft mx-auto w-full max-w-md rounded-3xl border border-border bg-bg-elevated p-6 md:p-8">
       {children}
     </div>
   );

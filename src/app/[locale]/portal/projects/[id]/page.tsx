@@ -159,7 +159,7 @@ export default async function PortalProjectPage({
                     <li key={screen.id} className="min-w-0">
                       <Link
                         href={`/portal/projects/${project.id}/screens/${screen.id}`}
-                        className="group block overflow-hidden rounded-2xl border border-border bg-bg transition-[border-color,box-shadow] hover:border-border-strong hover:shadow-float"
+                        className="group hover:shadow-float block overflow-hidden rounded-2xl border border-border bg-bg transition-[border-color,box-shadow] hover:border-border-strong"
                       >
                         <span className="block aspect-[16/10] overflow-hidden bg-bg-subtle">
                           {/* eslint-disable-next-line @next/next/no-img-element -- a private file, served by the portal's own route */}

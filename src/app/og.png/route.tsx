@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { LOGO_PATH, LOGO_VIEWBOX } from "@/components/layout/logo-path";
 import { getProfile } from "@/data/profile";
@@ -5,47 +7,61 @@ import { getProfile } from "@/data/profile";
 // The shared preview image is in English, the default language.
 const profile = getProfile("en");
 
-// Rendered once at build time into `out/og.png` — a real .png so static hosts send the right
-// content type to social crawlers.
+// Rendered once at build time, as a real .png so hosts send the right content type to crawlers.
 export const dynamic = "force-static";
 
-export function GET() {
+const size = { width: 1200, height: 630 };
+
+/** Set tight letter by letter: with letter-spacing the renderer cuts the edge of the last one. */
+const letters = (text: string) =>
+  [...text].map((letter, index) => (
+    <span key={index} style={{ marginLeft: index ? -14 : 0 }}>
+      {letter}
+    </span>
+  ));
+
+/** The home page's opening: the first name behind the sculpture, the surname in front of it. */
+export async function GET() {
+  const [font, sculpture] = await Promise.all([
+    readFile(join(process.cwd(), "src/fonts/playfair/og-light.woff")),
+    readFile(join(process.cwd(), "src/assets/og/sculpture.png"), "base64"),
+  ]);
+  const [first, ...rest] = profile.name.split(" ");
+  const name = { position: "absolute", fontSize: 285, lineHeight: 1, display: "flex" } as const;
+
   return new ImageResponse(
     <div
       style={{
         width: "100%",
         height: "100%",
         display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        padding: 72,
-        background: "#0a0a0c",
-        backgroundImage:
-          "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
-        backgroundSize: "56px 56px",
-        color: "#ededef",
-        fontFamily: "sans-serif",
+        position: "relative",
+        background: "#090909",
+        color: "#f1efea",
+        fontFamily: "Playfair",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-        <svg width={74} height={64} viewBox={LOGO_VIEWBOX}>
-          <path d={LOGO_PATH} fill="#ededef" />
-        </svg>
-        <div style={{ fontSize: 26, color: "#a6a6b0" }}>{profile.location}</div>
-      </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        <div style={{ fontSize: 92, fontWeight: 700, letterSpacing: -4, lineHeight: 1 }}>
-          {profile.name}
-        </div>
-        <div style={{ fontSize: 44, color: "#a6a6b0", letterSpacing: -1 }}>
-          {`${profile.role} · React · Next.js · TypeScript`}
-        </div>
-      </div>
-      <div style={{ display: "flex", gap: 40, fontSize: 26, color: "#ff8a5b" }}>
-        <span>{`${profile.yearsOfExperience} years in production`}</span>
-        <span>{`${profile.sitesShipped} websites shipped`}</span>
+      <div style={{ ...name, left: 36, top: 10 }}>{letters(first)}</div>
+      {/* eslint-disable-next-line @next/next/no-img-element -- rendered to a PNG, not to a page */}
+      <img
+        src={`data:image/png;base64,${sculpture}`}
+        alt=""
+        {...size}
+        style={{ position: "absolute", left: 95, top: 0 }}
+      />
+      <div style={{ ...name, right: 48, bottom: 10 }}>{letters(rest.join(" "))}</div>
+      <svg
+        width={54}
+        height={47}
+        viewBox={LOGO_VIEWBOX}
+        style={{ position: "absolute", right: 52, top: 46 }}
+      >
+        <path d={LOGO_PATH} fill="#f1efea" />
+      </svg>
+      <div style={{ position: "absolute", left: 44, top: 296, fontSize: 30 }}>
+        Frontend Developer
       </div>
     </div>,
-    { width: 1200, height: 630 },
+    { ...size, fonts: [{ name: "Playfair", data: font, weight: 300, style: "normal" }] },
   );
 }

@@ -27,17 +27,10 @@ describe("PortfolioExplorer", () => {
       "true",
     );
     expect(within(filters).getByRole("button", { name: /Hospitality\s*2/ })).toBeInTheDocument();
-    // The Classic style opens on the index of names, one link per project.
+    // An index of names, one link per project, without any screenshots.
     const index = screen.getByRole("list");
     expect(within(index).getAllByRole("link")).toHaveLength(3);
-  });
-
-  it("switches to the grid of cards", async () => {
-    const user = userEvent.setup();
-    renderExplorer();
-    await user.click(screen.getByRole("button", { name: "Grid view" }));
-    expect(screen.getAllByRole("article")).toHaveLength(3);
-    expect(window.location.search).toBe("?view=grid");
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
 
   it("filters by industry and mirrors the choice to the URL", async () => {

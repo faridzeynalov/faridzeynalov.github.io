@@ -263,7 +263,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         </div>
       </section>
 
-      <ContactCta compact />
+      <ContactCta />
     </>
   );
 }

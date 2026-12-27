@@ -550,6 +550,20 @@ export const az: SiteContent = {
         AZ_EN,
       ],
     },
+    "al-baraka": {
+      summary:
+        "Asiya və Afrikada birbaşa xeyriyyə layihələri həyata keçirən könüllü təşkilatın ianə platforması.",
+      overview:
+        "Al Baraka Azərbaycan Könüllüləri Qəzza, Yəmən, Afrika və Asiya ölkələrində su quyusu, ərzaq, qurban və məscid tikintisi kimi humanitar layihələri vasitəçisiz həyata keçirir. Sayt layihələri və hər birinə toplanan məbləği göstərir, ianəni bir neçə addımda etməyə imkan verir, təşkilatın hesabatlarını, xəbərlərini və könüllülük proqramını bir yerə toplayır.",
+      liveFeatures: [
+        "Layihə, tezlik, ianə növü və məbləğ seçimi ilə sürətli ianə paneli",
+        "Toplanan məbləğ və hədəf göstəricisi olan layihə kartları",
+        "Aktiv və bitmiş layihələr, hesabatlar və xəbərlər bölmələri",
+        "Fəaliyyət coğrafiyasını göstərən xəritə",
+        "İstifadəçi hesabı və bank rekvizitləri səhifəsi",
+        "Azərbaycan, ingilis, rus və türk dillərində versiyalar",
+      ],
+    },
     palid: {
       summary: "Korporativ veb sayt.",
       overview: "One Studio-da hazırladığım korporativ veb sayt.",

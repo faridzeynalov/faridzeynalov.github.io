@@ -60,7 +60,6 @@ const entries: ProjectBase[] = [
     stack: WEB_STACK,
     languages: ["en", "az", "ru"],
     accent: "#24365e",
-    featured: true,
   },
   {
     slug: "excelsior",
@@ -72,7 +71,6 @@ const entries: ProjectBase[] = [
     stack: NEXT_STACK,
     languages: AZ_EN_RU,
     accent: "#c9a13b",
-    featured: true,
   },
   {
     slug: "tabia-group",
@@ -95,6 +93,7 @@ const entries: ProjectBase[] = [
     stack: NEXT_STACK,
     languages: AZ_EN_RU,
     accent: "#4f7a3a",
+    featured: true,
   },
   {
     slug: "badamdar",
@@ -116,6 +115,7 @@ const entries: ProjectBase[] = [
     stack: NEXT_STACK,
     languages: AZ_EN_RU,
     accent: "#6b7a4b",
+    featured: true,
   },
   {
     slug: "merkezi-klinika",
@@ -126,6 +126,7 @@ const entries: ProjectBase[] = [
     stack: NEXT_STACK,
     languages: AZ_EN_RU,
     accent: "#1b8f9c",
+    featured: true,
   },
   {
     slug: "lassa",
@@ -298,6 +299,7 @@ const entries: ProjectBase[] = [
     stack: NEXT_STACK,
     languages: ["az", "en"],
     accent: "#6b2c7a",
+    featured: true,
   },
   {
     slug: "quk",
@@ -308,6 +310,7 @@ const entries: ProjectBase[] = [
     stack: NEXT_STACK,
     languages: ["az", "en"],
     accent: "#0b6b4f",
+    featured: true,
   },
   {
     slug: "palid",
@@ -318,6 +321,17 @@ const entries: ProjectBase[] = [
     stack: [],
     languages: [],
     accent: "#5b6472",
+  },
+  {
+    slug: "al-baraka",
+    name: "Al Baraka Azerbaijan",
+    domain: "albarakaaz.com",
+    url: "https://albarakaaz.com/",
+    industry: "charity",
+    stack: ["Next.js", "React"],
+    languages: AZ_EN_RU,
+    accent: "#097734",
+    featured: true,
   },
 ];
 

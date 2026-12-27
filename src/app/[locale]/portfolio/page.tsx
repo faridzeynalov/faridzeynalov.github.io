@@ -71,7 +71,6 @@ export default async function PortfolioPage({ params }: PageProps<"/[locale]/por
       </section>
 
       <ContactCta
-        compact
         title={
           <>
             {tCta("portfolioTitle")}{" "}

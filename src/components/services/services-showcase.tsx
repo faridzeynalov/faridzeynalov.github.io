@@ -146,7 +146,7 @@ export function ServicesShowcase({ services }: { services: Service[] }) {
               >
                 <div
                   className={cn(
-                    "pointer-events-none absolute -top-56 -right-56 size-[32rem] transition-opacity duration-700 [--glow-strength:15%] glow classic:hidden",
+                    "glow pointer-events-none absolute -top-56 -right-56 size-[32rem] transition-opacity duration-700 [--glow-strength:15%] classic:hidden",
                     horizontal && current === index ? "opacity-100" : "opacity-0",
                   )}
                   aria-hidden

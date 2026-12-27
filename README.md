@@ -1,20 +1,20 @@
 # Farid Zeynalov — Portfolio
 
 Personal portfolio for **Farid Zeynalov**, Front-End Developer (React / Next.js) in Baku.
-Live at **https://faridzeynalov.com**: a fully static Next.js export, hosted on Vercel. Every page in the menu has its own
-signature animation; all of them respect `prefers-reduced-motion` and fall back gracefully on touch.
+Live at **https://faridzeynalov.com**, hosted on Vercel.
 
-- **Home** `/` — hero with a live project showcase, selected work, services, skills, AI, experience,
-  about, contact
-- **Portfolio** `/portfolio/` — 29 production websites, filterable by industry
-  (`?industry=hospitality`), with a list view (`?view=list`) where the hovered project's screenshot
-  follows the cursor
-- **Project detail** `/portfolio/[slug]/` — one statically generated page per project
+- **Home** `/`: one metal sculpture, rendered live with three.js, that turns, moves and changes form
+  as the page scrolls past oversized type. No photographs or screenshots appear here, not even on
+  hover; that is a rule of the design, checked by an end-to-end test
+- **Portfolio** `/portfolio`: every project as an index of names, filterable by industry
+  (`?industry=hospitality`)
+- **Project detail** `/portfolio/[slug]`: one statically generated page per project, with the
+  screenshots
 - **Services** `/services/` — services travel horizontally as you scroll (sticky stage, native
   scroll), plus a "how I work" path that draws itself
 - **CV** `/cv/` — the CV as a page, with a reading-progress bar, print styles and the PDF download
 - **About** `/about/` — the story lights up word by word as you read; numbers count up on view
-- **Contact** `/contact/` — oversized marquee, a message composer that opens the visitor's mail app
+- **Contact** `/contact/` — a message composer that opens the visitor's mail app
   (nothing is sent from the site) and a magnetic send button
 
 ## Tech stack
@@ -25,6 +25,8 @@ signature animation; all of them respect `prefers-reduced-motion` and fall back 
 | TypeScript (strict)                                | Types for content and components                         |
 | Tailwind CSS 4                                     | Styling with design tokens in `src/app/globals.css`      |
 | shadcn/ui conventions + `class-variance-authority` | `Button`/`Badge` primitives (`src/components/ui`)        |
+| three.js, React Three Fiber, Drei                  | The home page's sculpture                                |
+| GSAP + ScrollTrigger, Lenis                        | Scroll choreography and smooth scrolling                 |
 | Motion for React (`motion`)                        | Scroll reveals, layout animations, mobile menu, showcase |
 | Lucide React                                       | Icons                                                    |
 | Vitest + Testing Library                           | Unit and component tests                                 |
@@ -32,6 +34,21 @@ signature animation; all of them respect `prefers-reduced-motion` and fall back 
 | ESLint + Prettier                                  | Linting and formatting                                   |
 
 No state library, data-fetching library or backend — content lives in typed local files.
+
+## The home page
+
+| File                                  | What it holds                                                             |
+| ------------------------------------- | ------------------------------------------------------------------------- |
+| `src/components/home/choreography.ts` | Where the sculpture stands at each point of the scroll, desktop and phone |
+| `src/components/home/*.tsx`           | The scenes and their GSAP ScrollTrigger timelines                         |
+| `src/components/sculpture/ribbon.ts`  | The sculpture's geometry and its four forms                               |
+| `src/components/sculpture/scene.tsx`  | Material, studio lights, frame loop (draws only while something moves)    |
+| `src/data/home-work.ts`               | The selected projects, their order and display names                      |
+| `src/styles/home.css`                 | Layout: a plain readable page first, the moving stage on top of it        |
+
+With reduced motion the scenes become an ordinary page with a still sculpture; without WebGL a line
+drawing takes its place. The earlier switchable styles, games and light theme are no longer shown,
+but their code is still in the repository.
 
 ## Run locally
 
@@ -75,11 +92,7 @@ Everything is data-driven — no page needs editing to change copy.
 empty because the CV doesn't document per-project responsibilities. Fill it in and a
 "My role" section appears on that project's page.
 
-**Featured projects:** set `featured: true` (the home page shows them in list order).
-
-**Theme default:** `FOLLOW_SYSTEM_THEME` in `src/lib/theme.ts`. With `true`, first-time
-visitors whose OS is set to light mode get the light theme; set it to `false` to always
-start dark until the visitor picks a theme.
+**Selected projects on the home page:** the list in `src/data/home-work.ts`, matched by domain.
 
 ### Project screenshots
 

@@ -269,7 +269,7 @@ function JournalModal({
           type="button"
           onClick={onClose}
           aria-label={t("journalClose")}
-          className="absolute -top-2 right-0 z-10 inline-flex size-10 -translate-y-full items-center justify-center rounded-full bg-bg-elevated text-fg shadow-float"
+          className="shadow-float absolute -top-2 right-0 z-10 inline-flex size-10 -translate-y-full items-center justify-center rounded-full bg-bg-elevated text-fg"
         >
           <X className="size-5" aria-hidden />
         </button>

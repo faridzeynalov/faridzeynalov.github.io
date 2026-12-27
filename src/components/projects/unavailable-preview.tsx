@@ -24,7 +24,7 @@ export function UnavailablePreview({
       role="img"
       aria-label={t("noPreview", { domain: project.domain })}
     >
-      <div className="absolute inset-0 bg-grid opacity-80" aria-hidden />
+      <div className="bg-grid absolute inset-0 opacity-80" aria-hidden />
       <div
         className="absolute inset-0 opacity-25"
         style={{

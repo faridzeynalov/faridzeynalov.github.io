@@ -68,7 +68,7 @@ export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {
     <div className="relative pt-28 pb-24 md:pt-36 print:p-0">
       <ReadingProgress />
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[36rem] bg-grid mask-radial print:hidden"
+        className="bg-grid pointer-events-none absolute inset-x-0 top-0 -z-10 h-[36rem] mask-radial print:hidden"
         aria-hidden
       />
 
@@ -92,7 +92,7 @@ export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {
           delay={100}
           as="div"
           file="cv.md"
-          className="relative overflow-hidden rounded-3xl border border-border bg-bg-elevated shadow-soft print:rounded-none print:border-0 print:shadow-none"
+          className="shadow-soft relative overflow-hidden rounded-3xl border border-border bg-bg-elevated print:rounded-none print:border-0 print:shadow-none"
         >
           <article aria-labelledby="cv-name">
             <header className="border-b border-border px-6 py-10 sm:px-10 md:px-12 print:px-0 print:py-6 dev:pt-16">

@@ -1,20 +1,11 @@
 @import "tailwindcss";
-/* The 8-bit, Paper and Chess styles (palettes, fonts and their details) live in their own files. */
-@import "../styles/skin-pixel.css";
-@import "../styles/skin-paper.css";
-@import "../styles/skin-chess.css";
-@import "../styles/skin-football.css";
+@import "../styles/site.css";
+@import "../styles/home.css";
 
-/*
- * Class-based dark mode: the theme script in <head> sets `.dark` or `.light` on <html>. Like the
- * colour tokens below, `dark:` means "not light", so the two can never disagree.
- */
-@custom-variant dark (&:where(:root:not(.light), :root:not(.light) *));
-
-/* Site style (Appearance menu): `dev:`, `pixel:` (8-bit), `paper:`, `chess:` and `football:` apply in that
-   style. */
-/* The main style. Its editorial look (open rows, no cards) sits behind classic:, so the other styles
-   keep the cards they decorate. */
+/* One dark art direction: "dark:" always applies. */
+@custom-variant dark (&);
+/* The markup of the inner pages keeps its variants for the main style and the retired ones
+   (see styles/skins.css). <html data-skin="classic"> is fixed, so only classic: ever matches. */
 @custom-variant classic (&:where([data-skin="classic"], [data-skin="classic"] *));
 @custom-variant dev (&:where([data-skin="dev"], [data-skin="dev"] *));
 @custom-variant pixel (&:where([data-skin="pixel"], [data-skin="pixel"] *));
@@ -23,155 +14,34 @@
 @custom-variant football (&:where([data-skin="football"], [data-skin="football"] *));
 
 /* -------------------------------------------------------------------------- */
-/* Design tokens                                                              */
+/* Design tokens: near-black, warm white, and the greys between them           */
 /* -------------------------------------------------------------------------- */
 
-/* Light palette. Dark (below) also applies to :root when no class is set, e.g. without JS. */
-.light {
-  --bg: #eeebe4;
-  --bg-elevated: #f6f4ef;
-  --bg-subtle: #e6e2d9;
-  --bg-inset: #dcd7cc;
-  --fg: #121211;
-  --fg-muted: #4b4843;
-  --fg-subtle: #6c6862;
-  --border: rgb(18 18 17 / 0.1);
-  --border-strong: rgb(18 18 17 / 0.2);
-  --accent: #c43c0b;
-  --accent-soft: rgb(196 60 11 / 0.1);
-  --accent-fg: #ffffff;
-  --ring: #c43c0b;
-  --grid-line: rgb(18 18 17 / 0.06);
-  --shadow-color: 30 20 10;
-  --frame-bg: #ffffff;
-  --frame-bar: #f1efea;
-  --code-bg: #ffffff;
-  --code-keyword: #b42318;
-  --code-string: #2f7a3e;
-  --code-prop: #1f4fa8;
-  --code-comment: #8a8a93;
-  --code-punct: #4f4f57;
-  color-scheme: light;
-}
-
-:root:not(.light),
-.dark {
-  --bg: #0c0c0b;
-  --bg-elevated: #141413;
-  --bg-subtle: #1a1a18;
-  --bg-inset: #23221f;
-  --fg: #ece8e1;
-  --fg-muted: #a9a49b;
-  --fg-subtle: #827d75;
-  --border: rgb(236 232 225 / 0.1);
-  --border-strong: rgb(236 232 225 / 0.18);
-  --accent: #ff5a1f;
-  --accent-soft: rgb(255 90 31 / 0.12);
-  --accent-fg: #0c0c0b;
-  --ring: #ff5a1f;
-  --grid-line: rgb(236 232 225 / 0.04);
+:root {
+  --bg: #090909;
+  --bg-elevated: #111111;
+  --bg-subtle: #161615;
+  --bg-inset: #1f1e1d;
+  --fg: #f1efea;
+  --fg-muted: #a3a19d;
+  --fg-subtle: #8a8986;
+  --border: rgb(241 239 234 / 0.12);
+  --border-strong: rgb(241 239 234 / 0.24);
+  --accent: #f1efea;
+  --accent-soft: rgb(241 239 234 / 0.08);
+  --accent-fg: #090909;
+  --ring: #f1efea;
   --shadow-color: 0 0 0;
-  --frame-bg: #141418;
-  --frame-bar: #1b1b20;
-  --code-bg: #0f0f12;
-  --code-keyword: #ff8a5b;
-  --code-string: #9fd89a;
-  --code-prop: #8fb8ff;
-  --code-comment: #6f6f7a;
-  --code-punct: #a6a6b0;
+  --frame-bg: #111111;
+  --frame-bar: #161615;
+  --code-bg: #111111;
   color-scheme: dark;
-}
 
-/* Classic style fonts: Geologica throughout; accent words lean and sharpen (see .accent-text). */
-:root {
-  --font-body: var(--font-geologica), var(--font-geist-sans);
-  --font-accent: var(--font-geologica), var(--font-geist-sans);
+  --font-display:
+    var(--font-display-latin), var(--font-display-cyrillic), "Playfair Display", Georgia, serif;
+  --font-body: var(--font-geist-sans);
   --font-code: var(--font-geist-mono);
-}
-
-/* Classic: the accent word is the same face, slanted and sharpened, not a serif italic. */
-:root:not([data-skin]) .accent-text,
-:root[data-skin="classic"] .accent-text {
-  font-style: normal;
-  font-weight: 300;
-  font-variation-settings:
-    "slnt" -12,
-    "SHRP" 100;
-}
-
-/*
- * Developer style: the same layout dressed as a code editor. Everything is set in the mono font
- * and the palette follows GitHub's editor themes, with a terminal-green accent.
- */
-:root[data-skin="dev"] {
-  --font-body: var(--font-geist-mono);
-  --font-accent: var(--font-geist-mono);
-}
-
-:root[data-skin="dev"].light {
-  --bg: #f6f8fa;
-  --bg-elevated: #ffffff;
-  --bg-subtle: #eff2f5;
-  --bg-inset: #e6eaef;
-  --fg: #1f2328;
-  --fg-muted: #4f5761;
-  --fg-subtle: #6a737d;
-  --border: rgb(31 35 40 / 0.1);
-  --border-strong: rgb(31 35 40 / 0.18);
-  --accent: #1a7f37;
-  --accent-soft: rgb(26 127 55 / 0.1);
-  --accent-fg: #ffffff;
-  --ring: #1a7f37;
-  --grid-line: rgb(31 35 40 / 0.06);
-  --shadow-color: 20 30 40;
-  --frame-bg: #ffffff;
-  --frame-bar: #eff2f5;
-  --code-bg: #ffffff;
-  --code-keyword: #cf222e;
-  --code-string: #0a3069;
-  --code-prop: #8250df;
-  --code-comment: #6e7781;
-  --code-punct: #4f5761;
-}
-
-:root[data-skin="dev"]:not(.light) {
-  --bg: #0d1117;
-  --bg-elevated: #161b22;
-  --bg-subtle: #1b2129;
-  --bg-inset: #222a33;
-  --fg: #e6edf3;
-  --fg-muted: #a3adb8;
-  --fg-subtle: #848d97;
-  --border: rgb(240 246 252 / 0.1);
-  --border-strong: rgb(240 246 252 / 0.18);
-  --accent: #56d364;
-  --accent-soft: rgb(86 211 100 / 0.12);
-  --accent-fg: #04130a;
-  --ring: #56d364;
-  --grid-line: rgb(240 246 252 / 0.05);
-  --shadow-color: 0 0 0;
-  --frame-bg: #161b22;
-  --frame-bar: #1b2129;
-  --code-bg: #0d1117;
-  --code-keyword: #ff7b72;
-  --code-string: #a5d6ff;
-  --code-prop: #d2a8ff;
-  --code-comment: #8b949e;
-  --code-punct: #a3adb8;
-}
-
-/* Controls (buttons, chips, nav pills): fully round in Classic, editor-like corners in Developer. */
-:root {
-  --radius-pill: calc(infinity * 1px);
-}
-
-:root[data-skin="dev"] {
-  --radius-pill: 6px;
-  --radius-md: 4px;
-  --radius-lg: 5px;
-  --radius-xl: 6px;
-  --radius-2xl: 8px;
-  --radius-3xl: 10px;
+  --ease-drape: cubic-bezier(0.7, 0, 0.15, 1);
 }
 
 @theme inline {
@@ -192,21 +62,12 @@
   --color-frame-bar: var(--frame-bar);
   --color-code: var(--code-bg);
 
-  /* --font-body / --font-accent / --font-code switch with the site style. */
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-code), ui-monospace, "SFMono-Regular", monospace;
-  --font-serif: var(--font-accent), ui-serif, Georgia, serif;
+  --font-serif: var(--font-display);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-
-  --animate-marquee: marquee var(--marquee-duration, 60s) linear infinite;
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 /* Above-the-fold entrances run in CSS so they start before hydration (better LCP, works without JS). */
@@ -255,81 +116,6 @@
 @utility animate-rise {
   animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: calc(var(--delay, 0ms) + var(--intro-wait, 0ms));
-}
-
-/*
- * The opening curtain (components/motion/site-intro.tsx): Classic only, first page of a visit,
- * not with reduced motion. While it's up, the page's entrance animations wait (--intro-wait).
- */
-.site-intro {
-  display: none;
-}
-
-:root[data-skin="classic"]:not([data-intro-seen]) {
-  --intro-wait: 1250ms;
-}
-
-:root[data-skin="classic"]:not([data-intro-seen]) .site-intro {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: clamp(1.25rem, 4vw, 3rem);
-  background: var(--fg);
-  color: var(--bg);
-  animation: intro-lift 0.9s 1.4s cubic-bezier(0.76, 0, 0.24, 1) both;
-  pointer-events: none;
-}
-
-.site-intro__mask {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.08em;
-}
-
-.site-intro__name {
-  display: block;
-  font-size: clamp(2.6rem, 9vw, 9rem);
-  font-weight: 300;
-  line-height: 0.9;
-  letter-spacing: -0.055em;
-  animation: rise 0.9s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* A hairline along the bottom that fills as the curtain waits. */
-.site-intro__count {
-  position: absolute;
-  inset: auto 0 0;
-  height: 2px;
-  background: var(--accent);
-  transform-origin: left;
-  animation: intro-fill 1.2s 0.1s cubic-bezier(0.65, 0, 0.35, 1) both;
-}
-
-@keyframes intro-fill {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-@keyframes intro-lift {
-  to {
-    transform: translateY(-100%);
-    visibility: hidden;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root[data-skin="classic"]:not([data-intro-seen]) {
-    --intro-wait: 0ms;
-  }
-
-  :root[data-skin="classic"]:not([data-intro-seen]) .site-intro {
-    display: none;
-  }
 }
 
 /*
@@ -399,7 +185,6 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 6rem;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -412,396 +197,35 @@
     background: var(--bg);
     color: var(--fg);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: var(--accent);
-    color: var(--accent-fg);
+    background: var(--fg);
+    color: var(--bg);
   }
 
   :focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 3px;
-    border-radius: 6px;
+    outline: 1px solid var(--ring);
+    outline-offset: 5px;
   }
 }
-
-/* -------------------------------------------------------------------------- */
-/* Utilities                                                                  */
-/* -------------------------------------------------------------------------- */
 
 @utility container-page {
   width: 100%;
-  max-width: 76rem;
+  max-width: 100rem;
   margin-inline: auto;
-  padding-inline: 1.25rem;
-
-  @media (min-width: 640px) {
-    padding-inline: 2rem;
-  }
-}
-
-/* Faint engineering grid, faded at the edges. */
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-@utility mask-fade-y {
-  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
-}
-
-@utility mask-fade-x {
-  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-}
-
-@utility rounded-pill {
-  border-radius: var(--radius-pill);
-}
-
-/* -------------------------------------------------------------------------- */
-/* Developer style                                                            */
-/* -------------------------------------------------------------------------- */
-
-/* Dotted editor grid instead of lines. */
-:root[data-skin="dev"] .bg-grid {
-  background-image: radial-gradient(var(--border-strong) 1px, transparent 1.25px);
-  background-size: 22px 22px;
-}
-
-/* Mono type reads badly with the tight display tracking used for Geist. */
-:root[data-skin="dev"] :is(h1, h2, h3, .lit-text) {
-  letter-spacing: -0.02em;
-}
-
-/* Italic serif accents become string literals: "crafting polished UIs." */
-:root[data-skin="dev"] .accent-text {
-  font-style: normal;
-  font-weight: 400;
-  color: var(--code-string);
-}
-
-:root[data-skin="dev"] .accent-text::before {
-  content: '"';
-}
-
-:root[data-skin="dev"] .accent-text::after {
-  content: '"';
-}
-
-/*
- * Cards marked with data-file="name.tsx" get an editor title bar with that file name.
- * The cards add top padding for it themselves (dev:pt-…).
- */
-:root[data-skin="dev"] [data-file]::before {
-  content: attr(data-file);
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  height: 2rem;
-  padding-inline: 0.875rem;
-  border-bottom: 1px solid var(--border);
-  border-top-left-radius: inherit;
-  border-top-right-radius: inherit;
-  background: var(--bg-subtle);
-  box-shadow: inset 0 2px 0 var(--accent);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0;
-  color: var(--fg-muted);
-  pointer-events: none;
-}
-
-/* ---------- Developer (and 8-bit) animations: typing, carets, progress ---------- */
-
-@keyframes type-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes type-line {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-}
-
-@keyframes caret-blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-/* Page titles: the split characters keep their per-character delays but appear (typed) instead
-   of rising. Hero lines likewise switch from rising to typing (.type-char below). */
-:root:is([data-skin="dev"], [data-skin="pixel"]) .animate-rise {
-  animation-name: type-in;
-  animation-duration: 1ms;
-  animation-timing-function: steps(1, jump-start);
-}
-
-:root:is([data-skin="dev"], [data-skin="pixel"]) .type-char {
-  animation: type-in 1ms steps(1, jump-start) both;
-  animation-delay: var(--type-delay, 0ms);
-}
-
-/* Quotes around typed accents open before and close after the typed text. */
-:root[data-skin="dev"] .accent-text::before {
-  animation: type-in 1ms steps(1, jump-start) both;
-  animation-delay: var(--quote-start, 0ms);
-}
-
-:root[data-skin="dev"] .accent-text::after {
-  animation: type-in 1ms steps(1, jump-start) both;
-  animation-delay: var(--quote-end, 0ms);
-}
-
-/* Blinking block caret after typed text. */
-.type-caret-wrap {
-  display: none;
-}
-
-:root:is([data-skin="dev"], [data-skin="pixel"]) .type-caret-wrap {
-  display: inline-block;
-  animation: type-in 1ms steps(1, jump-start) both;
-  animation-delay: var(--type-delay, 0ms);
-}
-
-.type-caret {
-  display: inline-block;
-  width: 0.5em;
-  height: 0.82em;
-  margin-left: 0.18em;
-  vertical-align: -0.04em;
-  background: var(--accent);
-  animation: caret-blink 1.06s steps(1) infinite;
-}
-
-/* Section comments ("// 02 · Services") type out when their section is revealed, and reset
-   with it (data-shown is set by Reveal). */
-:root:is([data-skin="dev"], [data-skin="pixel"]) [data-shown="false"] .type-on-reveal {
-  clip-path: inset(0 100% 0 0);
-}
-
-:root:is([data-skin="dev"], [data-skin="pixel"]) [data-shown="true"] .type-on-reveal {
-  animation: type-line calc(var(--type-steps, 24) * 28ms) steps(var(--type-steps, 24), end) both;
-  animation-delay: 0.15s;
-}
-
-/* About story: typed letters simply appear, with a caret after the last one. */
-:root:is([data-skin="dev"], [data-skin="pixel"]) .lit-char {
-  filter: none;
-  translate: none;
-}
-
-:root:is([data-skin="dev"], [data-skin="pixel"]) .lit-caret {
-  position: relative;
-}
-
-:root:is([data-skin="dev"], [data-skin="pixel"]) .lit-caret::after {
-  content: "";
-  position: absolute;
-  top: 0.18em;
-  bottom: 0.12em;
-  left: calc(100% + 0.12em);
-  width: 0.5em;
-  background: var(--accent);
-  animation: caret-blink 1.06s steps(1) infinite;
-}
-
-/* Page progress: a green gradient (deep green → accent → mint) with a soft green glow. */
-:root[data-skin="dev"] .route-bar {
-  background: linear-gradient(90deg, var(--bar-from), var(--accent) 55%, var(--bar-to));
-  box-shadow:
-    0 0 10px var(--accent),
-    0 0 2px var(--bar-to);
-}
-
-:root[data-skin="dev"]:not(.light) {
-  --bar-from: #238636;
-  --bar-to: #aff5b4;
-}
-
-:root[data-skin="dev"].light {
-  --bar-from: #0f5323;
-  --bar-to: #2ea043;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .type-char,
-  .type-caret-wrap,
-  .animate-rise,
-  .accent-text::before,
-  .accent-text::after {
-    animation-delay: 0ms !important;
-  }
-
-  :root:is([data-skin="dev"], [data-skin="pixel"]) [data-shown] .type-on-reveal {
-    clip-path: none;
-    animation: none;
-  }
-}
-
-/*
- * Soft accent glow. A radial gradient instead of a large `blur()` filter: it looks the same
- * but costs nothing to scroll past, while big filtered layers are slow to re-raster on phones.
- */
-@utility glow {
-  background: radial-gradient(
-    closest-side,
-    color-mix(in oklab, var(--glow-color, var(--accent)) var(--glow-strength, 15%), transparent),
-    transparent
-  );
+  padding-inline: clamp(1.25rem, 2.6vw, 3rem);
 }
 
 @utility mask-radial {
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 0%, black, transparent 70%);
 }
 
-@utility shadow-soft {
-  box-shadow:
-    0 1px 0 0 rgb(255 255 255 / 0.04) inset,
-    0 1px 2px rgb(var(--shadow-color) / 0.06),
-    0 8px 24px -8px rgb(var(--shadow-color) / 0.12);
-}
-
-@utility shadow-float {
-  box-shadow:
-    0 1px 0 0 rgb(255 255 255 / 0.05) inset,
-    0 2px 4px rgb(var(--shadow-color) / 0.08),
-    0 24px 60px -20px rgb(var(--shadow-color) / 0.35);
-}
-
-@utility text-balance {
-  text-wrap: balance;
-}
-
-@utility text-pretty {
-  text-wrap: pretty;
-}
-
-/* -------------------------------------------------------------------------- */
-/* Theme switch — circular reveal via the View Transitions API.               */
-/* The animation itself is driven from ThemeToggle.                           */
-/* -------------------------------------------------------------------------- */
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-/* -------------------------------------------------------------------------- */
-/* Custom cursor + code trail (see CursorEffects). The class is only set for   */
-/* mouse users without reduced motion, so touch and keyboard users are unchanged. */
-/* -------------------------------------------------------------------------- */
-
-html.has-custom-cursor,
-html.has-custom-cursor * {
-  cursor: none;
-}
-
-/* Keep the text caret where people type. */
-html.has-custom-cursor :is(input, textarea, [contenteditable="true"]) {
-  cursor: text;
-}
-
-@keyframes code-trail {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) translateY(8px) rotate(var(--r)) scale(0.92);
-  }
-  18% {
-    opacity: var(--o);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) translateY(var(--drift)) rotate(var(--r)) scale(1);
-  }
-}
-
-.code-trail-snippet {
-  position: absolute;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--fg-subtle);
-  animation: code-trail 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  will-change: transform, opacity;
-}
-
-.code-trail-snippet[data-accent] {
-  color: var(--accent);
-}
-
-/*
- * AI panel: a soft accent highlight that travels around the border. A rotating conic gradient
- * behind a 1px inset panel: only `transform` animates, so it never repaints while scrolling.
- */
-.ai-border {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: var(--border-strong);
-}
-
-.ai-border::before {
-  content: "";
-  position: absolute;
-  z-index: -2;
-  top: 50%;
-  left: 50%;
-  width: 250%;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  background: conic-gradient(
-    transparent 0deg 40deg,
-    var(--accent) 80deg,
-    transparent 120deg 220deg,
-    var(--accent) 260deg,
-    transparent 300deg
-  );
-  animation: ai-border-spin 10s linear infinite;
-}
-
-/* Classic: no spinning border; the panel is an open row like the rest. */
-:root[data-skin="classic"] .ai-border {
-  background: transparent;
-}
-
-:root[data-skin="classic"] .ai-border::before,
-:root[data-skin="classic"] .ai-border::after {
-  content: none;
-}
-
-.ai-border::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 1px;
-  border-radius: calc(1rem - 1px);
-  background: var(--bg-elevated);
-}
-
-@keyframes ai-border-spin {
-  to {
-    rotate: 360deg;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ai-border::before {
-    animation: none;
-  }
+@utility rounded-pill {
+  border-radius: calc(infinity* 1px);
 }
 
 /* Printing (e.g. the CV page): always ink-on-paper, regardless of the active theme. */
@@ -816,7 +240,7 @@ html.has-custom-cursor :is(input, textarea, [contenteditable="true"]) {
     --fg-subtle: #52525b !important;
     --border: #e4e4e7 !important;
     --border-strong: #d4d4d8 !important;
-    --accent: #c2410c !important;
+    --accent: #111113 !important;
   }
 
   @page {
@@ -837,129 +261,5 @@ html.has-custom-cursor :is(input, textarea, [contenteditable="true"]) {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-/* -------------------------------------------------------------------------- */
-/* Games (GameLauncher)                                                       */
-/* -------------------------------------------------------------------------- */
-
-/* Paper's noughts and crosses: each stroke is drawn in ink from its start. */
-.ink-draw path,
-path.ink-draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: ink-draw 0.45s cubic-bezier(0.5, 0, 0.3, 1) forwards;
-}
-
-@keyframes ink-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-/* A wrong answer (Chess puzzles). */
-@keyframes shake {
-  20%,
-  60% {
-    translate: -5px 0;
-  }
-  40%,
-  80% {
-    translate: 5px 0;
-  }
-}
-
-/* Chess puzzles: pieces stand flat in their squares (the contact board tilts them). */
-.puzzle-board .chess-figure {
-  position: static;
-  width: 100%;
-  height: 100%;
-  transform: none;
-}
-
-.puzzle-board .chess-shadow {
-  display: none;
-}
-
-/* Chess puzzles: the "!!" badge of a brilliant move (a sacrifice), popping in on its square. */
-.brilliant-badge {
-  background: #1fb3a1;
-  box-shadow:
-    0 0 0 2px rgb(255 255 255 / 0.9),
-    0 4px 10px rgb(0 0 0 / 0.3);
-  animation: brilliant-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-
-@keyframes brilliant-pop {
-  from {
-    scale: 0.2;
-    opacity: 0;
-    rotate: -25deg;
-  }
-}
-
-/* The reward for solving every puzzle fades up over the board. */
-.chess-gift {
-  animation: enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* -------------------------------------------------------------------------- */
-/* Portfolio: each style's third view                                         */
-/* -------------------------------------------------------------------------- */
-
-/* Terminal (Developer): the README prints line by line, then a blinking cursor. */
-.terminal-line {
-  animation: terminal-line 0.25s steps(4, jump-start) both;
-}
-
-@keyframes terminal-line {
-  from {
-    opacity: 0;
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-.terminal-caret {
-  animation: caret-blink 1.06s steps(1) infinite;
-}
-
-/* Level select (8-bit): the chosen level hops, in hard steps like a sprite. */
-.level-tile.is-selected {
-  animation: level-hop 0.9s steps(2) infinite;
-}
-
-@keyframes level-hop {
-  50% {
-    translate: 0 -4px;
-  }
-}
-
-.level-dialog {
-  animation: level-dialog 0.3s steps(3) both;
-}
-
-@keyframes level-dialog {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-/* Board (Chess): the move panel settles in when another square is picked. */
-.board-move {
-  animation: enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-  --enter-y: 8px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .level-tile.is-selected {
-    animation: none;
   }
 }
