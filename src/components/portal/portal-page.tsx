@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import type { ReactNode } from "react";
-import { PageHeader } from "@/components/layout/page-header";
 import { PortalSessionMark } from "@/components/layout/portal-menu";
 import type { Locale } from "@/i18n/routing";
+import { ThemeGuard } from "@/themes/shared/theme-context";
+import { getSiteTheme } from "@/themes/site-theme";
+import type { PortalFrameProps } from "@/themes/types";
 
 /** Portal pages are private: kept out of search engines, under one title. */
 export async function portalMetadata(locale: Locale): Promise<Metadata> {
@@ -12,35 +13,16 @@ export async function portalMetadata(locale: Locale): Promise<Metadata> {
 }
 
 /**
- * The portal's page frame: the site's page header, then the content. On signed-in pages, `client`
- * (their first name) also marks the session for the site header.
+ * The portal's page frame, in the current design. On signed-in pages, `client` (their first name)
+ * also marks the session for the site header.
  */
-export function PortalPage({
-  client,
-  eyebrow,
-  title,
-  accent,
-  description,
-  aside,
-  children,
-}: {
-  client?: string;
-  eyebrow: string;
-  title: string;
-  accent?: string;
-  description?: string;
-  aside?: ReactNode;
-  children: ReactNode;
-}) {
+export async function PortalPage({ client, ...frame }: { client?: string } & PortalFrameProps) {
+  const { id, PortalFrame } = await getSiteTheme();
   return (
     <>
+      <ThemeGuard theme={id} />
       {client && <PortalSessionMark name={client} />}
-      <PageHeader compact eyebrow={eyebrow} title={title} accent={accent} description={description}>
-        {aside && <div className="mt-6 md:mt-8">{aside}</div>}
-      </PageHeader>
-      <section className="pb-16 md:pb-28">
-        <div className="container-page">{children}</div>
-      </section>
+      <PortalFrame {...frame} />
     </>
   );
 }

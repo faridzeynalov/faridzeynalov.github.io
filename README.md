@@ -35,20 +35,31 @@ Live at **https://faridzeynalov.com**, hosted on Vercel.
 
 No state library, data-fetching library or backend — content lives in typed local files.
 
-## The home page
+## The two designs
 
-| File                                  | What it holds                                                             |
-| ------------------------------------- | ------------------------------------------------------------------------- |
-| `src/components/home/choreography.ts` | Where the sculpture stands at each point of the scroll, desktop and phone |
-| `src/components/home/*.tsx`           | The scenes and their GSAP ScrollTrigger timelines                         |
-| `src/components/sculpture/ribbon.ts`  | The sculpture's geometry and its four forms                               |
-| `src/components/sculpture/scene.tsx`  | Material, studio lights, frame loop (draws only while something moves)    |
-| `src/data/home-work.ts`               | The selected projects, their order and display names                      |
-| `src/styles/home.css`                 | Layout: a plain readable page first, the moving stage on top of it        |
+The site has two complete designs over the same content, routes, SEO, client portal and admin. One
+is live for every visitor; an administrator switches it in the admin panel under **Settings →
+Website Appearance**, where each can also be previewed privately first.
 
-With reduced motion the scenes become an ordinary page with a still sculpture; without WebGL a line
-drawing takes its place. The earlier switchable styles, games and light theme are no longer shown,
-but their code is still in the repository.
+| Path                                 | What it holds                                                                   |
+| ------------------------------------ | ------------------------------------------------------------------------------- |
+| `src/themes/registry.ts`             | The designs' ids, names, descriptions and the default                           |
+| `src/themes/site-theme.ts`           | Maps an id to its module; pages render through `themed-page.tsx`                |
+| `src/themes/active-theme.ts`         | Which design a request gets: the saved one, or an administrator's preview       |
+| `src/themes/shared/`                 | First-visit loading, preview bar, error page                                    |
+| `src/themes/luxury-editorial/`       | Theme 01: serif type and a metal ribbon (`components/sculpture/ribbon.ts`)      |
+| `src/themes/developer-experience/`   | Theme 02: monospaced type and an object made of its own code (`world/forms.ts`) |
+| `src/payload/globals/appearance.ts`  | The saved choice (admins only); saving refreshes every page                     |
+| `src/app/api/theme-preview/route.ts` | Private preview: checks for an administrator, then uses Next.js draft mode      |
+| `src/data/home-work.ts`              | The selected projects on both home pages                                        |
+
+To add a design, add its id and description to the registry, give `site-theme.ts` its module (the
+shape is in `types.ts`) and put a 1200 × 750 picture in `public/themes/`.
+
+Pages stay static: the choice is read when they are built or refreshed, not on each visit. With
+reduced motion both designs become ordinary pages with a still object; without WebGL a drawing takes
+its place. The earlier switchable styles, games and light theme are no longer shown, but their code
+is still in the repository.
 
 ## Run locally
 
@@ -182,5 +193,6 @@ src/
     ui/                         Button, Badge, CopyButton
   data/                         profile.ts, projects.ts, industries.ts, project-images.ts
   lib/                          Queries, theme, site/base-path helpers, utils
+  themes/                       The two designs (see above)
   types/                        Project and profile types
 ```

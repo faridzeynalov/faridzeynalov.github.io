@@ -1,32 +1,20 @@
 import type { Metadata, Viewport } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
-import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
-import { SmoothScroll } from "@/components/motion/smooth-scroll";
-import { Cursor } from "@/components/layout/cursor";
-import { RouteVeil } from "@/components/layout/route-veil";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
-import { MotionProvider } from "@/components/motion/motion-provider";
 import { getSeo, getServicesContent, getSiteProfile } from "@/lib/cms";
 import { LOCALE_STORAGE_KEY, routing, type Locale } from "@/i18n/routing";
 import { localizedAlternates, localizedPath, ogLocale } from "@/lib/i18n-metadata";
 import { basePath, siteUrl } from "@/lib/site";
 import { jsonLd, siteStructuredData } from "@/lib/structured-data";
-import { displayFontVariables } from "@/fonts/display";
+import { PreviewBar } from "@/themes/shared/preview-bar";
+import { bootScript } from "@/themes/shared/boot";
+import { ThemeProvider } from "@/themes/shared/theme-context";
+import { getPreviewTheme, getThemeId } from "@/themes/active-theme";
+import { themeFacts } from "@/themes/registry";
+import { getSiteTheme } from "@/themes/site-theme";
 import "../globals.css";
 
-// Latin-ext covers Azerbaijani (ə, ğ, ı, ş …); Cyrillic covers Russian. Headlines are set in the
-// display serif (src/fonts/display.ts).
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin", "latin-ext", "cyrillic"],
-});
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin", "latin-ext", "cyrillic"],
-});
 // English is served without a prefix by app/(default); only the other languages get /az, /ru.
 export const dynamicParams = false;
 
@@ -99,7 +87,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   };
 }
 
-export const viewport: Viewport = { themeColor: "#090909", colorScheme: "dark" };
+export async function generateViewport(): Promise<Viewport> {
+  return { themeColor: themeFacts[await getThemeId()].color, colorScheme: "dark" };
+}
 
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
@@ -109,9 +99,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const t = await getTranslations({ locale, namespace: "Nav" });
   // Everything but the admin's long-form content, which only Server Components read.
   const { Content: _serverOnly, ...clientMessages } = await getMessages();
-  const [{ profile, description, servicesName }, { services }] = await Promise.all([
+  const [{ profile, description, servicesName }, { services }, theme, preview] = await Promise.all([
     siteMeta(locale),
     getServicesContent(locale),
+    getSiteTheme(),
+    getPreviewTheme(),
   ]);
   const structuredData = siteStructuredData({
     locale,
@@ -131,12 +123,14 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       suppressHydrationWarning
       data-scroll-behavior="smooth"
       data-skin="classic"
-      className={`dark ${displayFontVariables} ${geistSans.variable} ${geistMono.variable}`}
+      data-theme={theme.id}
+      className={`dark ${theme.className}`}
     >
       <head>
         {locale === routing.defaultLocale && (
           <script dangerouslySetInnerHTML={{ __html: savedLocaleRedirect }} />
         )}
+        <script dangerouslySetInnerHTML={{ __html: bootScript(theme.id) }} />
       </head>
       <body className="min-h-dvh">
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
@@ -147,14 +141,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           >
             {t("skip")}
           </a>
-          <MotionProvider>
-            <SiteHeader />
-            <main id="main">{children}</main>
-            <SiteFooter />
-            <SmoothScroll />
-            <RouteVeil />
-            <Cursor />
-          </MotionProvider>
+          <ThemeProvider theme={theme.id}>
+            <theme.Shell>{children}</theme.Shell>
+          </ThemeProvider>
+          {preview && <PreviewBar theme={preview} />}
         </NextIntlClientProvider>
       </body>
     </html>

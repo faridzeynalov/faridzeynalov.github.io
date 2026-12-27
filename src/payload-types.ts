@@ -114,6 +114,7 @@ export interface Config {
     profile: Profile;
     ai: Ai;
     'portal-showcase': PortalShowcase;
+    appearance: Appearance;
     'site-settings': SiteSetting;
     pages: Page;
     seo: Seo;
@@ -122,6 +123,7 @@ export interface Config {
     profile: ProfileSelect<false> | ProfileSelect<true>;
     ai: AiSelect<false> | AiSelect<true>;
     'portal-showcase': PortalShowcaseSelect<false> | PortalShowcaseSelect<true>;
+    appearance: AppearanceSelect<false> | AppearanceSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     seo: SeoSelect<false> | SeoSelect<true>;
@@ -1383,6 +1385,18 @@ export interface PortalShowcase {
   createdAt?: string | null;
 }
 /**
+ * Choose the website's design. Content, projects and links are the same in both.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "appearance".
+ */
+export interface Appearance {
+  id: number;
+  theme: string;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Empty fields keep the value currently on the site.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2018,6 +2032,16 @@ export interface PortalShowcaseSelect<T extends boolean = true> {
               id?: T;
             };
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "appearance_select".
+ */
+export interface AppearanceSelect<T extends boolean = true> {
+  theme?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

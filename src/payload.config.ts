@@ -22,6 +22,7 @@ import { Services } from "@/payload/collections/services";
 import { Translations } from "@/payload/collections/translations";
 import { Users } from "@/payload/collections/users";
 import { Ai } from "@/payload/globals/ai";
+import { Appearance } from "@/payload/globals/appearance";
 import { PortalShowcase } from "@/payload/globals/portal-showcase";
 import { Pages } from "@/payload/globals/pages";
 import { Profile } from "@/payload/globals/profile";
@@ -72,7 +73,7 @@ export default buildConfig({
     Media,
     Users,
   ],
-  globals: [Profile, Ai, PortalShowcase, SiteSettings, Pages, Seo],
+  globals: [Profile, Ai, PortalShowcase, Appearance, SiteSettings, Pages, Seo],
   editor: lexicalEditor(),
   // Invitations, password resets and comment notifications go out through Resend (without a key,
   // e.g. locally, Payload prints them to the console instead).
@@ -91,8 +92,9 @@ export default buildConfig({
     pool: { connectionString: process.env.DATABASE_URL ?? "" },
     push: false,
     migrationDir: path.resolve(dirname, "migrations"),
-    // Deployed builds apply pending migrations when the server first starts.
-    prodMigrations: migrations,
+    // Deployed builds apply pending migrations when the server first starts. A preview deployment
+    // may be connected to the live database, so it leaves the schema alone.
+    prodMigrations: process.env.VERCEL_ENV === "preview" ? undefined : migrations,
   }),
   sharp,
   plugins: [

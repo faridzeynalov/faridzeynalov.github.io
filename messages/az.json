@@ -573,5 +573,30 @@
     "screenComments": "Bu skrinşot haqqında",
     "noScreenComments": "Bu skrinşot haqqında hələ şərh yoxdur.",
     "screenPlaceholder": "Bu skrinşot haqqında fikrinizi yazın…"
+  },
+  "Dx": {
+    "headline1": "Kod,",
+    "headline2": "hərəkətə",
+    "headline3": "gələnədək.",
+    "change": "dəyiş",
+    "changeForm": "3D obyektin formasını dəyiş",
+    "render": "render",
+    "line": "Sət.",
+    "find": "Səhifə və ya layihə axtar",
+    "pages": "Səhifələr",
+    "projects": "Layihələr",
+    "nothing": "“{query}” üzrə heç nə tapılmadı.",
+    "loading": "Yüklənir",
+    "loadType": "Şriftlər",
+    "loadPage": "Səhifə",
+    "loadObject": "3D obyekt",
+    "loadReady": "Xoş gəldiniz",
+    "endingNote": "Front-end vakansiyalarına və frilans layihələrə açığam.",
+    "openAnswer": "Cavabı oxumaq üçün sualı açın."
+  },
+  "Error": {
+    "title": "Səhifə açılmadı.",
+    "text": "Səhifə hazırlanarkən xəta baş verdi. Adətən yenidən cəhd etmək kömək edir.",
+    "retry": "Yenidən cəhd et"
   }
 }

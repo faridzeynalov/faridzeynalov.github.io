@@ -3072,3 +3072,146 @@ body {
   text-transform: uppercase;
   color: var(--fz-muted);
 }
+
+/* ================================================================ Website appearance */
+
+.fz-themes ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fz-themes li {
+  overflow: hidden;
+  border: 1px solid var(--fz-border-strong);
+  border-radius: var(--style-radius-l);
+  background: var(--fz-card);
+}
+
+.fz-themes li[data-live] {
+  border-color: var(--fz-accent);
+  box-shadow: 0 0 0 1px var(--fz-accent);
+}
+
+.fz-themes li > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: #0b0b0c;
+}
+
+.fz-themes li > div {
+  padding: 22px 24px 24px;
+}
+
+.fz-themes h3 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.fz-themes h3 span {
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fz-accent);
+  background: var(--fz-accent-soft);
+}
+
+.fz-themes p {
+  margin: 0;
+  line-height: 1.55;
+  color: var(--fz-muted);
+}
+
+.fz-themes__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.fz-themes__actions :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 20px;
+  border: 1px solid var(--fz-border-strong);
+  border-radius: 99px;
+  font: 500 14px var(--font-body);
+  color: var(--theme-text);
+  text-decoration: none;
+  background: none;
+  cursor: pointer;
+}
+
+.fz-themes__actions :is(a, button):hover {
+  background: var(--fz-hover);
+}
+
+.fz-themes__actions button:not(.fz-themes__cancel) {
+  border-color: var(--fz-accent);
+  color: var(--fz-accent-fg);
+  background: var(--fz-accent);
+}
+
+.fz-themes__actions button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* Read out after "Preview" and "Activate", so the two cards' buttons are told apart. */
+.fz-themes__for {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.fz-themes .fz-themes__note {
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+.fz-themes .fz-themes__outcome:not(:empty) {
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  border-radius: var(--style-radius-m);
+  color: var(--theme-text);
+  background: color-mix(in srgb, var(--fz-live) 16%, transparent);
+}
+
+.fz-themes .fz-themes__outcome[data-ok="false"] {
+  background: rgb(220 38 38 / 0.16);
+}
+
+.fz-themes dialog {
+  width: min(440px, calc(100vw - 40px));
+  margin: auto;
+  padding: 28px;
+  border: 1px solid var(--fz-border-strong);
+  border-radius: var(--style-radius-l);
+  color: var(--theme-text);
+  background: var(--fz-card);
+}
+
+.fz-themes dialog::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+
+.fz-themes dialog .fz-themes__actions {
+  justify-content: flex-end;
+}

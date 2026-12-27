@@ -2,7 +2,7 @@ import LocaleLayout, { generateMetadata as localizedMetadata } from "../[locale]
 import { defaultLocaleProps } from "@/i18n/default-locale";
 
 // English pages at unprefixed URLs (/, /about, …) share the [locale] document.
-export { viewport } from "../[locale]/layout";
+export { generateViewport } from "../[locale]/layout";
 
 export function generateMetadata() {
   return localizedMetadata({ ...defaultLocaleProps(), children: null });
