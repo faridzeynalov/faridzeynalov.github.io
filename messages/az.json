@@ -87,6 +87,62 @@
     "downloadPdf": "PDF-i yüklə",
     "startProject": "Layihəyə başlayaq"
   },
+  "Home": {
+    "roleFrontend": "Frontend Developer",
+    "roleCreative": "Creative Developer",
+    "intro": "Otellər, yaşayış kompleksləri, klinikalar və mağazalar üçün sürətli, diqqətlə işlənmiş saytlar hazırlayıram.",
+    "viewWork": "Seçilmiş işlər",
+    "statement": "{years} ildir ki, dizaynları React, Next.js və TypeScript ilə işlək saytlara çevirirəm.",
+    "workTitle": "Seçilmiş işlər",
+    "allProjects": "Bütün layihələr: {count}",
+    "aboutTitle": "Haqqımda",
+    "aboutStatement": "Bakıda, One Studio-da frontend developer kimi işləyirəm. Səhifənin necə hərəkət etməsi, nə qədər tez açılması və kodunun növbəti developer üçün aydın olması mənim üçün vacibdir.",
+    "years": "il peşəkar təcrübə",
+    "sites": "istifadədə olan sayt və veb layihə",
+    "experience": "Təcrübə",
+    "education": "Təhsil",
+    "moreAbout": "Haqqımda daha ətraflı",
+    "skillsTitle": "Bacarıqlar",
+    "alsoUse": "Gündəlik istifadə etdiyim digər alətlər:",
+    "skills": {
+      "react": {
+        "name": "React",
+        "note": "Təkrar istifadə olunan komponentlərdən qurulan interfeyslər"
+      },
+      "next": {
+        "name": "Next.js",
+        "note": "App Router, statik və server render"
+      },
+      "typescript": {
+        "name": "TypeScript",
+        "note": "İlk fayldan etibarən tiplərlə"
+      },
+      "javascript": {
+        "name": "JavaScript",
+        "note": "Hamısının əsasında duran dil"
+      },
+      "rest": {
+        "name": "REST API",
+        "note": "Canlı kontent, rezervasiya və kataloqlar"
+      },
+      "responsive": {
+        "name": "Responsiv",
+        "note": "Telefondan geniş ekrana qədər"
+      },
+      "performance": {
+        "name": "Performans",
+        "note": "Kodun bölünməsi, lazy loading, yüngül şəkillər"
+      },
+      "seo": {
+        "name": "SEO",
+        "note": "Metadata, sitemap, strukturlaşdırılmış data"
+      }
+    },
+    "contactTitle": "Əlaqə",
+    "contactFirst": "Gəlin",
+    "contactLast": "danışaq",
+    "contactText": "Frontend vakansiyalarına və frilans layihələrə açığam. Mənə ən tez e-poçtla çatmaq olar."
+  },
   "Hero": {
     "badge": "Front-end vəzifələrinə və frilans layihələrə açığam",
     "jobTitle": "Front-end developer",
@@ -169,7 +225,7 @@
     "eyebrow": "portfolio",
     "title": "Portfolio",
     "accent": "hazırladığım bütün işlər.",
-    "description": "Otel və kurortlar, yaşayış kompleksləri, klinikalar, onlayn mağazalar və sənaye şirkətləri — hamısı One Studio-da hazırlanmış və hazırda işlək olan saytlardır. Önbaxışlar canlı saytlardan 2026-cı ilin oktyabrında çəkilmiş ekran görüntüləridir.",
+    "description": "Otel və kurortlar, yaşayış kompleksləri, klinikalar, onlayn mağazalar və sənaye şirkətləri — hamısı One Studio-da hazırlanmış və hazırda işlək olan saytlardır. Hər layihənin səhifəsində canlı saytın 2026-cı ilin oktyabrında çəkilmiş ekran görüntüləri var.",
     "statProjects": "Layihə",
     "statIndustries": "Sahə",
     "statNext": "Next.js layihəsi",
@@ -252,7 +308,8 @@
     "otherProjects": "Digər layihələr",
     "moreProjects": "Daha çox layihə",
     "nextProject": "Növbəti layihə",
-    "previousProject": "Əvvəlki layihə"
+    "previousProject": "Əvvəlki layihə",
+    "visitSite": "Sayta keç"
   },
   "LanguageNames": {
     "az": "Azərbaycan",
@@ -301,7 +358,6 @@
     "accent": "— hər mesajı oxuyuram.",
     "description": "Front-end vəzifələrinə və frilans layihələrə açığam. Nə üzərində işlədiyinizi yazın — mənimlə ən tez e-poçt vasitəsilə əlaqə saxlaya bilərsiniz.",
     "available": "Yeni imkanlara açığam",
-    "marquee": "Gəlin birlikdə işləyək",
     "getInTouch": "Əlaqə",
     "email": "E-poçt",
     "phone": "Telefon",

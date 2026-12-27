@@ -31,7 +31,7 @@ describe("project data", () => {
   });
 
   it("lists every project (chinarhotel.az excluded while its live site is broken)", () => {
-    expect(projects).toHaveLength(29);
+    expect(projects).toHaveLength(30);
     expect(projects.some((project) => project.domain === "chinarhotel.az")).toBe(false);
   });
 

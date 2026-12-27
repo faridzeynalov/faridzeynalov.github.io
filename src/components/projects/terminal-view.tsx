@@ -62,7 +62,7 @@ export function TerminalView({
   ];
 
   return (
-    <div className="mt-10 overflow-hidden rounded-xl border border-border bg-[var(--code-bg)] font-mono text-[13px] shadow-float">
+    <div className="shadow-float mt-10 overflow-hidden rounded-xl border border-border bg-[var(--code-bg)] font-mono text-[13px]">
       {/* Window bar */}
       <div className="flex items-center gap-2 border-b border-border bg-frame-bar px-4 py-2.5">
         <span className="size-3 rounded-full bg-[#ff5f57]" aria-hidden />

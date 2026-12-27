@@ -29,7 +29,7 @@ export function ProjectCard({
   return (
     <article
       className={cn(
-        "group relative flex h-full flex-col rounded-2xl border border-border bg-bg-elevated p-2 transition-[border-color,box-shadow,transform] duration-500 ease-out-expo hover:-translate-y-1 hover:border-border-strong hover:shadow-float",
+        "group hover:shadow-float relative flex h-full flex-col rounded-2xl border border-border bg-bg-elevated p-2 transition-[border-color,box-shadow,transform] duration-500 ease-out-expo hover:-translate-y-1 hover:border-border-strong",
         className,
       )}
     >
@@ -41,7 +41,7 @@ export function ProjectCard({
           }}
           aria-hidden
         />
-        <div className="absolute inset-0 bg-grid opacity-60" aria-hidden />
+        <div className="bg-grid absolute inset-0 opacity-60" aria-hidden />
         {project.images ? (
           <BrowserFrame
             domain={project.domain}

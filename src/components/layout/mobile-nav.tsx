@@ -148,7 +148,7 @@ function ClassicPanel({ panelRef, onNavigate }: PanelProps) {
       transition={{ duration: 0.55, ease }}
     >
       <div
-        className="pointer-events-none absolute inset-0 bg-grid mask-radial opacity-70"
+        className="bg-grid pointer-events-none absolute inset-0 mask-radial opacity-70"
         aria-hidden
       />
       <LogoMark className="absolute top-[18px] left-5" />

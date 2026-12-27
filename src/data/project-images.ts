@@ -10,6 +10,10 @@ import pAghdamCityHotelCover from "@/assets/projects/aghdam-city-hotel/cover.web
 import pAghdamCityHotelThumb from "@/assets/projects/aghdam-city-hotel/thumb.webp";
 import pAghdamCityHotelMobile from "@/assets/projects/aghdam-city-hotel/mobile.webp";
 import pAghdamCityHotelSection from "@/assets/projects/aghdam-city-hotel/section.webp";
+import pAlBarakaCover from "@/assets/projects/al-baraka/cover.webp";
+import pAlBarakaThumb from "@/assets/projects/al-baraka/thumb.webp";
+import pAlBarakaMobile from "@/assets/projects/al-baraka/mobile.webp";
+import pAlBarakaSection from "@/assets/projects/al-baraka/section.webp";
 import pArsenalFireCover from "@/assets/projects/arsenal-fire/cover.webp";
 import pArsenalFireThumb from "@/assets/projects/arsenal-fire/thumb.webp";
 import pArsenalFireMobile from "@/assets/projects/arsenal-fire/mobile.webp";
@@ -117,6 +121,12 @@ export const projectImages: Record<string, ProjectImages> = {
     thumb: pAghdamCityHotelThumb,
     mobile: pAghdamCityHotelMobile,
     section: pAghdamCityHotelSection,
+  },
+  "al-baraka": {
+    cover: pAlBarakaCover,
+    thumb: pAlBarakaThumb,
+    mobile: pAlBarakaMobile,
+    section: pAlBarakaSection,
   },
   "arsenal-fire": {
     cover: pArsenalFireCover,

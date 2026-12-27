@@ -15,24 +15,22 @@ export function BrowserFrame({ domain, children, className, compact = false }: B
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-xl border border-border-strong bg-frame shadow-float classic:rounded-sm classic:border-0",
+        "shadow-float overflow-hidden rounded-xl border border-border-strong bg-frame",
         compact && "rounded-lg",
         className,
       )}
     >
       <div
         className={cn(
-          // Classic shows the screenshot alone, without the window chrome.
-          "flex items-center gap-3 border-b border-border bg-frame-bar px-3 classic:hidden",
+          "flex items-center gap-3 border-b border-border bg-frame-bar px-3",
           compact ? "h-7" : "h-9",
         )}
       >
         <div className="flex gap-1.5" aria-hidden>
-          {["#ff5f57", "#febc2e", "#28c840"].map((color) => (
+          {[0, 1, 2].map((dot) => (
             <span
-              key={color}
-              className={cn("rounded-full opacity-80", compact ? "size-2" : "size-2.5")}
-              style={{ backgroundColor: color }}
+              key={dot}
+              className={cn("rounded-full bg-fg/25", compact ? "size-2" : "size-2.5")}
             />
           ))}
         </div>
@@ -58,7 +56,7 @@ export function PhoneFrame({ children, className }: { children: ReactNode; class
     // The outer element is the size container; the bezel, corners and notch inside are sized in
     // container units, so small phones on mobile layouts keep the same proportions as large ones.
     <div className={cn("@container relative", className)}>
-      <div className="rounded-[14cqw] border border-border-strong bg-frame p-[3.2cqw] shadow-float">
+      <div className="shadow-float rounded-[14cqw] border border-border-strong bg-frame p-[3.2cqw]">
         <div className="relative overflow-hidden rounded-[11cqw]">
           {children}
           <span

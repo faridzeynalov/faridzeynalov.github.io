@@ -1,21 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Instrument_Serif } from "next/font/google";
-import { buttonVariants } from "@/components/ui/button";
+import { Geist } from "next/font/google";
 import { localeNames, routing } from "@/i18n/routing";
 import { localizedPath } from "@/lib/i18n-metadata";
 import { basePath } from "@/lib/site";
-import { themeInitScript } from "@/lib/theme";
-import { instrumentSerifSchwa } from "@/fonts/schwa";
-import { skinFontVariables } from "@/fonts/skins";
+import { displayFontVariables } from "@/fonts/display";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin", "latin-ext"] });
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: "italic",
-});
 
 export const metadata: Metadata = {
   title: "Page not found · Farid Zeynalov",
@@ -33,46 +24,36 @@ export default function NotFound() {
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${geistSans.variable} ${instrumentSerif.variable} ${instrumentSerifSchwa.variable} ${skinFontVariables}`}
+      data-skin="classic"
+      className={`dark ${geistSans.variable} ${displayFontVariables}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: legacyRedirect }} />
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-dvh">
-        <main className="relative flex min-h-dvh items-center overflow-hidden py-16">
-          <div
-            className="pointer-events-none absolute inset-0 -z-10 bg-grid mask-radial"
-            aria-hidden
-          />
-          <div className="container-page">
-            <p className="font-mono text-sm text-accent">Error 404</p>
-            <h1 className="mt-4 text-[clamp(3rem,10vw,7rem)] leading-none font-semibold tracking-[-0.05em]">
-              Nothing{" "}
-              <span className="accent-text font-serif font-normal tracking-normal text-fg-muted italic">
-                here.
-              </span>
+        <main className="container-page flex min-h-dvh flex-col justify-between py-8">
+          <p className="text-fg-muted">404</p>
+          <div>
+            <h1 className="text-[clamp(4rem,19vw,20rem)] leading-[0.85]">
+              Nothing <em className="accent-text">here</em>
             </h1>
-            <p className="mt-6 max-w-md text-lg text-fg-muted">
+            <p className="mt-10 max-w-md text-lg text-fg-muted">
               The page you&rsquo;re looking for doesn&rsquo;t exist or has moved.
             </p>
-            <nav aria-label="Language" className="mt-10 flex flex-wrap gap-3">
-              {routing.locales.map((locale, index) => (
-                <a
-                  key={locale}
-                  href={`${basePath}${localizedPath(locale, "/")}`}
-                  hrefLang={locale}
-                  className={buttonVariants({
-                    variant: index === 0 ? "primary" : "secondary",
-                    size: "lg",
-                  })}
-                >
-                  {localeNames[locale].native}
-                </a>
-              ))}
-            </nav>
           </div>
+          <nav aria-label="Language" className="flex flex-wrap gap-x-8">
+            {routing.locales.map((locale) => (
+              <a
+                key={locale}
+                href={`${basePath}${localizedPath(locale, "/")}`}
+                hrefLang={locale}
+                lang={locale}
+                className="text-link"
+              >
+                {localeNames[locale].native}
+              </a>
+            ))}
+          </nav>
         </main>
       </body>
     </html>

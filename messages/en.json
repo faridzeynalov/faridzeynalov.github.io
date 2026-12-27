@@ -87,6 +87,62 @@
     "downloadPdf": "Download PDF",
     "startProject": "Start a project"
   },
+  "Home": {
+    "roleFrontend": "Frontend Developer",
+    "roleCreative": "Creative Developer",
+    "intro": "I build fast, carefully made websites for hotels, residences, clinics and shops.",
+    "viewWork": "Selected work",
+    "statement": "For {years} years I’ve been turning designs into production websites with React, Next.js and TypeScript.",
+    "workTitle": "Selected work",
+    "allProjects": "All {count} projects",
+    "aboutTitle": "About",
+    "aboutStatement": "I’m a frontend developer at One Studio in Baku. I care about how a page moves, how quickly it arrives, and how easily the next developer can pick it up.",
+    "years": "years of professional experience",
+    "sites": "production websites and web projects",
+    "experience": "Experience",
+    "education": "Education",
+    "moreAbout": "More about me",
+    "skillsTitle": "Skills",
+    "alsoUse": "Also in daily use:",
+    "skills": {
+      "react": {
+        "name": "React",
+        "note": "Interfaces built from reusable components"
+      },
+      "next": {
+        "name": "Next.js",
+        "note": "App Router, static and server rendering"
+      },
+      "typescript": {
+        "name": "TypeScript",
+        "note": "Typed from the first file"
+      },
+      "javascript": {
+        "name": "JavaScript",
+        "note": "The language under all of it"
+      },
+      "rest": {
+        "name": "REST API",
+        "note": "Live content, bookings and catalogues"
+      },
+      "responsive": {
+        "name": "Responsive",
+        "note": "From a phone to a wide screen"
+      },
+      "performance": {
+        "name": "Performance",
+        "note": "Code splitting, lazy loading, light images"
+      },
+      "seo": {
+        "name": "SEO",
+        "note": "Metadata, sitemaps, structured data"
+      }
+    },
+    "contactTitle": "Contact",
+    "contactFirst": "Let’s",
+    "contactLast": "talk",
+    "contactText": "I’m open to frontend roles and freelance projects. Email reaches me fastest."
+  },
   "Hero": {
     "badge": "Open to front-end roles & freelance projects",
     "jobTitle": "Front-end developer",
@@ -169,7 +225,7 @@
     "eyebrow": "portfolio",
     "title": "Portfolio",
     "accent": "everything I’ve shipped.",
-    "description": "Hotels and resorts, residential developments, clinics, online stores and industrial companies — all live production sites built at One Studio. Previews are screenshots of the live websites, captured in October 2026.",
+    "description": "Hotels and resorts, residential developments, clinics, online stores and industrial companies — all live production sites built at One Studio. Each project’s page shows the live website, captured in October 2026.",
     "statProjects": "Projects",
     "statIndustries": "Industries",
     "statNext": "Next.js builds",
@@ -252,7 +308,8 @@
     "otherProjects": "Other projects",
     "moreProjects": "More projects",
     "nextProject": "Next project",
-    "previousProject": "Previous project"
+    "previousProject": "Previous project",
+    "visitSite": "Visit the site"
   },
   "LanguageNames": {
     "az": "Azerbaijani",
@@ -301,7 +358,6 @@
     "accent": "— I read every message.",
     "description": "Open to front-end roles and freelance projects. Tell me what you’re building; email is the fastest way to reach me.",
     "available": "Available for new opportunities",
-    "marquee": "Let’s work together",
     "getInTouch": "Get in touch",
     "email": "Email",
     "phone": "Phone",

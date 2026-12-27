@@ -68,7 +68,7 @@ export function GameLauncher() {
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen(true)}
-        className="game-button fixed right-4 bottom-6 z-[45] flex size-[52px] items-center justify-center rounded-pill border border-border-strong bg-bg-elevated text-accent shadow-float transition-transform duration-300 ease-out-expo hover:-translate-y-0.5 sm:right-6 print:hidden"
+        className="game-button shadow-float fixed right-4 bottom-6 z-[45] flex size-[52px] items-center justify-center rounded-pill border border-border-strong bg-bg-elevated text-accent transition-transform duration-300 ease-out-expo hover:-translate-y-0.5 sm:right-6 print:hidden"
       >
         <Icon className="size-[22px]" aria-hidden />
       </button>
@@ -95,7 +95,7 @@ export function GameLauncher() {
               aria-modal="true"
               aria-labelledby={titleId}
               tabIndex={-1}
-              className="game-panel relative w-full max-w-[26rem] overflow-hidden rounded-2xl border border-border bg-bg-elevated shadow-float outline-none"
+              className="game-panel shadow-float relative w-full max-w-[26rem] overflow-hidden rounded-2xl border border-border bg-bg-elevated outline-none"
               initial={{ y: 40, scale: 0.97 }}
               animate={{ y: 0, scale: 1 }}
               exit={{ y: 30, scale: 0.98 }}

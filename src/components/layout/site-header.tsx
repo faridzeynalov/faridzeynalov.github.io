@@ -1,93 +1,74 @@
 "use client";
 
-import { Link } from "@/i18n/navigation";
-import * as m from "motion/react-m";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
-import { LanguageSwitcher } from "@/components/layout/language-switcher";
-import { Logo } from "@/components/layout/logo";
-import { MobileNav } from "@/components/layout/mobile-nav";
-import { PortalMenu } from "@/components/layout/portal-menu";
-import { AppearanceMenu } from "@/components/layout/appearance-menu";
-import { useActiveNav } from "@/components/layout/use-active-nav";
-import { navItems } from "@/lib/site";
-import { usePageEnabled } from "@/lib/site-overrides";
-import { cn } from "@/lib/utils";
-import type { TreeNode } from "@/types/nav";
+import { useRef } from "react";
+import { LanguageLinks } from "@/components/layout/language-links";
+import { LogoMark } from "@/components/layout/logo";
+import { MenuOverlay } from "@/components/layout/menu-overlay";
+import { usePortalUser } from "@/components/layout/portal-menu";
+import { Link, usePathname } from "@/i18n/navigation";
+import { useOwner, useSiteOverrides } from "@/lib/site-overrides";
 
-export function SiteHeader({ tree }: { tree: TreeNode[] }) {
-  const pageEnabled = usePageEnabled();
+/** The home page's chapters: the menu on every page. */
+export function useChapters() {
+  const t = useTranslations("Home");
+  const home = useSiteOverrides().pages?.home;
+  const on = (section: string) => home?.[section] !== false;
+  return [
+    { id: "work", label: t("workTitle"), shown: on("selectedWork") },
+    { id: "about", label: t("aboutTitle"), shown: on("about") },
+    { id: "skills", label: t("skillsTitle"), shown: on("skills") },
+    { id: "contact", label: t("contactTitle"), shown: on("contact") },
+  ].filter((chapter) => chapter.shown);
+}
+
+export function SiteHeader() {
   const t = useTranslations("Nav");
-  const active = useActiveNav();
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const owner = useOwner();
+  const pathname = usePathname();
+  const chapters = useChapters();
+  const client = usePortalUser();
+  const menu = useRef<HTMLDialogElement>(null);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 print:hidden">
-      <div
-        className={cn(
-          "absolute inset-0 border-b transition-[background-color,border-color] duration-300",
-          scrolled
-            ? // Phones get a solid bar: a blurred backdrop on a fixed header is re-rendered on
-              // every scroll frame, which is what makes mobile scrolling stutter.
-              "border-border bg-bg/95 md:bg-bg/75 md:backdrop-blur-lg"
-            : "border-transparent bg-transparent",
-        )}
-        aria-hidden
-      />
-      <div className="relative container-page flex h-16 items-center justify-between gap-4">
-        <Logo />
-
-        <nav aria-label={t("main")} className="hidden md:block">
-          <ul className="flex items-center gap-7">
-            {navItems
-              .filter((item) => pageEnabled(item.href))
-              .map((item) => {
-                const isActive = active === item.href;
-                return (
-                  <li key={item.href} className="relative">
-                    {/* The current page: a hairline under it that slides between links. */}
-                    {isActive && (
-                      <m.span
-                        layoutId="nav-pill"
-                        className="absolute inset-x-0 -bottom-0.5 h-px bg-fg"
-                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                        aria-hidden
-                      />
-                    )}
-                    <Link
-                      href={item.href}
-                      aria-current={isActive ? "page" : undefined}
-                      className={cn(
-                        "relative block py-1 text-[13.5px] transition-colors",
-                        isActive ? "text-fg" : "text-fg-muted hover:text-fg",
-                      )}
-                    >
-                      {t(item.key)}
-                    </Link>
-                  </li>
-                );
-              })}
+    <>
+      <header className="site-header print:hidden">
+        <Link href="/" className="site-mark" aria-label={t("homeLink", { name: owner.name })}>
+          <LogoMark />
+        </Link>
+        <nav aria-label={t("main")} className="site-nav">
+          <ul>
+            {chapters.map((chapter) => (
+              <li key={chapter.id}>
+                {pathname === "/" ? (
+                  <a href={`#${chapter.id}`}>{chapter.label}</a>
+                ) : (
+                  <Link href={`/#${chapter.id}`}>{chapter.label}</Link>
+                )}
+              </li>
+            ))}
           </ul>
         </nav>
-
-        <div className="flex items-center gap-2">
-          <LanguageSwitcher />
-          <AppearanceMenu />
-          <Link href="/contact" className="mx-2 hidden link-line text-[13.5px] lg:inline-block">
-            {t("letsTalk")}
-          </Link>
-          {/* Rightmost; phones have it in the menu, where there is room. */}
-          <PortalMenu className="hidden md:block" />
-          <MobileNav tree={tree} />
+        <div className="site-tools">
+          {client && (
+            <Link href="/portal" className="site-client">
+              {t("portalDashboard")}
+            </Link>
+          )}
+          <LanguageLinks />
+          <button
+            type="button"
+            className="menu-button"
+            aria-haspopup="dialog"
+            onClick={() => menu.current?.showModal()}
+          >
+            <span className="sr-only">{t("openMenu")}</span>
+            <i aria-hidden />
+            <i aria-hidden />
+          </button>
         </div>
-      </div>
-    </header>
+      </header>
+      <MenuOverlay ref={menu} chapters={chapters} />
+    </>
   );
 }

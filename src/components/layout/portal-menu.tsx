@@ -98,7 +98,7 @@ export function PortalMenu({ className }: { className?: string }) {
         {open && (
           <m.div
             id={menuId}
-            className="absolute right-0 z-[70] mt-2 w-60 overflow-hidden rounded-xl border border-border-strong bg-bg-elevated p-1 shadow-float"
+            className="shadow-float absolute right-0 z-[70] mt-2 w-60 overflow-hidden rounded-xl border border-border-strong bg-bg-elevated p-1"
             initial={{ opacity: 0, y: -6, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.97 }}

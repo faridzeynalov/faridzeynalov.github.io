@@ -51,7 +51,7 @@ export function CopyButton({ value, label, className }: CopyButtonProps) {
         <Check
           aria-hidden
           className={cn(
-            "absolute inset-0 size-4 text-emerald-500 transition-all duration-300",
+            "absolute inset-0 size-4 text-fg transition-all duration-300",
             copied ? "scale-100 opacity-100" : "scale-50 opacity-0",
           )}
         />
