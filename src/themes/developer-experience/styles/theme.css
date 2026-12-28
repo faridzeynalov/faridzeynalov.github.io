@@ -307,6 +307,7 @@ html[data-transit] .dx-world {
   display: block;
   padding: 0.55em 0.45em;
   color: var(--fg-subtle);
+  opacity: 1;
 }
 
 [data-theme="developer-experience"] .languages a:hover {
@@ -524,6 +525,121 @@ html[data-transit] .dx-world {
   font-size: 0.8125rem;
   color: var(--fg-muted);
   border-top: 1px solid var(--border);
+}
+
+/* What only the menu of phones and tablets has. */
+.dx-menu-top {
+  display: none;
+}
+
+/* Where the top bar has no room for the pages, the palette is a menu that fills the window. */
+@media (max-width: 1023.98px) {
+  html:has(.dx-palette[open]) {
+    overflow: hidden;
+  }
+
+  .dx-palette-box {
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--bg);
+    outline: 0;
+  }
+
+  /* As high as the top bar, so that Close is where Menu was. */
+  .dx-menu-top {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--bar);
+    padding-inline: var(--pad);
+    font-size: 0.8125rem;
+  }
+
+  .dx-menu-top .dx-find {
+    min-height: 2.75rem;
+    padding-inline: 1.1em;
+  }
+
+  .dx-palette-ask,
+  .dx-palette-list :is(small, [data-group="projects"]),
+  [data-theme="developer-experience"] .dx-palette-list h2 {
+    display: none;
+  }
+
+  /* The pages, at the end of the list's space: nearer the thumb. */
+  .dx-palette-list {
+    display: flex;
+    flex-direction: column;
+    padding-block: 0.5rem 1rem;
+  }
+
+  .dx-palette-list section {
+    margin-top: auto;
+  }
+
+  .dx-palette-list a {
+    align-items: center;
+    justify-content: start;
+    min-height: 3rem;
+    padding: 0.4rem var(--pad);
+    font: 500 clamp(1.75rem, min(8.4vw, 5.4svh), 2.75rem) / 1.2 var(--font-display);
+    letter-spacing: -0.045em;
+  }
+
+  .dx-palette-list li:last-child a {
+    margin-top: 0.5rem;
+    font: 400 1rem/1.2 var(--font-mono);
+    letter-spacing: 0;
+    color: var(--fg-muted);
+  }
+
+  .dx-palette-foot {
+    flex: none;
+    padding: 0.5rem var(--pad);
+  }
+
+  .dx-palette-foot > a {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 2.75rem;
+    overflow-wrap: anywhere;
+  }
+
+  [data-theme="developer-experience"] .dx-palette-foot .languages :is(a, li > span) {
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    font-size: 0.9375rem;
+    color: var(--fg-muted);
+  }
+
+  [data-theme="developer-experience"] .dx-palette-foot .languages li > [aria-current] {
+    color: var(--lime);
+  }
+}
+
+/* A phone on its side: the same pages in two columns, all in view. */
+@media (max-width: 1023.98px) and (max-height: 479.98px) {
+  .dx-palette-list ul {
+    display: grid;
+    grid-template: repeat(4, auto) / 1fr 1fr;
+    grid-auto-flow: column;
+  }
+
+  .dx-palette-list a {
+    min-height: 2.75rem;
+    font-size: 1.375rem;
+  }
+
+  .dx-palette-list li:last-child a {
+    margin-top: 0;
+  }
 }
 
 /* ---------- Page transitions ---------- */
@@ -2649,6 +2765,7 @@ html[data-boot="run"] .dx-loader {
   }
 
   .dx-find {
+    min-height: 2.75rem;
     padding: 0.8em 1.1em;
   }
 
@@ -2658,37 +2775,6 @@ html[data-boot="run"] .dx-loader {
 
   .dx-status {
     gap: 1.25rem;
-  }
-
-  /* The palette is the whole window, its question at the bottom, by the thumb. */
-  .dx-palette-box {
-    width: 100%;
-    height: 100dvh;
-    max-height: none;
-    margin: 0;
-  }
-
-  .dx-palette-list a {
-    flex-direction: column;
-    gap: 0;
-    padding-block: 0.7rem;
-  }
-
-  .dx-palette-ask {
-    order: 2;
-    border-top: 1px solid var(--border);
-    border-bottom: 0;
-  }
-
-  .dx-palette-foot {
-    order: 1;
-    padding-block: 0.9rem;
-    border-top: 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .dx-palette-list {
-    order: 1;
   }
 
   .dx-hero-line {

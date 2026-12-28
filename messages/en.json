@@ -580,6 +580,7 @@
     "render": "render",
     "line": "Ln",
     "find": "Find a page or a project",
+    "close": "Close",
     "pages": "Pages",
     "projects": "Projects",
     "nothing": "Nothing matches “{query}”.",
