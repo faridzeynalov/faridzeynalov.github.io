@@ -4,18 +4,21 @@ import { Send } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 import { Magnetic } from "@/components/contact/magnetic";
+import { Honeypot, SendStatus } from "@/components/contact/send-status";
 import { TOPICS, useComposer } from "@/components/contact/use-composer";
 import { Button } from "@/components/ui/button";
+import { LIMITS } from "@/lib/contact-message";
 import { cn } from "@/lib/utils";
 
 /**
- * Builds a ready-to-send email and opens it in the visitor's mail app (mailto:).
- * Nothing is sent from this site — it's static, with no backend.
+ * The contact form. The message goes to the admin panel and to my email (see use-composer.ts).
  */
 export function MessageComposer({ email }: { email: string }) {
   const t = useTranslations("Composer");
-  const { topic, setTopic, name, setName, message, setMessage, compose } = useComposer(email);
+  const composer = useComposer(email);
+  const { topic, setTopic, name, setName, from, setFrom, message, setMessage, sending } = composer;
   const nameId = useId();
+  const emailId = useId();
   const messageId = useId();
   const noteId = useId();
 
@@ -23,7 +26,7 @@ export function MessageComposer({ email }: { email: string }) {
     <form
       onSubmit={(event) => {
         event.preventDefault();
-        compose();
+        composer.send(event.currentTarget);
       }}
       aria-describedby={noteId}
       data-file="message.md"
@@ -65,6 +68,8 @@ export function MessageComposer({ email }: { email: string }) {
         </label>
         <input
           id={nameId}
+          name="name"
+          maxLength={LIMITS.name}
           value={name}
           onChange={(event) => setName(event.target.value)}
           autoComplete="name"
@@ -74,11 +79,32 @@ export function MessageComposer({ email }: { email: string }) {
       </div>
 
       <div className="mt-8">
+        <label htmlFor={emailId} className="font-mono text-xs text-fg-subtle uppercase">
+          {t("yourEmail")}
+        </label>
+        <input
+          id={emailId}
+          name="email"
+          type="email"
+          required
+          maxLength={LIMITS.email}
+          value={from}
+          onChange={(event) => setFrom(event.target.value)}
+          autoComplete="email"
+          className="mt-2 w-full border-b border-border-strong bg-transparent py-3 text-lg outline-none placeholder:text-fg-subtle focus:border-accent"
+          placeholder={t("emailPlaceholder")}
+        />
+      </div>
+
+      <div className="mt-8">
         <label htmlFor={messageId} className="font-mono text-xs text-fg-subtle uppercase">
           {t("message")}
         </label>
         <textarea
           id={messageId}
+          name="message"
+          required
+          maxLength={LIMITS.message}
           value={message}
           onChange={(event) => setMessage(event.target.value)}
           rows={5}
@@ -87,13 +113,18 @@ export function MessageComposer({ email }: { email: string }) {
         />
       </div>
 
+      <Honeypot />
       <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
-        <p id={noteId} className="max-w-xs text-sm text-fg-subtle">
-          {t("note")}
-        </p>
+        <SendStatus
+          id={noteId}
+          status={composer.status}
+          email={email}
+          mailto={composer.mailto}
+          className="max-w-xs text-sm text-fg-subtle data-[status]:text-fg"
+        />
         <Magnetic>
-          <Button type="submit" size="lg" className="h-14 px-8 text-base">
-            {t("submit")}
+          <Button type="submit" size="lg" disabled={sending} className="h-14 px-8 text-base">
+            {sending ? t("sending") : t("send")}
             <Send aria-hidden />
           </Button>
         </Magnetic>

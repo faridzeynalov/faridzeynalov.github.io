@@ -176,7 +176,7 @@ test.describe("dedicated pages", () => {
     await expect(page.getByRole("heading", { level: 3, name: "Launch & care" })).toBeAttached();
   });
 
-  test("contact composer is labelled and explains it uses the mail app", async ({ page }) => {
+  test("contact form is labelled and asks for an address to reply to", async ({ page }) => {
     await page.goto("contact");
     await expect(page.getByRole("radio", { name: "Freelance project" })).toBeChecked();
     // A click that lands before hydration is lost (React then restores the default), so retry.
@@ -186,7 +186,19 @@ test.describe("dedicated pages", () => {
       await expect(fullTime).toBeChecked({ timeout: 500 });
     }).toPass();
     await page.getByLabel("Message").fill("Hello!");
-    await expect(page.getByText("Nothing is sent from this site.")).toBeVisible();
+    await page.getByRole("button", { name: "Send message" }).click();
+    // Not sent without an address: the browser points at the field.
+    await expect(page.getByLabel("Your email")).toBeFocused();
+    await expect(page.getByText("Your message comes straight to me.")).toBeVisible();
+  });
+
+  test("a visitor can't read or add contact messages through the API", async ({ request }) => {
+    const read = await request.get("./api/contact-messages");
+    expect(read.status()).toBeGreaterThanOrEqual(400);
+    const add = await request.post("./api/contact-messages", {
+      data: { topic: "topicHi", email: "jane@example.com", message: "Hello!" },
+    });
+    expect(add.status()).toBeGreaterThanOrEqual(400);
   });
 });
 

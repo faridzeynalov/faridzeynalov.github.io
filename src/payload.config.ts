@@ -12,6 +12,7 @@ import sharp from "sharp";
 import { migrations } from "./migrations";
 import { ClientProjects } from "@/payload/collections/client-projects";
 import { Clients } from "@/payload/collections/clients";
+import { ContactMessages } from "@/payload/collections/contact-messages";
 import { Faq } from "@/payload/collections/faq";
 import { Media } from "@/payload/collections/media";
 import { ProcessSteps } from "@/payload/collections/process-steps";
@@ -61,6 +62,7 @@ export default buildConfig({
   },
   i18n: { supportedLanguages: { az, en, ru }, fallbackLanguage: "az" },
   collections: [
+    ContactMessages,
     Projects,
     Services,
     ProcessSteps,
@@ -75,7 +77,7 @@ export default buildConfig({
   ],
   globals: [Profile, Ai, PortalShowcase, Appearance, SiteSettings, Pages, Seo],
   editor: lexicalEditor(),
-  // Invitations, password resets and comment notifications go out through Resend (without a key,
+  // Invitations, password resets, comment and contact form notifications go out through Resend (without a key,
   // e.g. locally, Payload prints them to the console instead).
   email: process.env.RESEND_API_KEY
     ? resendAdapter({

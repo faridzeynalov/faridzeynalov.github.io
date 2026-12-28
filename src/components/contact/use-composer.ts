@@ -1,30 +1,53 @@
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useState, useTransition } from "react";
+import { sendContactMessage, type SendResult } from "@/components/contact/actions";
+import { TOPICS, type Topic } from "@/data/contact-topics";
+import { useAppLocale } from "@/i18n/use-app-locale";
 
-export const TOPICS = [
-  "topicRole",
-  "topicFreelance",
-  "topicRedesign",
-  "topicAi",
-  "topicHi",
-] as const;
-export type Topic = (typeof TOPICS)[number];
+export { TOPICS };
 
 /**
- * The contact form's state, for either design: it builds a ready-to-send email and opens it in
- * the visitor's mail app (mailto:). Nothing is sent from this site.
+ * The contact form's state, for either design. It sends the message to the site, which keeps it in
+ * the admin panel and emails it to me; `mailto` is the way out when that fails.
  */
 export function useComposer(email: string) {
   const t = useTranslations("Composer");
+  const locale = useAppLocale();
   const [topic, setTopic] = useState<Topic>(TOPICS[1]);
   const [name, setName] = useState("");
+  const [from, setFrom] = useState("");
   const [message, setMessage] = useState("");
+  const [status, setStatus] = useState<SendResult | null>(null);
+  const [sending, startSending] = useTransition();
 
-  function compose() {
-    const subject = `${t(topic)}${name ? ` — ${name}` : ""}`;
-    const body = message || `${t("greeting")}\n\n`;
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  /** Sends the form as it stands: its fields are named after what parseContactMessage reads. */
+  function send(form: HTMLFormElement) {
+    if (sending) return;
+    const data = new FormData(form);
+    data.set("locale", locale);
+    setStatus(null);
+    startSending(async () => {
+      const result = await sendContactMessage(data).catch((): SendResult => "error");
+      setStatus(result);
+      if (result === "sent") setMessage("");
+    });
   }
 
-  return { topic, setTopic, name, setName, message, setMessage, compose };
+  const subject = `${t(topic)}${name ? ` — ${name}` : ""}`;
+  const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+
+  return {
+    topic,
+    setTopic,
+    name,
+    setName,
+    from,
+    setFrom,
+    message,
+    setMessage,
+    status,
+    sending,
+    send,
+    mailto,
+  };
 }

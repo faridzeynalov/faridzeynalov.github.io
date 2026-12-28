@@ -377,9 +377,14 @@
     "namePlaceholder": "Jane Doe",
     "message": "Message",
     "messagePlaceholder": "A few lines about the role or project, timeline and anything else useful.",
-    "note": "Opens your email app with this message ready to send. Nothing is sent from this site.",
-    "submit": "Write the email",
-    "greeting": "Hi Farid,"
+    "yourEmail": "Your email",
+    "emailPlaceholder": "jane@example.com",
+    "sendNote": "Your message comes straight to me. I’ll reply to the email address you give.",
+    "send": "Send message",
+    "sending": "Sending…",
+    "sent": "Thank you! Your message has reached me and I’ll reply soon.",
+    "invalid": "Please check your email address and message.",
+    "failed": "The message couldn’t be sent. Try again, or email me:"
   },
   "CvPage": {
     "eyebrow": "cv",

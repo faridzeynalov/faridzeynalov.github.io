@@ -377,9 +377,14 @@
     "namePlaceholder": "Ad Soyad",
     "message": "Mesaj",
     "messagePlaceholder": "Vəzifə və ya layihə, müddətlər və digər faydalı məlumatlar haqqında bir neçə cümlə.",
-    "note": "Düymə mesajı e-poçt proqramınızda hazır şəkildə açır. Saytdan heç bir məlumat göndərilmir.",
-    "submit": "E-poçtu hazırla",
-    "greeting": "Salam, Fərid,"
+    "yourEmail": "E-poçtunuz",
+    "emailPlaceholder": "ad@example.com",
+    "sendNote": "Mesajınız birbaşa mənə çatır. Cavabı yazdığınız e-poçt ünvanına göndərəcəyəm.",
+    "send": "Mesajı göndər",
+    "sending": "Göndərilir…",
+    "sent": "Təşəkkürlər! Mesajınız mənə çatdı, tezliklə cavab yazacağam.",
+    "invalid": "E-poçt ünvanınızı və mesajınızı yoxlayın.",
+    "failed": "Mesajı göndərmək alınmadı. Yenidən cəhd edin və ya mənə e-poçtla yazın:"
   },
   "CvPage": {
     "eyebrow": "cv",

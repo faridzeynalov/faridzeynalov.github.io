@@ -12,6 +12,7 @@ import * as migration_20261028_205237_project_screens from './20261028_205237_pr
 import * as migration_20261029_095958_portal_showcase from './20261029_095958_portal_showcase';
 import * as migration_20261110_091350_charity_industry from './20261110_091350_charity_industry';
 import * as migration_20261227_200815_website_appearance from './20261227_200815_website_appearance';
+import * as migration_20261228_134909_contact_messages from './20261228_134909_contact_messages';
 
 export const migrations = [
   {
@@ -82,6 +83,11 @@ export const migrations = [
   {
     up: migration_20261227_200815_website_appearance.up,
     down: migration_20261227_200815_website_appearance.down,
-    name: '20261227_200815_website_appearance'
+    name: '20261227_200815_website_appearance',
+  },
+  {
+    up: migration_20261228_134909_contact_messages.up,
+    down: migration_20261228_134909_contact_messages.down,
+    name: '20261228_134909_contact_messages'
   },
 ];

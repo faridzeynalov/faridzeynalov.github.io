@@ -54,6 +54,15 @@ async function newComments(payload: Payload, user?: TypedUser | null) {
   return countNew(comments, preference[0]?.value as Seen | undefined).total;
 }
 
+/** Contact messages not opened yet; none where the database doesn't have the table (previews). */
+async function unreadMessages(payload: Payload, user?: TypedUser | null) {
+  if (user?.collection !== "users") return 0;
+  return payload
+    .count({ collection: "contact-messages", where: { read: { not_equals: true } } })
+    .then((result) => result.totalDocs)
+    .catch(() => 0);
+}
+
 /**
  * Count badges for the sidebar links, as CSS custom properties on each link's id (Payload renders
  * the links itself): muted counts, and accented ones for things that need attention. Also renders
@@ -61,7 +70,11 @@ async function newComments(payload: Payload, user?: TypedUser | null) {
  * with the first paint without any script.
  */
 export async function NavBadges({ payload, user }: Props) {
-  const [stats, unread] = await Promise.all([getAdminStats(payload), newComments(payload, user)]);
+  const [stats, unread, messages] = await Promise.all([
+    getAdminStats(payload),
+    newComments(payload, user),
+    unreadMessages(payload, user),
+  ]);
   const empty = Object.values(stats.emptyTranslations).reduce((sum, count) => sum + count, 0);
   const badges: [string, number, boolean][] = [
     ["nav-projects", stats.projects, false],
@@ -71,6 +84,7 @@ export async function NavBadges({ payload, user }: Props) {
     ["nav-translations", empty || stats.translations, empty > 0],
     // Only when there is something new.
     ...(unread ? [["nav-project-comments", unread, true] as [string, number, boolean]] : []),
+    ...(messages ? [["nav-contact-messages", messages, true] as [string, number, boolean]] : []),
   ];
   const css = badges
     .map(
