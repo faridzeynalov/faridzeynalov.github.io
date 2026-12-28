@@ -575,9 +575,6 @@
     "screenPlaceholder": "What do you think of this screenshot?"
   },
   "Dx": {
-    "headline1": "Code,",
-    "headline2": "until it",
-    "headline3": "moves.",
     "change": "change",
     "changeForm": "Give the 3D object another form",
     "render": "render",

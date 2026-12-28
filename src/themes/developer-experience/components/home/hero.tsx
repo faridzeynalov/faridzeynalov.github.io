@@ -60,15 +60,14 @@ function Readout() {
 }
 
 /**
- * The opening: a sentence as large as the window allows, set across the object that is made of
- * this page's own code. Letters under the pointer are selected, as they would be in an editor.
+ * The opening: the name as large as the window allows, set across the object that is made of this
+ * page's own code. Letters under the pointer are selected, as they would be in an editor.
  */
 export function Hero({ hasWork }: { hasWork: boolean }) {
-  const t = useTranslations("Dx");
-  const th = useTranslations("Home");
+  const t = useTranslations("Home");
   const profile = useProfile();
   const section = useRef<HTMLElement>(null);
-  const lines = [t("headline1"), t("headline2"), t("headline3")];
+  const lines = profile.name.split(" ");
 
   useEffect(() => {
     const media = gsap.matchMedia(section);
@@ -89,13 +88,13 @@ export function Hero({ hasWork }: { hasWork: boolean }) {
       const rows = gsap.utils.toArray<HTMLElement>(".dx-hero-line", section.current!);
       rows.forEach((row, index) => {
         const letters = row.querySelectorAll(".dx-letter");
-        // Until it moves: the sentence comes apart letter by letter, each line its own way.
+        // The name comes apart letter by letter, each line its own way.
         timeline.to(
           letters,
           {
             yPercent: (i: number) => (index === 1 ? 1 : -1) * (90 + ((i * 53) % 70)),
-            xPercent: (i: number) => (i - letters.length / 2) * (index === 2 ? 34 : 16),
-            rotate: (i: number) => (index === 2 ? ((i * 37) % 60) - 30 : 0),
+            xPercent: (i: number) => (i - letters.length / 2) * (index === 1 ? 34 : 16),
+            rotate: (i: number) => (index === 1 ? ((i * 37) % 60) - 30 : 0),
             opacity: 0,
             duration: 0.5,
             stagger: { each: 0.018, from: index === 1 ? "end" : "start" },
@@ -106,7 +105,7 @@ export function Hero({ hasWork }: { hasWork: boolean }) {
       });
       timeline
         .to(".dx-hero-side", { opacity: 0, y: -60, duration: 0.2 }, 0.02)
-        .to(".dx-hero-name", { opacity: 0, duration: 0.16 }, 0.1)
+        .to(".dx-hero-role", { opacity: 0, duration: 0.16 }, 0.1)
         .to({}, { duration: 0.22 });
     });
     return () => media.revert();
@@ -116,14 +115,9 @@ export function Hero({ hasWork }: { hasWork: boolean }) {
     <section ref={section} data-scene="hero" className="dx-hero" aria-labelledby="dx-hero-title">
       <Pulse />
       <div className="dx-hero-stage">
+        <p className="dx-hero-role">{t("roleFrontend")}</p>
         <h1 id="dx-hero-title">
-          <span className="dx-hero-name">
-            {profile.name}
-            <small>
-              {th("roleFrontend")} / {th("roleCreative")}
-            </small>
-          </span>
-          <span className="sr-only">: {lines.join(" ")}</span>
+          <span className="sr-only">{profile.name}</span>
           <span className="dx-hero-lines" aria-hidden>
             {lines.map((line, index) => (
               <span key={index} className="dx-hero-line">
@@ -135,14 +129,14 @@ export function Hero({ hasWork }: { hasWork: boolean }) {
         <div className="dx-hero-side">
           <Readout />
           <div className="dx-hero-intro">
-            <p>{th("intro")}</p>
+            <p>{t("intro")}</p>
             {hasWork ? (
               <a href="#work" className="dx-go">
-                {th("viewWork")}
+                {t("viewWork")}
               </a>
             ) : (
               <Link href="/contact" className="dx-go">
-                {th("contactTitle")}
+                {t("contactTitle")}
               </Link>
             )}
           </div>
