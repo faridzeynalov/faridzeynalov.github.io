@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from "react";
 import { LanguageLinks } from "@/components/layout/language-links";
+import { LogoMark } from "@/components/layout/logo";
 import { Link, usePathname } from "@/i18n/navigation";
 import { navItems } from "@/lib/site";
 import { useOwner, usePageEnabled } from "@/lib/site-overrides";
@@ -33,6 +34,9 @@ const plain = (text: string) =>
 /**
  * The menu as a command palette: every page and every project, narrowed by typing. A native
  * dialog, so focus stays inside and Escape closes it; the arrow keys walk the list.
+ *
+ * Without room for the pages in the top bar (phones and tablets) it opens as a plain menu instead:
+ * only the pages, as large links, without the search and its keyboard.
  */
 export function Palette({
   ref,
@@ -87,17 +91,23 @@ export function Palette({
     event.preventDefault();
   }
 
-  const group = (title: string, items: Item[]) =>
+  const group = (kind: "pages" | "projects", items: Item[]) =>
     items.length > 0 && (
-      <section>
-        <h2>{title}</h2>
+      <section data-group={kind}>
+        <h2>{td(kind)}</h2>
         <ul>
           {items.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
                 onClick={close}
-                aria-current={pathname === item.href ? "page" : undefined}
+                aria-current={
+                  pathname === item.href
+                    ? "page"
+                    : item.href !== "/" && pathname.startsWith(`${item.href}/`)
+                      ? "true"
+                      : undefined
+                }
               >
                 <span>{item.label}</span>
                 <small>{item.note}</small>
@@ -122,6 +132,14 @@ export function Palette({
       onClick={(event) => event.target === event.currentTarget && close()}
     >
       <div className="dx-palette-box">
+        <div className="dx-menu-top">
+          <span className="dx-mark" aria-hidden>
+            <LogoMark />
+          </span>
+          <button type="button" className="dx-find" onClick={close} aria-label={t("closeMenu")}>
+            <span aria-hidden>{td("close")}</span>
+          </button>
+        </div>
         <div className="dx-palette-ask">
           <label htmlFor="dx-query" className="sr-only">
             {td("find")}
@@ -134,7 +152,6 @@ export function Palette({
             placeholder={td("find")}
             autoComplete="off"
             spellCheck={false}
-            autoFocus
           />
           <button type="button" onClick={close}>
             <span className="sr-only">{t("closeMenu")}</span>
@@ -142,8 +159,8 @@ export function Palette({
           </button>
         </div>
         <div ref={list} className="dx-palette-list">
-          {group(td("pages"), pages)}
-          {pageEnabled("/portfolio") && group(td("projects"), works)}
+          {group("pages", pages)}
+          {pageEnabled("/portfolio") && group("projects", works)}
           {pages.length + works.length === 0 && (
             <p className="dx-palette-none">{td("nothing", { query })}</p>
           )}
