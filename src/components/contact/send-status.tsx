@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import type { SendResult } from "@/components/contact/actions";
 
-/** What became of the message, read out by screen readers; the note until it is sent. */
+/** What is wrong with the message, read out by screen readers; the note while nothing is. */
 export function SendStatus({
   id,
   status,
@@ -18,7 +18,6 @@ export function SendStatus({
   const t = useTranslations("Composer");
   return (
     <p id={id} role="status" data-status={status ?? undefined} className={className}>
-      {status === "sent" && t("sent")}
       {status === "invalid" && t("invalid")}
       {status === "error" && (
         <>
@@ -28,7 +27,7 @@ export function SendStatus({
           </a>
         </>
       )}
-      {!status && t("sendNote")}
+      {(!status || status === "sent") && t("sendNote")}
     </p>
   );
 }

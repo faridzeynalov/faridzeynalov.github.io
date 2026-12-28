@@ -33,6 +33,9 @@ export function useComposer(email: string) {
     });
   }
 
+  /** Back to an empty form for another message. */
+  const again = () => setStatus(null);
+
   const subject = `${t(topic)}${name ? ` — ${name}` : ""}`;
   const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
 
@@ -48,6 +51,7 @@ export function useComposer(email: string) {
     status,
     sending,
     send,
+    again,
     mailto,
   };
 }

@@ -382,9 +382,11 @@
     "sendNote": "Mesajınız birbaşa mənə çatır. Cavabı yazdığınız e-poçt ünvanına göndərəcəyəm.",
     "send": "Mesajı göndər",
     "sending": "Göndərilir…",
-    "sent": "Təşəkkürlər! Mesajınız mənə çatdı, tezliklə cavab yazacağam.",
     "invalid": "E-poçt ünvanınızı və mesajınızı yoxlayın.",
-    "failed": "Mesajı göndərmək alınmadı. Yenidən cəhd edin və ya mənə e-poçtla yazın:"
+    "failed": "Mesajı göndərmək alınmadı. Yenidən cəhd edin və ya mənə e-poçtla yazın:",
+    "sentTitle": "Mesajınız göndərildi",
+    "sentText": "Təşəkkürlər! Tezliklə <strong>{email}</strong> ünvanına cavab yazacağam.",
+    "another": "Yeni mesaj yaz"
   },
   "CvPage": {
     "eyebrow": "cv",

@@ -282,6 +282,18 @@ const CHEVRON: Glyph = (y) => {
   return [[left, left + 0.36]];
 };
 const CARET: Glyph = (y) => (y > 0.82 ? [[0.1, 1.05]] : []);
+const CHECK: Glyph = (y) => {
+  const long = 0.27 + (1 - y) * 0.6;
+  if (y < 0.5) return [[long, long + 0.25]];
+  // The short stroke runs into the long one at the foot.
+  const short = (y - 0.5) * 0.6;
+  return short + 0.25 < long
+    ? [
+        [short, short + 0.25],
+        [long, long + 0.25],
+      ]
+    : [[short, long + 0.25]];
+};
 const FOUR: Glyph = (y) =>
   y < 0.52
     ? [
@@ -482,6 +494,7 @@ const builders: Record<Exclude<FormId, `sig:${string}`>, (count: number) => Form
   field,
   monogram: (count) => letters(count, [F, Z], 2.35, 3.5),
   prompt: (count) => letters(count, [CHEVRON, CARET], 2.3, 3.1),
+  check: (count) => letters(count, [CHECK], 5, 3.7),
   lost: (count) => letters(count, [FOUR, ZERO, FOUR], 1.75, 2.9, 0.2),
 };
 

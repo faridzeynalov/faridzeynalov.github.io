@@ -2217,6 +2217,101 @@ html[data-boot="run"] .dx-loader {
   color: var(--fg);
 }
 
+.dx-session-stage {
+  display: grid;
+}
+
+.dx-session-stage > * {
+  grid-area: 1 / 1;
+}
+
+.dx-session[inert] {
+  visibility: hidden;
+}
+
+/* In the form's place once the message is sent, in view wherever the form was scrolled to. */
+.dx-sent {
+  position: sticky;
+  top: calc(var(--bar) + 8svh);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  align-self: end;
+  justify-content: center;
+  max-width: 44rem;
+  min-height: 66svh;
+}
+
+.dx-sent > * {
+  animation: dx-sent-in 0.7s steps(20) both;
+}
+
+.dx-sent > :nth-child(3) {
+  animation-delay: 0.35s;
+}
+
+.dx-sent > :nth-child(4) {
+  animation-delay: 0.6s;
+}
+
+@keyframes dx-sent-in {
+  from {
+    clip-path: inset(-0.25em 100% -0.25em 0);
+  }
+  to {
+    clip-path: inset(-0.25em -1rem -0.25em 0);
+  }
+}
+
+[data-theme="developer-experience"] .dx-sent h2 {
+  font: 500 clamp(2.5rem, 7vw, 6.5rem) / 0.98 var(--font-display);
+  font-stretch: 75%;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+  outline: none;
+}
+
+.dx-sent p {
+  max-width: 30rem;
+  font: 1.125rem/1.55 var(--font-sans);
+  color: var(--fg-muted);
+}
+
+.dx-sent strong {
+  font-weight: 400;
+  color: var(--lime);
+  overflow-wrap: anywhere;
+}
+
+.dx-sent-tick {
+  display: none;
+  width: 5rem;
+  color: var(--lime);
+}
+
+/* Without WebGL the object is a drawing, and with reduced motion it stays at the page's top. */
+body:has(.dx-world[data-mode="flat"]) .dx-sent-tick {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dx-sent-tick {
+    display: block;
+  }
+
+  .dx-sent > * {
+    animation: none;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  /* The tick stands above the text. */
+  .dx-sent {
+    justify-content: flex-end;
+    min-height: 74svh;
+  }
+}
+
 .dx-direct {
   display: flex;
   align-items: flex-end;
