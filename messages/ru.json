@@ -575,9 +575,6 @@
     "screenPlaceholder": "Что вы думаете об этом скриншоте?"
   },
   "Dx": {
-    "headline1": "Код,",
-    "headline2": "пока он",
-    "headline3": "не оживёт.",
     "change": "сменить",
     "changeForm": "Сменить форму 3D-объекта",
     "render": "рендер",

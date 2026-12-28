@@ -114,7 +114,7 @@ html[data-transit] .dx-world {
     p,
     dd,
     figcaption,
-    .dx-hero-name,
+    .dx-hero-role,
     .dx-readout,
     .dx-work-meta,
     .dx-work-count,
@@ -686,38 +686,23 @@ html[data-boot="run"] .dx-loader {
   pointer-events: none;
 }
 
-.dx-hero-name {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2em 1.2em;
-  align-items: baseline;
+.dx-hero-role {
   margin-bottom: clamp(1rem, 3svh, 2rem);
-  font-size: clamp(1.15rem, 1.7vw, 1.6rem);
-  line-height: 1.2;
+  font: 500 clamp(1.15rem, 1.7vw, 1.6rem) / 1.2 var(--font-display);
   letter-spacing: -0.03em;
-}
-
-.dx-hero-name small {
-  font: 400 0.875rem/1.4 var(--font-mono);
-  letter-spacing: 0;
-  color: var(--fg-muted);
 }
 
 .dx-hero-line {
   position: relative;
   display: block;
   width: fit-content;
-  font-size: min(calc((100vw - 2 * var(--pad)) / (10 * var(--letter))), 21.5svh, 15rem);
+  font-size: min(calc((100vw - 2 * var(--pad)) / (9.4 * var(--letter))), 27svh, 17rem);
   line-height: 0.93;
   letter-spacing: -0.065em;
   pointer-events: auto;
 }
 
-:lang(az) .dx-hero-line {
-  font-size: min(calc((100vw - 2 * var(--pad)) / (10.6 * var(--letter))), 21svh, 14rem);
-}
-
-.dx-hero-line:nth-child(3) {
+.dx-hero-line:nth-child(2) {
   color: var(--lime);
 }
 
@@ -734,7 +719,7 @@ html[data-boot="run"] .dx-loader {
   transition-duration: 0s;
 }
 
-.dx-hero-line:nth-child(3) .dx-letter:hover {
+.dx-hero-line:nth-child(2) .dx-letter:hover {
   background: var(--fg);
 }
 
@@ -791,6 +776,11 @@ html[data-boot="run"] .dx-loader {
 }
 
 @media (min-width: 1024px) {
+  /* The name leaves room for the introduction beside its last line. */
+  .dx-hero-line {
+    font-size: min(calc((100vw - 2 * var(--pad) - 23.5rem) / (7.6 * var(--letter))), 27svh, 17rem);
+  }
+
   .dx-hero-side > .dx-readout {
     position: absolute;
     top: calc(var(--bar) + 2.5svh);
@@ -805,7 +795,7 @@ html[data-boot="run"] .dx-loader {
   }
 }
 
-/* No room above the sentence for the readings. */
+/* No room above the name for the readings. */
 @media (min-width: 1024px) and (max-height: 719.98px) {
   .dx-readout p {
     display: none;
@@ -2377,7 +2367,7 @@ html[data-boot="run"] .dx-loader {
     overflow: clip;
   }
 
-  /* The sentence is typed by a selection dragged over each line. */
+  /* The name is typed by a selection dragged over each line. */
   .dx-hero-line > span {
     display: block;
     animation: dx-uncover 0.6s cubic-bezier(0.7, 0, 0.15, 1) both;
@@ -2396,16 +2386,13 @@ html[data-boot="run"] .dx-loader {
   .dx-hero-line:nth-child(2) {
     --row: 1;
   }
-  .dx-hero-line:nth-child(3) {
-    --row: 2;
-  }
 
   @keyframes dx-uncover {
     from {
-      clip-path: inset(-10% 100% -10% 0);
+      clip-path: inset(-10% 100% -25% 0);
     }
     to {
-      clip-path: inset(-10% -10% -10% -2%);
+      clip-path: inset(-10% -10% -25% -2%);
     }
   }
 
@@ -2421,7 +2408,7 @@ html[data-boot="run"] .dx-loader {
     }
   }
 
-  .dx-hero-name,
+  .dx-hero-role,
   .dx-hero-side > * {
     animation: dx-type 0.8s steps(26) 0.7s both;
   }
@@ -2706,10 +2693,6 @@ html[data-boot="run"] .dx-loader {
 
   .dx-hero-line {
     font-size: calc((100vw - 2 * var(--pad)) / (8.4 * var(--letter)));
-  }
-
-  :lang(az) .dx-hero-line {
-    font-size: calc((100vw - 2 * var(--pad)) / (10.4 * var(--letter)));
   }
 
   .dx-hero-line:nth-child(n) {
