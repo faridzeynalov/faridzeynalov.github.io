@@ -2213,6 +2213,10 @@ html[data-boot="run"] .dx-loader {
   color: var(--fg-muted);
 }
 
+.dx-ask-send p[data-status] {
+  color: var(--fg);
+}
+
 .dx-direct {
   display: flex;
   align-items: flex-end;

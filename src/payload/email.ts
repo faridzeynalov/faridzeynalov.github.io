@@ -128,6 +128,35 @@ export function passwordEmail({
   };
 }
 
+/** A message from the contact page, to me. */
+export function contactEmail({
+  topic,
+  name,
+  email,
+  message,
+  href,
+}: {
+  topic: string;
+  name?: string | null;
+  email: string;
+  message: string;
+  href: string;
+}) {
+  return {
+    subject: `Saytdan yeni mesaj: ${topic}${name ? ` — ${name}` : ""}`,
+    html: emailLayout({
+      heading: `${name || email} sizə yazdı`,
+      paragraphs: [
+        `Mövzu: ${topic}`,
+        `E-poçt: ${email}`,
+        ...message.split("\n").filter((line) => line.trim()),
+      ],
+      button: { label: "Admin paneldə aç", href },
+      footer: "Bu məktub faridzeynalov.com saytının əlaqə formasından göndərilib.",
+    }),
+  };
+}
+
 /** A new comment on a project: to the client (from me) or to me (from the client). */
 export function commentEmail({
   locale,

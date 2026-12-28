@@ -2,14 +2,17 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef } from "react";
+import { Honeypot, SendStatus } from "@/components/contact/send-status";
 import { TOPICS, useComposer } from "@/components/contact/use-composer";
+import { LIMITS } from "@/lib/contact-message";
 import { gsap, MOTION } from "@/lib/gsap";
 import { world } from "@/themes/developer-experience/world/world";
 
-/** The contact form as a session at a prompt: three questions, each answered on its own line. */
+/** The contact form as a session at a prompt: four questions, each answered on its own line. */
 export function Session({ email }: { email: string }) {
   const t = useTranslations("Composer");
-  const { topic, setTopic, name, setName, message, setMessage, compose } = useComposer(email);
+  const composer = useComposer(email);
+  const { topic, setTopic, name, setName, from, setFrom, message, setMessage, sending } = composer;
   const id = useId();
   const form = useRef<HTMLFormElement>(null);
 
@@ -36,7 +39,7 @@ export function Session({ email }: { email: string }) {
       onSubmit={(event) => {
         event.preventDefault();
         world.pulse();
-        compose();
+        composer.send(event.currentTarget);
       }}
     >
       <fieldset className="dx-ask">
@@ -63,6 +66,8 @@ export function Session({ email }: { email: string }) {
         </label>
         <input
           id={`${id}-name`}
+          name="name"
+          maxLength={LIMITS.name}
           value={name}
           onChange={(event) => setName(event.target.value)}
           autoComplete="name"
@@ -70,20 +75,43 @@ export function Session({ email }: { email: string }) {
         />
       </div>
       <div className="dx-ask">
+        <label htmlFor={`${id}-email`}>{t("yourEmail")}</label>
+        <input
+          id={`${id}-email`}
+          name="email"
+          type="email"
+          required
+          maxLength={LIMITS.email}
+          value={from}
+          onChange={(event) => setFrom(event.target.value)}
+          autoComplete="email"
+          placeholder={t("emailPlaceholder")}
+        />
+      </div>
+      <div className="dx-ask">
         <label htmlFor={`${id}-message`}>{t("message")}</label>
         <textarea
           id={`${id}-message`}
+          name="message"
+          required
+          maxLength={LIMITS.message}
           value={message}
           onChange={(event) => setMessage(event.target.value)}
           rows={4}
           placeholder={t("messagePlaceholder")}
         />
       </div>
+      <Honeypot />
       <div className="dx-ask dx-ask-send">
-        <button type="submit" className="dx-go">
-          {t("submit")}
+        <button type="submit" disabled={sending} className="dx-go">
+          {sending ? t("sending") : t("send")}
         </button>
-        <p id={`${id}-note`}>{t("note")}</p>
+        <SendStatus
+          id={`${id}-note`}
+          status={composer.status}
+          email={email}
+          mailto={composer.mailto}
+        />
       </div>
     </form>
   );

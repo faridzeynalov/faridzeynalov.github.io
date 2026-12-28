@@ -1,3 +1,4 @@
+import { MessageActions as MessageActions_985d812cee79468944eee1b33fccf431 } from '../../../payload/components/message-actions'
 import { ToggleCell as ToggleCell_1c930af05419cc988531c1f8ab20b666 } from '../../../payload/components/toggle-cell'
 import { StageRowLabel as StageRowLabel_9bcb33aac12f6701353125f0dca330a8 } from '../../../payload/components/stage-row-label'
 import { ProjectThread as ProjectThread_7cb6b0a016e6204b6ed5635cc335956a } from '../../../payload/components/project-thread'
@@ -17,6 +18,7 @@ import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  "/payload/components/message-actions#MessageActions": MessageActions_985d812cee79468944eee1b33fccf431,
   "/payload/components/toggle-cell#ToggleCell": ToggleCell_1c930af05419cc988531c1f8ab20b666,
   "/payload/components/stage-row-label#StageRowLabel": StageRowLabel_9bcb33aac12f6701353125f0dca330a8,
   "/payload/components/project-thread#ProjectThread": ProjectThread_7cb6b0a016e6204b6ed5635cc335956a,

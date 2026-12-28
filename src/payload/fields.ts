@@ -15,6 +15,7 @@ export function l(az: string, en: string, ru: string): Label {
 
 /** Sidebar groups. */
 export const groups = {
+  inbox: l("Gələnlər", "Inbox", "Входящие"),
   content: l("Məzmun", "Content", "Контент"),
   settings: l("Ayarlar", "Settings", "Настройки"),
   system: l("Sistem", "System", "Система"),

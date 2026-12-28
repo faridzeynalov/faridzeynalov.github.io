@@ -68,6 +68,7 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    'contact-messages': ContactMessage;
     projects: Project;
     services: Service;
     'process-steps': ProcessStep;
@@ -90,6 +91,7 @@ export interface Config {
     };
   };
   collectionsSelect: {
+    'contact-messages': ContactMessagesSelect<false> | ContactMessagesSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     'process-steps': ProcessStepsSelect<false> | ProcessStepsSelect<true>;
@@ -173,6 +175,23 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * Messages sent from the contact page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-messages".
+ */
+export interface ContactMessage {
+  id: number;
+  name?: string | null;
+  email: string;
+  topic: 'topicRole' | 'topicFreelance' | 'topicRedesign' | 'topicAi' | 'topicHi';
+  message: string;
+  read?: boolean | null;
+  language?: ('az' | 'en' | 'ru') | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Drag the rows to change the order. Without uploaded screenshots, the existing captures stay.
@@ -658,6 +677,20 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-messages_select".
+ */
+export interface ContactMessagesSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  topic?: T;
+  message?: T;
+  read?: T;
+  language?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

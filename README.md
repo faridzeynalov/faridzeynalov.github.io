@@ -14,8 +14,7 @@ Live at **https://faridzeynalov.com**, hosted on Vercel.
   scroll), plus a "how I work" path that draws itself
 - **CV** `/cv/` — the CV as a page, with a reading-progress bar, print styles and the PDF download
 - **About** `/about/` — the story lights up word by word as you read; numbers count up on view
-- **Contact** `/contact/` — a message composer that opens the visitor's mail app
-  (nothing is sent from the site) and a magnetic send button
+- **Contact** `/contact/` — a form whose messages land in the admin panel and in Farid's inbox
 
 ## Tech stack
 
@@ -162,9 +161,14 @@ build and the Playwright suite against the export. On `main` it also keeps the o
 
 ### Contact
 
-The site has no backend: contact goes through `mailto:`, `tel:` and LinkedIn links. A contact
-form would need a form service or a serverless function; nothing in the UI pretends to send
-messages.
+The form on `/contact` is the same in both designs (`src/components/contact/`). A server action
+checks the message and saves it to the `contact-messages` collection, shown in the admin panel as
+**Gələnlər → Mesajlar** with a count of unread ones. Saving also emails it through Resend, with
+the visitor as the reply-to address, to the email in **Sayt ayarları** (or `src/data/owner.ts`).
+
+It needs `DATABASE_URL`, `PAYLOAD_SECRET` and `RESEND_API_KEY` (and optionally `EMAIL_FROM`).
+Without a Resend key the message is saved and the email is only printed to the log. If saving
+fails, the visitor is told so and offered a ready-made email instead.
 
 ## Project structure
 
