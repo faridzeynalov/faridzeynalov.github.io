@@ -573,5 +573,30 @@
     "screenComments": "About this screenshot",
     "noScreenComments": "No comments on this screenshot yet.",
     "screenPlaceholder": "What do you think of this screenshot?"
+  },
+  "Dx": {
+    "headline1": "Code,",
+    "headline2": "until it",
+    "headline3": "moves.",
+    "change": "change",
+    "changeForm": "Give the 3D object another form",
+    "render": "render",
+    "line": "Ln",
+    "find": "Find a page or a project",
+    "pages": "Pages",
+    "projects": "Projects",
+    "nothing": "Nothing matches “{query}”.",
+    "loading": "Loading",
+    "loadType": "Type",
+    "loadPage": "Page",
+    "loadObject": "3D object",
+    "loadReady": "Welcome",
+    "endingNote": "Open to front-end roles and freelance projects.",
+    "openAnswer": "Open a question to read the answer."
+  },
+  "Error": {
+    "title": "This page broke.",
+    "text": "Something went wrong while it was being put together. Trying again usually helps.",
+    "retry": "Try again"
   }
 }

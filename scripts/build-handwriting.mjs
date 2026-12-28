@@ -10,7 +10,7 @@
 // The page draws each stroke from 0 as a mask over the real Caveat outline (ScrollLitText), so
 // the result looks exactly like Caveat, but appears stroke by stroke, with the pen following.
 //
-// Output: src/components/about/handwriting/{en,az,ru}.json, with every letter of each language.
+// Output: src/themes/luxury-editorial/components/about/handwriting/{en,az,ru}.json, with every letter of each language.
 // Usage: node scripts/build-handwriting.mjs [path/to/Caveat-Medium.ttf]
 //   (downloads Caveat Medium from Google Fonts when no path is given)
 import { mkdirSync, writeFileSync, existsSync } from "node:fs";
@@ -21,7 +21,7 @@ import opentype from "opentype.js";
 const LOCALES = ["en", "az", "ru"];
 const SCALE = 0.3; // raster pixels per font unit
 const PAD = 4; // raster pixels around each glyph
-const OUT_DIR = "src/components/about/handwriting";
+const OUT_DIR = "src/themes/luxury-editorial/components/about/handwriting";
 
 async function loadFont() {
   let path = process.argv[2];

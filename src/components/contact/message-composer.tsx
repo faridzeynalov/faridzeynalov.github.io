@@ -2,12 +2,11 @@
 
 import { Send } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useId, useState } from "react";
+import { useId } from "react";
 import { Magnetic } from "@/components/contact/magnetic";
+import { TOPICS, useComposer } from "@/components/contact/use-composer";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-
-const TOPICS = ["topicRole", "topicFreelance", "topicRedesign", "topicAi", "topicHi"] as const;
 
 /**
  * Builds a ready-to-send email and opens it in the visitor's mail app (mailto:).
@@ -15,18 +14,10 @@ const TOPICS = ["topicRole", "topicFreelance", "topicRedesign", "topicAi", "topi
  */
 export function MessageComposer({ email }: { email: string }) {
   const t = useTranslations("Composer");
-  const [topic, setTopic] = useState<(typeof TOPICS)[number]>(TOPICS[1]);
-  const [name, setName] = useState("");
-  const [message, setMessage] = useState("");
+  const { topic, setTopic, name, setName, message, setMessage, compose } = useComposer(email);
   const nameId = useId();
   const messageId = useId();
   const noteId = useId();
-
-  function compose() {
-    const subject = `${t(topic)}${name ? ` — ${name}` : ""}`;
-    const body = message || `${t("greeting")}\n\n`;
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  }
 
   return (
     <form

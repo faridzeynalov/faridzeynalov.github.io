@@ -3,6 +3,8 @@ import { StageRowLabel as StageRowLabel_9bcb33aac12f6701353125f0dca330a8 } from 
 import { ProjectThread as ProjectThread_7cb6b0a016e6204b6ed5635cc335956a } from '../../../payload/components/project-thread'
 import { CommentsInbox as CommentsInbox_66eef06a77fe34be66ddb8d4401effd4 } from '../../../payload/components/comments-inbox'
 import { RowLabel as RowLabel_ef96ea64ff52e3d42a3a3b851a7da8a4 } from '../../../payload/components/row-label'
+import { ThemeCards as ThemeCards_3b73b053457395ea5eaf034cfe07f72c } from '../../../payload/components/appearance'
+import { NoSaveButton as NoSaveButton_3b73b053457395ea5eaf034cfe07f72c } from '../../../payload/components/appearance'
 import { Avatar as Avatar_4c76e2ecc0f6673590f189af165ba1bd } from '../../../payload/components/avatar'
 import { Icon as Icon_eba0478a930fe88d77ce8a44c33d4f45 } from '../../../payload/components/brand'
 import { Logo as Logo_eba0478a930fe88d77ce8a44c33d4f45 } from '../../../payload/components/brand'
@@ -20,6 +22,8 @@ export const importMap = {
   "/payload/components/project-thread#ProjectThread": ProjectThread_7cb6b0a016e6204b6ed5635cc335956a,
   "/payload/components/comments-inbox#CommentsInbox": CommentsInbox_66eef06a77fe34be66ddb8d4401effd4,
   "/payload/components/row-label#RowLabel": RowLabel_ef96ea64ff52e3d42a3a3b851a7da8a4,
+  "/payload/components/appearance#ThemeCards": ThemeCards_3b73b053457395ea5eaf034cfe07f72c,
+  "/payload/components/appearance#NoSaveButton": NoSaveButton_3b73b053457395ea5eaf034cfe07f72c,
   "/payload/components/avatar#Avatar": Avatar_4c76e2ecc0f6673590f189af165ba1bd,
   "/payload/components/brand#Icon": Icon_eba0478a930fe88d77ce8a44c33d4f45,
   "/payload/components/brand#Logo": Logo_eba0478a930fe88d77ce8a44c33d4f45,
