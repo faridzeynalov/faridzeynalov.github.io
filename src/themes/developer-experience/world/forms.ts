@@ -1,3 +1,4 @@
+import { LOGO_PATH } from "@/components/layout/logo-path";
 import { Matrix4, Quaternion, Vector3 } from "three";
 import { SOURCE, tokenize, type TokenKind } from "@/themes/developer-experience/lib/tokens";
 import type { FormId } from "@/themes/developer-experience/world/world";
@@ -271,12 +272,6 @@ function field(count: number) {
 /** For a height 0 (top) … 1, the stretches of the line that are inked: [from, to] in letter units. */
 type Glyph = (y: number) => [number, number][];
 
-const F: Glyph = (y) => (y < 0.2 ? [[0, 1]] : y > 0.42 && y < 0.6 ? [[0, 0.8]] : [[0, 0.27]]);
-const Z: Glyph = (y) => {
-  if (y < 0.2 || y > 0.8) return [[0, 1]];
-  const left = 0.68 * (1 - (y - 0.2) / 0.6);
-  return [[left, left + 0.32]];
-};
 const CHEVRON: Glyph = (y) => {
   const left = 0.62 * (1 - Math.abs(y - 0.5) * 2);
   return [[left, left + 0.36]];
@@ -312,20 +307,86 @@ const ZERO: Glyph = (y) =>
       ];
 
 function letters(count: number, glyphs: Glyph[], wide: number, tall: number, loose = 0) {
-  const form = new Builder(count);
-  const next = random(23);
   const rows = 17;
   const gap = 0.32;
   const total = glyphs.length + gap * (glyphs.length - 1);
   const inked = Array.from({ length: rows }, (_, row) =>
     glyphs.flatMap((glyph, g) =>
       glyph((row + 0.5) / rows).map(([from, to]): [number, number] => [
-        from + g * (1 + gap),
-        to + g * (1 + gap),
+        (from + g * (1 + gap) - total / 2) * wide,
+        (to + g * (1 + gap) - total / 2) * wide,
       ]),
     ),
   );
-  const length = inked.flat().reduce((sum, [from, to]) => sum + to - from, 0) * wide;
+  return written(count, inked, tall, { loose });
+}
+
+/** The logo itself, read off its drawing line by line. */
+function monogram(count: number) {
+  const outlines = LOGO_PATH.split("M")
+    .slice(1)
+    .map((part) => {
+      const points: [number, number][] = [];
+      for (const [, command, list] of `L${part}`.matchAll(/([LC])([^LC]+)/g)) {
+        const n = list.match(/-?[\d.]+/g)!.map(Number);
+        if (command === "L") {
+          for (let k = 0; k < n.length; k += 2) points.push([n[k], n[k + 1]]);
+          continue;
+        }
+        for (let k = 0; k < n.length; k += 6) {
+          const [x, y] = points.at(-1)!;
+          for (let step = 1; step <= 8; step++) {
+            const t = step / 8;
+            const u = 1 - t;
+            const curve = (a: number, b: number, c: number, d: number) =>
+              u ** 3 * a + 3 * u * u * t * b + 3 * u * t * t * c + t ** 3 * d;
+            points.push([
+              curve(x, n[k], n[k + 2], n[k + 4]),
+              curve(y, n[k + 1], n[k + 3], n[k + 5]),
+            ]);
+          }
+        }
+      }
+      return points;
+    });
+  const all = outlines.flat();
+  const [left, right] = [Math.min(...all.map(([x]) => x)), Math.max(...all.map(([x]) => x))];
+  const [top, foot] = [Math.min(...all.map(([, y]) => y)), Math.max(...all.map(([, y]) => y))];
+  // So many lines that the drawing's level edges fall between two of them.
+  const rows = 23;
+  const tall = 4;
+  const unit = tall / (foot - top);
+  const inked = Array.from({ length: rows }, (_, row) => {
+    const y = top + ((row + 0.5) / rows) * (foot - top);
+    return outlines.flatMap((points) => {
+      const crossings = points
+        .flatMap(([x1, y1], k) => {
+          const [x2, y2] = points[(k + 1) % points.length];
+          return y1 > y !== y2 > y ? [x1 + ((y - y1) / (y2 - y1)) * (x2 - x1)] : [];
+        })
+        .sort((a, b) => a - b)
+        .map((x) => (x - (left + right) / 2) * unit);
+      return Array.from({ length: crossings.length / 2 }, (_, k): [number, number] => [
+        crossings[k * 2],
+        crossings[k * 2 + 1],
+      ]);
+    });
+  });
+  // Shallow and closely set, so that the thin cuts between its parts stay open from the side.
+  return written(count, inked, tall, { deep: 0.16, dense: 0.8 });
+}
+
+/** Fills the inked stretches of each line, [from, to], with words, several layers deep. */
+function written(
+  count: number,
+  inked: [number, number][][],
+  tall: number,
+  { loose = 0, deep = 0.24, dense = 0.62 },
+) {
+  const form = new Builder(count);
+  const next = random(23);
+  const rows = inked.length;
+  const length = inked.flat().reduce((sum, [from, to]) => sum + to - from, 0);
   const layers = 4;
   // Words as long as it takes for every piece to find a place.
   const mean = (length * layers) / count;
@@ -333,11 +394,11 @@ function letters(count: number, glyphs: Glyph[], wide: number, tall: number, loo
   for (let layer = 0; layer < layers; layer++) {
     for (let row = 0; row < rows; row++) {
       for (const [from, to] of inked[row]) {
-        const width = (to - from) * wide;
+        const width = to - from;
         const parts = Math.max(1, Math.round(width / mean));
         const cuts = Array.from({ length: parts }, () => 0.5 + next());
         const sum = cuts.reduce((a, b) => a + b, 0);
-        let x = (from - total / 2) * wide;
+        let x = from;
         for (const cut of cuts) {
           const size = (cut / sum) * width;
           const away = next() < loose ? 1 : 0;
@@ -346,9 +407,9 @@ function letters(count: number, glyphs: Glyph[], wide: number, tall: number, loo
             [
               x + size / 2 + away * (next() - 0.35) * 3.4,
               (0.5 - (row + 0.5) / rows) * tall + away * (next() - 0.6) * 3,
-              (layer - (layers - 1) / 2) * 0.24 + away * (next() - 0.5) * 3,
+              (layer - (layers - 1) / 2) * deep + away * (next() - 0.5) * 3,
             ],
-            [Math.max(0.03, size - 0.035), (tall / rows) * 0.62, 0.13],
+            [Math.max(0.03, size - 0.035), (tall / rows) * dense, 0.13],
             away
               ? new Quaternion(next() - 0.5, next() - 0.5, next() - 0.5, 0.6).normalize()
               : identity,
@@ -492,7 +553,7 @@ const builders: Record<Exclude<FormId, `sig:${string}`>, (count: number) => Form
   tunnel,
   knot,
   field,
-  monogram: (count) => letters(count, [F, Z], 2.35, 3.5),
+  monogram,
   prompt: (count) => letters(count, [CHEVRON, CARET], 2.3, 3.1),
   check: (count) => letters(count, [CHECK], 5, 3.7),
   lost: (count) => letters(count, [FOUR, ZERO, FOUR], 1.75, 2.9, 0.2),

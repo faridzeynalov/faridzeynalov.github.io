@@ -38,6 +38,39 @@ describe("forms", () => {
     expect(Math.min(...size)).toBeGreaterThanOrEqual(0);
   });
 
+  it("cuts the monogram like the logo", () => {
+    const { position, size } = formOf("monogram");
+    // Whether a piece covers a point of the logo's 1396 × 1216 drawing.
+    const inked = (x: number, y: number) => {
+      const unit = 4 / 1183;
+      const [px, py] = [(x - 696) * unit, (609 - y) * unit];
+      return Array.from({ length: COUNT }, (_, i) => i).some(
+        (i) =>
+          Math.abs(position[i * 3] - px) < size[i * 3] / 2 + 0.03 &&
+          Math.abs(position[i * 3 + 1] - py) < 4 / 23 / 2,
+      );
+    };
+    // Stem, F's bar and arm, Z's bar, diagonal and foot; then the cuts between them.
+    for (const [x, y] of [
+      [120, 900],
+      [500, 120],
+      [400, 590],
+      [1100, 120],
+      [900, 700],
+      [1200, 1100],
+    ])
+      expect(inked(x, y), `${x}, ${y}`).toBe(true);
+    for (const [x, y] of [
+      [715, 125],
+      [252, 590],
+      [400, 350],
+      [400, 900],
+      [1250, 700],
+      [790, 1100],
+    ])
+      expect(inked(x, y), `${x}, ${y}`).toBe(false);
+  });
+
   it("gives a project the same shape every time, and its own", () => {
     const again = createForms(COUNT)("sig:24k");
     expect(again.position).toEqual(formOf("sig:24k").position);
