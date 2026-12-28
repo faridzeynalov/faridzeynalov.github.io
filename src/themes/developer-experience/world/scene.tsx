@@ -56,7 +56,7 @@ const VERTEX_HEAD = /* glsl */ `
 attribute vec3 aPosA, aPosB, aSizeA, aSizeB;
 attribute vec4 aTurnA, aTurnB;
 attribute vec3 aPaint; // shade, lit, seed
-uniform float uMix, uSpread, uBorn, uSweep, uPush;
+uniform float uMix, uSpread, uBorn, uSweep, uPush, uGlow;
 uniform vec3 uPointer;
 varying vec3 vCorner, vSize;
 varying float vShade, vLit, vSweep;
@@ -103,6 +103,7 @@ function createMaterial() {
     uBorn: { value: 0 },
     uSweep: { value: 99 },
     uPush: { value: 0 },
+    uGlow: { value: 0 },
     uPointer: { value: new Vector3(99, 0, 0) },
     uAccent: { value: new Color(world.accent) },
     uGround: { value: new Color(BACKGROUND) },
@@ -120,7 +121,7 @@ function createMaterial() {
         piece(at, size, turn);
         vec3 objectNormal = turned(turn, normal);
         vCorner = position; vSize = size;
-        vShade = aPaint.x; vLit = aPaint.y;
+        vShade = aPaint.x; vLit = max(aPaint.y, uGlow * (0.4 + 0.5 * aPaint.z));
         vSweep = exp(-pow((at.x * 0.55 + at.y - uSweep) * 1.7, 2.0));`,
       )
       .replace("#include <begin_vertex>", "vec3 transformed = turned(turn, position * size) + at;");
@@ -162,6 +163,7 @@ interface Uniforms {
   uBorn: { value: number };
   uSweep: { value: number };
   uPush: { value: number };
+  uGlow: { value: number };
   uPointer: { value: Vector3 };
   uAccent: { value: Color };
   uGround: { value: Color };
@@ -370,6 +372,7 @@ export function Scene({
     u.uSweep.value = s.sweep;
     u.uLight.value = pose.light;
     u.uPush.value = s.push;
+    u.uGlow.value = pose.glow;
     u.uAccent.value.lerp(tools.accent.set(world.accent), still ? 1 : 1 - Math.exp(-5 * step));
     if (
       Math.abs(u.uAccent.value.r - tools.accent.r) + Math.abs(u.uAccent.value.g - tools.accent.g) >

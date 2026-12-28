@@ -192,6 +192,22 @@ test.describe("dedicated pages", () => {
     await expect(page.getByText("Your message comes straight to me.")).toBeVisible();
   });
 
+  test("contact form shows even when it is in view as the page opens", async ({ page }) => {
+    await page.setViewportSize({ width: 412, height: 1100 });
+    await page.goto("contact");
+    // Hidden by a parent's opacity, which toBeVisible() doesn't look at.
+    await expect
+      .poll(() =>
+        page.locator("form").evaluate((form) => {
+          let opacity = 1;
+          for (let node: Element | null = form; node; node = node.parentElement)
+            opacity *= Number(getComputedStyle(node).opacity);
+          return opacity;
+        }),
+      )
+      .toBe(1);
+  });
+
   test("a visitor can't read or add contact messages through the API", async ({ request }) => {
     const read = await request.get("./api/contact-messages");
     expect(read.status()).toBeGreaterThanOrEqual(400);

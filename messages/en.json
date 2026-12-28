@@ -382,9 +382,11 @@
     "sendNote": "Your message comes straight to me. I’ll reply to the email address you give.",
     "send": "Send message",
     "sending": "Sending…",
-    "sent": "Thank you! Your message has reached me and I’ll reply soon.",
     "invalid": "Please check your email address and message.",
-    "failed": "The message couldn’t be sent. Try again, or email me:"
+    "failed": "The message couldn’t be sent. Try again, or email me:",
+    "sentTitle": "Message sent",
+    "sentText": "Thank you! I’ll reply soon to <strong>{email}</strong>.",
+    "another": "Write another message"
   },
   "CvPage": {
     "eyebrow": "cv",

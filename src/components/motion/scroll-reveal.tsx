@@ -50,9 +50,12 @@ export function useScrollReveal(
     let inView: boolean | undefined;
     let below: boolean | undefined;
     const update = () => {
+      // In view is enough by itself: without replay both observers stop right after, so the other
+      // one's first report may never come.
+      if (inView) return setShown(true);
       if (inView === undefined || below === undefined) return; // wait for both first reports
-      if (inView || !below) {
-        setShown(true); // in view, or already scrolled past
+      if (!below) {
+        setShown(true); // already scrolled past
       } else if (replay) {
         setShown(false); // back below the viewport: play again on the way down
       }

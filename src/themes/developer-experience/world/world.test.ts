@@ -21,6 +21,7 @@ const FORMS: FormId[] = [
   "field",
   "monogram",
   "prompt",
+  "check",
   "lost",
   "sig:24k",
   "sig:panorama",

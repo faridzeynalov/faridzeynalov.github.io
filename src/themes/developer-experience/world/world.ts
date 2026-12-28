@@ -13,6 +13,7 @@ export type FormId =
   | "field"
   | "monogram"
   | "prompt"
+  | "check"
   | "lost"
   | `sig:${string}`;
 
@@ -32,6 +33,8 @@ export interface Pose {
   light: number;
   /** Strength of the measuring frame around the object. */
   frame: number;
+  /** 1: every piece is lit in the accent colour, not just the keywords. */
+  glow: number;
 }
 
 export const REST: Pose = {
@@ -44,6 +47,7 @@ export const REST: Pose = {
   spread: 0,
   light: 1,
   frame: 0,
+  glow: 0,
 };
 
 export interface Shot extends Partial<Pose> {
